@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html class="" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Saheli Admin - Kutch Artisan Operations Portal</title>
+  
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-primary": "#ffffff",
+            "surface-bright": "#fdf9f4",
+            "on-primary-fixed-variant": "#7f1d5f",
+            "tertiary-container": "#005c59",
+            "on-secondary-fixed-variant": "#633f00",
+            "primary-fixed-dim": "#ffaed9",
+            "secondary-fixed-dim": "#ffb956",
+            "on-tertiary-fixed-variant": "#00504d",
+            "error-container": "#ffdad6",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "primary-container": "#8e2a6b",
+            "outline-variant": "#d8c0ca",
+            "on-tertiary-fixed": "#00201f",
+            "tertiary-fixed-dim": "#75d6d2",
+            "on-primary-container": "#ffadd9",
+            "inverse-surface": "#31302d",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#73d5d0",
+            "on-secondary-container": "#6e4600",
+            "background": "#fdf9f4",
+            "error": "#ba1a1a",
+            "tertiary-fixed": "#91f3ee",
+            "tertiary": "#004340",
+            "secondary-container": "#fdb244",
+            "surface-variant": "#e6e2dd",
+            "outline": "#86727b",
+            "on-primary-fixed": "#3c002a",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#e6e2dd",
+            "surface-dim": "#ddd9d5",
+            "on-secondary-fixed": "#2a1800",
+            "on-surface-variant": "#53424a",
+            "surface-container-high": "#ebe8e3",
+            "on-surface": "#1c1c19",
+            "primary": "#710d52",
+            "inverse-primary": "#ffaed9",
+            "on-error": "#ffffff",
+            "surface-tint": "#9d3778",
+            "on-background": "#1c1c19",
+            "surface-container": "#f1ede8",
+            "surface-container-low": "#f7f3ee",
+            "primary-fixed": "#ffd8ea",
+            "secondary": "#835400",
+            "surface": "#fdf9f4",
+            "secondary-fixed": "#ffddb5",
+            "inverse-on-surface": "#f4f0eb"
+          },
+          borderRadius: {
+            DEFAULT: "0.125rem",
+            sm: "0.125rem",
+            lg: "0.25rem",
+            xl: "0.5rem",
+            full: "0.75rem"
+          },
+          fontFamily: {
+            sans: ['Noto Sans', 'Inter', 'sans-serif'],
+            display: ['Noto Sans', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+            'label-md': ['Inter'],
+            'label-lg': ['Inter'],
+            'headline-lg': ['Noto Sans'],
+            'body-sm': ['Inter'],
+            'headline-md': ['Noto Sans'],
+            'body-lg': ['Inter'],
+            'headline-sm': ['Noto Sans'],
+            'label-sm': ['Inter'],
+            'tabular-nums': ['Inter'],
+            'body-md': ['Inter']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- React & Router Ecosystem (v18 & v6.3.0) -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/history@5/umd/history.development.js"></script>
+  <script src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js"></script>
+  <script src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js"></script>
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased min-h-screen">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+    const { createRoot } = ReactDOM;
+    const { MemoryRouter, Routes, Route, Link, useNavigate, useLocation } = ReactRouterDOM;
+
+    // Shared Header Component
+    function AppHeader({ onToggleLang }) {
+      const navigate = useNavigate();
+      const [lang, setLang] = useState('EN');
+
+      return (
+        <header className="fixed top-0 left-[260px] right-0 h-14 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(43,34,48,0.04)] z-40 px-6 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-4 flex-shrink-0">
+            <span className="font-semibold text-primary text-base flex items-center gap-1.5 cursor-pointer" onClick={() => navigate('/dashboard')}>
+              <span className="material-symbols-outlined text-[22px]">diversity_1</span>
+              Saheli Admin Hub
+            </span>
+            <div className="h-5 w-px bg-surface-container-high hidden sm:block"></div>
+            <span className="text-xs text-secondary tracking-wide font-semibold hidden xl:inline">Naari Shakti • Adani Foundation</span>
+          </div>
+
+          <div className="flex items-center gap-2 flex-1 max-w-2xl mx-4">
+            <div className="relative flex-1">
+              <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+              <input 
+                className="w-full h-9 pl-9 pr-12 rounded-lg bg-surface-container-low text-on-surface text-xs placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest focus:ring-1 focus:ring-primary" 
+                placeholder="Search user, order #SH-..., listing, payment ref, artisan phone..." 
+                type="search"
+              />
+              <div className="absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant text-[10px] font-mono">⌘K</div>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3 flex-shrink-0">
+            <div className="hidden md:flex items-center bg-surface-container-low rounded-lg p-0.5 text-xs">
+              <button onClick={() => setLang('EN')} className={`px-2 py-1 rounded font-bold transition-colors ${lang === 'EN' ? 'bg-surface-container-lowest text-primary shadow-xs' : 'text-on-surface-variant'}`}>EN</button>
+              <button onClick={() => setLang('HI')} className={`px-2 py-1 transition-colors ${lang === 'HI' ? 'bg-surface-container-lowest text-primary shadow-xs font-bold' : 'text-on-surface-variant'}`}>हिं</button>
+              <button onClick={() => setLang('GU')} className={`px-2 py-1 transition-colors ${lang === 'GU' ? 'bg-surface-container-lowest text-primary shadow-xs font-bold' : 'text-on-surface-variant'}`}>ગુ</button>
+            </div>
+            
+            <button className="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" title="Artisan Audio Guidance">
+              <span className="material-symbols-outlined text-[20px]">volume_up</span>
+            </button>
+            
+            <div className="relative">
+              <button className="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors flex items-center justify-center" title="Notifications">
+                <span className="material-symbols-outlined text-[20px]">notifications</span>
+              </button>
+              <span className="absolute top-1 right-1 w-3.5 h-3.5 bg-error text-on-error rounded-full text-[9px] leading-3.5 text-center font-bold">5</span>
+            </div>
+
+            <div className="h-5 w-px bg-surface-container-high hidden sm:block"></div>
+
+            <div 
+              onClick={() => navigate('/users/USR-10482')} 
+              className="flex items-center gap-2 cursor-pointer pl-1 rounded-lg py-1 hover:bg-surface-container-high transition-colors"
+            >
+              <div className="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-xs">
+                KR
+              </div>
+              <div className="hidden xl:block text-left leading-tight">
+                <div className="text-xs text-on-surface font-semibold">Kavita Rathod</div>
+                <div className="text-[10px] text-on-surface-variant">Super Admin</div>
+              </div>
+              <span className="material-symbols-outlined text-on-surface-variant text-[16px] hidden xl:inline">keyboard_arrow_down</span>
+            </div>
+          </div>
+        </header>
+      );
+    }
+
+    // Shared Sidebar Component
+    function AppSidebar() {
+      const location = useLocation();
+      const navigate = useNavigate();
+
+      const navItems = [
+        { label: 'Operations Core', isHeader: true },
+        { path: '/dashboard', label: 'Dashboard', icon: 'grid_view', badge: 'Live', badgeStyle: 'bg-tertiary-container text-on-tertiary' },
+        { path: '/approvals/vendors', label: 'Approvals (Vendors)', icon: 'verified', count: '15', countStyle: 'bg-secondary-container text-on-secondary-container' },
+        { path: '/approvals/listings', label: 'Listing Queue', icon: 'category', count: '28', countStyle: 'bg-primary-fixed text-on-primary-fixed' },
+        { path: '/users', label: 'Users & Roles', icon: 'group' },
+        { path: '/delegation', label: 'Leadership & Workload', icon: 'supervisor_account', count: '3', countStyle: 'bg-secondary-fixed text-on-secondary-fixed' },
+        { path: '/geography', label: 'Geography & Groups', icon: 'hub' },
+        
+        { label: 'Integrity & Security', isHeader: true },
+        { path: '/duplicates', label: 'Duplicate Resolver', icon: 'compare', count: '6', countStyle: 'bg-error-container text-on-error-container' },
+        { path: '/deletion-queue', label: 'Right-to-be-Forgotten', icon: 'person_remove', count: '18', countStyle: 'bg-surface-container-highest text-on-surface-variant' },
+        { path: '/auth', label: 'Admin Auth Gateway', icon: 'lock' },
+
+        { label: 'Related Admin Modules', isHeader: true },
+        { href: '1 Saheli Admin - Kutch Artisan Operations Portal.html', label: 'Catalogue & Orders Ops', icon: 'category' },
+        { href: '2 Saheli Admin & Operations Cockpit - Naari Shakti : Adani Foundation.html', label: 'Finance & Dispatch Cockpit', icon: 'account_balance' },
+      ];
+
+      return (
+        <aside className="fixed left-0 top-0 h-full w-[260px] bg-surface-container-lowest z-50 flex flex-col shadow-[0_1px_8px_rgba(43,34,48,0.06)]">
+          <div className="h-14 px-4 flex items-center justify-between bg-surface-container-low/60 border-b border-surface-container">
+            <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate('/dashboard')}>
+              <span className="material-symbols-outlined text-primary text-2xl font-bold">diversity_1</span>
+              <div className="leading-tight">
+                <div className="font-bold text-sm text-primary tracking-tight">Saheli Admin</div>
+                <div className="text-[10px] text-on-surface-variant uppercase tracking-wider font-semibold">Kutch Artisan Ops</div>
+              </div>
+            </div>
+            <button className="p-1 rounded text-on-surface-variant hover:bg-surface-container-high transition-colors" title="Toggle Sidebar">
+              <span className="material-symbols-outlined text-[18px]">menu_open</span>
+            </button>
+          </div>
+
+          <nav className="flex-1 overflow-y-auto px-2 py-3 flex flex-col gap-0.5">
+            {navItems.map((item, idx) => {
+              if (item.isHeader) {
+                return (
+                  <div key={idx} className="px-3 pt-3 pb-1 text-[11px] font-bold uppercase text-outline tracking-wider">
+                    {item.label}
+                  </div>
+                );
+              }
+              if (item.href) {
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className="flex items-center justify-between px-3 py-2 rounded-lg text-xs transition-all group text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <span className="material-symbols-outlined text-[18px]">{item.icon}</span>
+                      <span>{item.label}</span>
+                    </div>
+                    <span className="material-symbols-outlined text-[14px] text-outline">open_in_new</span>
+                  </a>
+                );
+              }
+              const isActive = location.pathname === item.path || (item.path !== '/dashboard' && location.pathname.startsWith(item.path));
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`flex items-center justify-between px-3 py-2 rounded-lg text-xs transition-all group ${
+                    isActive
+                      ? 'bg-primary-container text-on-primary font-bold shadow-sm'
+                      : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <span className="material-symbols-outlined text-[18px]">{item.icon}</span>
+                    <span>{item.label}</span>
+                  </div>
+                  {item.badge && (
+                    <span className={`px-1.5 py-0.5 rounded-full text-[9px] uppercase font-bold ${item.badgeStyle}`}>
+                      {item.badge}
+                    </span>
+                  )}
+                  {item.count && (
+                    <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-semibold ${item.countStyle}`}>
+                      {item.count}
+                    </span>
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="p-3 bg-surface-container-low/70 border-t border-surface-container flex flex-col gap-1 text-xs">
+            <div className="flex items-center justify-between text-on-surface-variant font-medium">
+              <span>Saheli Admin v2.4</span>
+              <span className="text-secondary font-bold">Kutch Cluster</span>
+            </div>
+            <div className="flex items-center justify-between text-[11px] pt-1">
+              <a className="inline-flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors" href="#help">
+                <span className="material-symbols-outlined text-[14px]">help_outline</span>Artisan Helpdesk
+              </a>
+              <span className="text-outline">IST Node 04</span>
+            </div>
+          </div>
+        </aside>
+      );
+    }
+
+    // Main App Shell
+    function AppLayout({ children }) {
+      return (
+        <div className="min-h-screen bg-surface">
+          <AppSidebar />
+          <div className="pl-[260px]">
+            <AppHeader />
+            <main className="w-full pt-14 bg-surface min-h-[calc(100vh-3.5rem)] px-6 py-6">
+              {children}
+            </main>
+          </div>
+        </div>
+      );
+    }
+
+    // Screen 1: Admin Auth Screen
+    function AuthScreen() {
+      const navigate = useNavigate();
+      const [state, setState] = useState(1);
+      const [showLockout, setShowLockout] = useState(false);
+      const [showPass, setShowPass] = useState(false);
+      const [selectedRole, setSelectedRole] = useState('State Admin');
+
+      return (
+        <div className="min-h-screen bg-surface flex flex-col justify-center items-center py-8 px-4 relative overflow-hidden select-none">
+          <div className="absolute inset-0 pointer-events-none opacity-40">
+            <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-primary-fixed filter blur-3xl opacity-60"></div>
+            <div className="absolute top-1/2 -right-48 w-[32rem] h-[32rem] rounded-full bg-secondary-fixed filter blur-3xl opacity-40"></div>
+            <div className="absolute -bottom-24 left-1/3 w-80 h-80 rounded-full bg-tertiary-fixed filter blur-3xl opacity-30"></div>
+          </div>
+
+          <header className="w-full max-w-4xl flex items-center justify-between z-10 mb-6 px-2">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary-container text-on-primary">
+                <span className="material-symbols-outlined text-[16px]">shield</span>
+              </span>
+              <div className="flex flex-col">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Govt of Gujarat • Dept of Cottage Industries</span>
+                <span className="text-xs text-outline font-medium">SHG E-Governance Grid • Gateway: GUJ-MUNDRA-04</span>
+              </div>
+            </div>
+            <div className="flex items-center gap-3">
+              <button onClick={() => navigate('/dashboard')} className="text-xs font-bold text-primary bg-surface-container px-3 py-1.5 rounded-full hover:bg-surface-container-high transition-colors flex items-center gap-1">
+                <span>Skip to Dashboard</span>
+                <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
+              </button>
+            </div>
+          </header>
+
+          <div className="w-full max-w-xl z-10 flex flex-col items-center">
+            {/* Tab switchers */}
+            <div className="flex items-center justify-center p-1 bg-surface-container rounded-full mb-4 shadow-inner">
+              <button 
+                onClick={() => setState(1)} 
+                className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${state === 1 ? 'bg-primary text-on-primary shadow-sm' : 'text-on-surface-variant hover:text-on-surface'}`}
+              >
+                <span className="material-symbols-outlined text-[15px]">passkey</span>
+                <span>1. Admin Credentials</span>
+              </button>
+              <button 
+                onClick={() => setState(2)} 
+                className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${state === 2 ? 'bg-primary text-on-primary shadow-sm' : 'text-on-surface-variant hover:text-on-surface'}`}
+              >
+                <span className="material-symbols-outlined text-[15px]">verified_user</span>
+                <span>2. Multi-Factor 2FA</span>
+              </button>
+              <button 
+                onClick={() => setShowLockout(!showLockout)} 
+                className="flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold text-error hover:bg-error-container transition-all"
+              >
+                <span className="material-symbols-outlined text-[15px]">lock_clock</span>
+                <span>Simulate Lock</span>
+              </button>
+            </div>
+
+            {/* Alert banners */}
+            <div className="w-full mb-4 space-y-2">
+              {!showLockout ? (
+                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-secondary-fixed text-on-secondary-fixed shadow-sm">
+                  <span className="material-symbols-outlined text-[18px] text-secondary mt-0.5">warning</span>
+                  <div className="flex-1 text-xs">
+                    <span className="uppercase tracking-wider font-bold block text-secondary">Security Protocol Notice</span>
+                    <p className="text-on-secondary-fixed-variant leading-tight mt-0.5">
+                      3 consecutive failed sign-in attempts will trigger a 30-minute lockdown. For emergency node unlock, contact the designated Cluster Director.
+                    </p>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex items-start gap-3 p-3 rounded-xl bg-error text-on-error shadow-md">
+                  <span className="material-symbols-outlined text-[20px] text-on-error mt-0.5">lock_person</span>
+                  <div className="flex-1 text-xs">
+                    <div className="flex items-center justify-between">
+                      <span className="uppercase font-bold text-on-error tracking-wider">Session Suspended: Node Lockout</span>
+                      <span className="bg-on-error/20 px-2 py-0.5 rounded-full text-[10px]">Error #403-AUTH</span>
+                    </div>
+                    <p className="mt-1 leading-snug">
+                      Account locked due to consecutive failed attempts (Originating IP: <strong>103.21.58.12 - Mundra Cluster Hub</strong>). Automatic unlock escalation dispatched.
+                    </p>
+                    <div className="mt-2 flex items-center gap-2">
+                      <button onClick={() => setShowLockout(false)} className="px-2.5 py-1 bg-surface text-error rounded text-[11px] font-bold hover:bg-surface-variant transition-colors">
+                        Clear Lockout State
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Card Content */}
+            <section className="w-full bg-surface-container-lowest rounded-xl shadow-xl overflow-hidden relative">
+              <div className="h-1.5 w-full bg-gradient-to-r from-primary via-secondary to-primary-container"></div>
+              <div className="p-8 flex flex-col">
+                <div className="flex flex-col items-center text-center pb-5">
+                  <span className="material-symbols-outlined text-4xl text-primary mb-2">account_balance</span>
+                  <h1 className="text-xl font-bold text-on-surface">Central Administrator Portal</h1>
+                  <p className="text-xs text-primary font-semibold mt-1 flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Naari Shakti Initiative • Adani Foundation
+                    <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  </p>
+                  <p className="text-xs text-on-surface-variant mt-1">
+                    Secure single sign-on access point for Gujarat Craft Clusters & SHG Enterprise Federations
+                  </p>
+                </div>
+
+                {state === 1 ? (
+                  <div className="flex flex-col space-y-4">
+                    <div className="flex flex-col gap-1.5">
+                      <label className="text-xs uppercase tracking-wider text-on-surface-variant font-bold flex items-center justify-between">
+                        <span>Select Administrative Role</span>
+                        <span className="text-primary font-normal cursor-pointer hover:underline">Role Help ?</span>
+                      </label>
+                      <div className="grid grid-cols-3 gap-2">
+                        {['State Admin', 'Cluster Lead', 'Auditor'].map(r => (
+                          <button
+                            key={r}
+                            type="button"
+                            onClick={() => setSelectedRole(r)}
+                            className={`flex flex-col items-center justify-center py-2 px-2 rounded-lg text-center transition-all ${
+                              selectedRole === r ? 'bg-primary text-on-primary font-bold shadow-sm' : 'bg-surface-container text-on-surface-variant hover:bg-surface-container-high'
+                            }`}
+                          >
+                            <span className="material-symbols-outlined text-[18px]">
+                              {r === 'State Admin' ? 'account_balance' : r === 'Cluster Lead' ? 'hub' : 'fact_check'}
+                            </span>
+                            <span className="text-[11px] mt-0.5">{r}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col gap-1">
+                      <div className="flex items-center justify-between">
+                        <label className="text-xs text-on-surface font-semibold">Official Email or Mobile Number</label>
+                        <button className="inline-flex items-center gap-1 text-primary text-[11px] hover:underline" type="button">
+                          <span className="material-symbols-outlined text-[14px]">volume_up</span>
+                          <span>Voice Help</span>
+                        </button>
+                      </div>
+                      <div className="relative flex items-center">
+                        <span className="absolute left-3 text-outline flex items-center pointer-events-none">
+                          <span className="material-symbols-outlined text-[18px]">badge</span>
+                        </span>
+                        <input 
+                          className="w-full pl-9 pr-10 py-2 bg-surface-container-low rounded-lg text-xs text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
+                          defaultValue="lead.auditor@saheli.org"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col gap-1">
+                      <div className="flex items-center justify-between">
+                        <label className="text-xs text-on-surface font-semibold">Administrator Password</label>
+                        <a className="text-primary hover:underline text-[11px]" href="#reset">Forgot Password?</a>
+                      </div>
+                      <div className="relative flex items-center">
+                        <span className="absolute left-3 text-outline flex items-center pointer-events-none">
+                          <span className="material-symbols-outlined text-[18px]">lock</span>
+                        </span>
+                        <input 
+                          type={showPass ? 'text' : 'password'}
+                          className="w-full pl-9 pr-10 py-2 bg-surface-container-low rounded-lg text-xs text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
+                          defaultValue="SecretP@ssw0rd2024"
+                        />
+                        <button type="button" onClick={() => setShowPass(!showPass)} className="absolute right-3 text-outline hover:text-on-surface">
+                          <span className="material-symbols-outlined text-[18px]">{showPass ? 'visibility_off' : 'visibility'}</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between pt-1">
+                      <label className="flex items-center gap-2 cursor-pointer text-xs text-on-surface-variant">
+                        <input type="checkbox" defaultChecked className="w-4 h-4 rounded text-primary focus:ring-primary accent-primary" />
+                        <span>Enforce FIDO2 Hardware Check</span>
+                      </label>
+                      <span className="text-[10px] text-secondary bg-secondary-fixed/50 px-2 py-0.5 rounded font-bold">HSM Enforced</span>
+                    </div>
+
+                    <button 
+                      type="button" 
+                      onClick={() => setState(2)}
+                      className="w-full mt-2 py-2.5 px-4 rounded-lg bg-primary-container text-on-primary font-bold text-sm tracking-wide hover:brightness-110 active:brightness-95 transition-all flex items-center justify-center gap-2 shadow-md"
+                    >
+                      <span>Proceed to Dual-Token 2FA</span>
+                      <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                    </button>
+                  </div>
+                ) : (
+                  <div className="flex flex-col space-y-4">
+                    <div className="p-3 rounded-lg bg-surface-container flex items-start gap-3">
+                      <div className="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed shrink-0">
+                        <span className="material-symbols-outlined text-[18px]">smartphone</span>
+                      </div>
+                      <div className="flex flex-col text-xs">
+                        <span className="font-bold text-on-surface">Two-Factor Dual Token Challenge</span>
+                        <p className="text-on-surface-variant mt-0.5 leading-snug">
+                          Enter 6-digit code dispatched to registered mobile ending in <strong>••82</strong>.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col items-center gap-2 py-2">
+                      <span className="text-[11px] uppercase tracking-widest text-outline font-bold">One-Time Token</span>
+                      <div className="flex items-center justify-center gap-2 w-full">
+                        {['5', '8', '2', '4', '9', '1'].map((v, i) => (
+                          <input 
+                            key={i} 
+                            type="text" 
+                            maxLength="1" 
+                            defaultValue={v} 
+                            className="w-10 h-11 text-center font-bold text-base rounded-lg bg-surface-container text-on-surface focus:ring-2 focus:ring-primary focus:outline-none"
+                          />
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between text-xs px-1">
+                      <span className="text-on-surface-variant flex items-center gap-1">
+                        <span className="material-symbols-outlined text-[16px] text-outline">timelapse</span>
+                        <span>Resend in <strong className="text-primary font-bold">00:42</strong></span>
+                      </span>
+                      <button className="text-tertiary-container hover:underline font-bold text-xs flex items-center gap-1" type="button">
+                        <span className="material-symbols-outlined text-[14px]">chat</span>
+                        <span>Send WhatsApp</span>
+                      </button>
+                    </div>
+
+                    <div className="p-2.5 bg-surface-container-low rounded-lg flex items-start gap-2.5">
+                      <input type="checkbox" id="trusted" defaultChecked className="mt-0.5 w-4 h-4 rounded text-primary focus:ring-primary accent-primary" />
+                      <label htmlFor="trusted" className="text-xs text-on-surface leading-tight cursor-pointer">
+                        <strong>Remember workstation for 30 days</strong>
+                        <span className="block text-[11px] text-on-surface-variant">Designated office node (Taluka HQ Gateway)</span>
+                      </label>
+                    </div>
+
+                    <div className="flex items-center gap-3 pt-2">
+                      <button onClick={() => setState(1)} className="w-1/3 py-2 px-3 rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors text-xs font-bold" type="button">
+                        Back
+                      </button>
+                      <button onClick={() => navigate('/dashboard')} className="w-2/3 py-2 px-4 rounded-lg bg-primary text-on-primary text-xs font-bold hover:brightness-110 transition-all shadow-md flex items-center justify-center gap-1.5" type="button">
+                        <span className="material-symbols-outlined text-[16px]">verified</span>
+                        <span>Verify & Enter Dashboard</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                <div className="mt-6 pt-3 bg-surface-container-low/50 rounded-lg p-2.5 text-center text-[11px] text-outline flex items-center justify-center gap-1.5">
+                  <span className="material-symbols-outlined text-[14px]">lock</span>
+                  <span>Protected by TLS 1.3 End-to-End Encryption • Aadhaar Vault Compliant</span>
+                </div>
+              </div>
+            </section>
+
+            <div className="flex items-center justify-between w-full mt-3 px-2 text-[11px] text-on-surface-variant">
+              <span>Target Cluster: <strong>Mundra Handicraft SEZ #08</strong></span>
+              <span>Audit Cycle: FY24-Q3</span>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // Screen 2: Dashboard
+    function DashboardScreen() {
+      const navigate = useNavigate();
+
+      return (
+        <AppLayout>
+          <div className="flex flex-col w-full gap-5">
+            {/* Pinned Maker-Checker Banner */}
+            <section className="w-full bg-surface-container-low rounded-xl p-4 shadow-sm relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-secondary-container"></div>
+              <div className="flex items-center gap-3 pl-1">
+                <div className="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary shrink-0">
+                  <span className="material-symbols-outlined text-[24px]">verified_user</span>
+                </div>
+                <div>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary text-on-primary font-bold">Tier-2 Dual Sign-Off</span>
+                    <span className="text-sm font-bold text-on-surface">Maker-Checker Protocol Enforced</span>
+                  </div>
+                  <p className="text-xs text-on-surface-variant mt-0.5">
+                    <span className="font-semibold text-primary">4 high-value disbursements (&gt;₹25,000)</span> and <span className="font-semibold text-secondary">2 vendor blacklists</span> require supervisory sign-off before 18:00 IST cutoff.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 self-end md:self-auto shrink-0">
+                <button onClick={() => navigate('/approvals/vendors')} className="px-3 py-1.5 rounded-lg bg-surface-container-highest text-on-surface hover:bg-surface-variant text-xs font-semibold flex items-center gap-1 transition-colors">
+                  <span>Batch Log (B-104)</span>
+                </button>
+                <button onClick={() => navigate('/approvals/vendors')} className="px-3 py-1.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container text-xs font-bold shadow-sm transition-all flex items-center gap-1.5">
+                  <span>Review Items (6)</span>
+                  <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                </button>
+              </div>
+            </section>
+
+            {/* KPI Tiles */}
+            <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3">
+              <div className="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm flex flex-col justify-between hover:bg-surface-bright transition-colors cursor-pointer" onClick={() => navigate('/approvals/listings')}>
+                <div className="flex items-start justify-between">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-outline">Live Orders</span>
+                  <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-tertiary-container/15 text-tertiary flex items-center gap-0.5">
+                    <span className="material-symbols-outlined text-[12px]">trending_up</span>14%
+                  </span>
+                </div>
+                <div className="my-1">
+                  <div className="text-2xl font-bold text-on-surface flex items-baseline gap-1">
+                    <span>128</span>
+                    <span className="text-[10px] text-outline font-normal">active</span>
+                  </div>
+                </div>
+                <div className="bg-surface-container-low/60 rounded p-1.5 text-[11px]">
+                  <div className="flex justify-between font-semibold"><span>In-Prep: 42</span><span>Transit: 68</span></div>
+                </div>
+              </div>
+
+              <div className="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm flex flex-col justify-between">
+                <div className="flex items-start justify-between">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-outline">Custom Requests</span>
+                  <span className="p-1 rounded-full bg-secondary/10 text-secondary">
+                    <span className="material-symbols-outlined text-[16px]">draw</span>
+                  </span>
+                </div>
+                <div className="my-1">
+                  <div className="text-2xl font-bold text-on-surface">14</div>
+                  <div className="text-xs text-secondary font-bold">₹48,200 <span className="text-[10px] text-outline font-normal">pipeline</span></div>
+                </div>
+                <div className="bg-surface-container-low/60 rounded p-1.5 text-[11px] flex justify-between">
+                  <span>Quotes: <strong>5</strong></span>
+                  <span>Review: <strong>9</strong></span>
+                </div>
+              </div>
+
+              <div className="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm flex flex-col justify-between cursor-pointer" onClick={() => navigate('/users')}>
+                <div className="flex items-start justify-between">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-outline">Active Providers</span>
+                  <span className="inline-flex items-center gap-1 text-[10px] text-tertiary font-bold">
+                    <span className="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>84 online
+                  </span>
+                </div>
+                <div className="my-1">
+                  <div className="text-2xl font-bold text-on-surface">312</div>
+                  <div className="text-xs text-on-surface-variant">Artisans & Runners</div>
+                </div>
+                <div className="grid grid-cols-3 gap-1 text-center text-[10px] bg-surface-container-low/60 rounded p-1">
+                  <div>Mundra: <strong>142</strong></div>
+                  <div>Bhuj: <strong>118</strong></div>
+                  <div>Mandvi: <strong>52</strong></div>
+                </div>
+              </div>
+
+              <div className="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm flex flex-col justify-between cursor-pointer" onClick={() => navigate('/approvals/vendors')}>
+                <div className="flex items-start justify-between">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-outline">Pending Approvals</span>
+                  <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-secondary-container text-on-secondary-container font-bold">3 SLA Risk</span>
+                </div>
+                <div className="my-1">
+                  <div className="text-2xl font-bold text-on-surface">15 in queue</div>
+                  <div className="text-xs text-on-surface-variant">9 Vendors • 6 Listings</div>
+                </div>
+                <div className="bg-surface-container-low/60 rounded p-1.5 text-[11px] flex justify-between">
+                  <span>Avg SLA:</span>
+                  <span className="font-bold text-secondary">4.2 hrs</span>
+                </div>
+              </div>
+
+              <div className="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm flex flex-col justify-between">
+                <div className="flex items-start justify-between">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-outline">SLA Breaches</span>
+                  <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-error-container text-on-error-container font-bold">Active</span>
+                </div>
+                <div className="my-1">
+                  <div className="text-2xl font-bold text-error">3</div>
+                  <div className="text-xs text-error">2 Khedoi • 1 Stitch</div>
+                </div>
+                <div className="bg-error-container/20 rounded p-1.5 text-[11px] text-error font-bold flex justify-between">
+                  <span>Max Lapse:</span>
+                  <span>+18h Overdue</span>
+                </div>
+              </div>
+
+              <div className="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm flex flex-col justify-between">
+                <div className="flex items-start justify-between">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-outline">UPI Settlement</span>
+                  <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-tertiary-container/15 text-tertiary font-bold">98.2%</span>
+                </div>
+                <div className="my-1">
+                  <div className="text-xl font-bold text-on-surface">₹2,84,500</div>
+                  <div className="text-xs text-tertiary">Success Today</div>
+                </div>
+                <div className="bg-surface-container-low/60 rounded p-1.5 text-[10px] flex justify-between text-secondary">
+                  <span>Pending (4): ₹12,400</span>
+                </div>
+              </div>
+            </section>
+
+            {/* GIS Radar + Incidents */}
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+              {/* Radar Map view */}
+              <section className="xl:col-span-7 bg-surface-container-lowest rounded-xl shadow-sm p-4 flex flex-col gap-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="material-symbols-outlined text-primary text-[20px]">explore</span>
+                      <h2 className="font-bold text-base text-on-surface">Kutch Craft Cluster GIS Radar</h2>
+                      <span className="px-2 py-0.5 rounded-full text-[10px] bg-tertiary-container text-on-tertiary uppercase font-bold">Real-time</span>
+                    </div>
+                    <p className="text-xs text-on-surface-variant">Live telemetry across Mundra, Bhuj, Mandvi, and Anjar corridors</p>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <button onClick={() => navigate('/geography')} className="text-xs text-primary font-bold hover:underline">Full Map Editor →</button>
+                  </div>
+                </div>
+
+                <div className="relative w-full h-80 rounded-xl bg-surface-container-low overflow-hidden shadow-inner flex items-center justify-center border border-surface-container">
+                  <svg className="absolute inset-0 w-full h-full text-surface-container-high/60" fill="none" preserveAspectRatio="xMidYMid slice" viewBox="0 0 800 500">
+                    <path d="M 0,380 C 120,390 220,440 340,430 C 460,420 520,470 650,450 C 720,440 760,410 800,430 L 800,500 L 0,500 Z" fill="currentColor" opacity="0.4"></path>
+                    <path d="M 10,220 C 180,240 260,200 390,260 C 510,310 680,280 800,310" opacity="0.5" stroke="currentColor" strokeDasharray="6,6" strokeWidth="2"></path>
+                    <path d="M 240,120 L 360,220 L 520,290 L 680,270" opacity="0.4" stroke="currentColor" strokeWidth="1.5"></path>
+                    <text fill="#86727b" fontSize="12" fontWeight="700" x="340" y="190">BHUJ CRAFT HUB</text>
+                    <text fill="#86727b" fontSize="11" fontWeight="700" x="490" y="275">ANJAR</text>
+                    <text fill="#86727b" fontSize="12" fontWeight="700" x="270" y="380">MUNDRA RURAL & PORT</text>
+                  </svg>
+
+                  {/* Pins */}
+                  <div className="absolute left-[45%] top-[40%] cursor-pointer group" onClick={() => navigate('/users/USR-10482')}>
+                    <div className="w-8 h-8 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center shadow-md animate-bounce">
+                      <span className="material-symbols-outlined text-[16px]">brush</span>
+                    </div>
+                  </div>
+                  <div className="absolute left-[38%] top-[70%] cursor-pointer" onClick={() => navigate('/geography')}>
+                    <div className="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md">
+                      <span className="material-symbols-outlined text-[15px]">moped</span>
+                    </div>
+                  </div>
+                  <div className="absolute left-[54%] top-[54%] cursor-pointer">
+                    <div className="w-7 h-7 rounded-full bg-error text-on-error flex items-center justify-center shadow-md">
+                      <span className="material-symbols-outlined text-[16px]">crisis_alert</span>
+                    </div>
+                  </div>
+
+                  <div className="absolute bottom-2 left-2 bg-surface-container-lowest/90 px-2.5 py-1 rounded-lg text-[10px] flex items-center gap-3 font-semibold shadow-xs">
+                    <span className="flex items-center gap-1 text-tertiary"><span className="w-2 h-2 rounded-full bg-tertiary"></span>Craft Cell</span>
+                    <span className="flex items-center gap-1 text-primary"><span className="w-2 h-2 rounded-full bg-primary"></span>Runner</span>
+                    <span className="flex items-center gap-1 text-error"><span className="w-2 h-2 rounded-full bg-error"></span>Alert/Delay</span>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-4 gap-2 pt-1 text-center">
+                  <div className="p-2 rounded bg-surface-container-low text-xs">
+                    <span className="text-outline block text-[10px]">Mundra</span>
+                    <strong>86% Cap</strong>
+                  </div>
+                  <div className="p-2 rounded bg-surface-container-low text-xs">
+                    <span className="text-outline block text-[10px]">Bhuj Belt</span>
+                    <strong className="text-secondary">94% Cap</strong>
+                  </div>
+                  <div className="p-2 rounded bg-surface-container-low text-xs">
+                    <span className="text-outline block text-[10px]">Mandvi</span>
+                    <strong className="text-error">42% Cap</strong>
+                  </div>
+                  <div className="p-2 rounded bg-surface-container-low text-xs">
+                    <span className="text-outline block text-[10px]">Anjar</span>
+                    <strong className="text-tertiary">78% Cap</strong>
+                  </div>
+                </div>
+              </section>
+
+              {/* Incidents Board */}
+              <section className="xl:col-span-5 bg-surface-container-lowest rounded-xl shadow-sm p-4 flex flex-col gap-3">
+                <div className="flex items-center justify-between pb-1 border-b border-surface-container">
+                  <div className="flex items-center gap-2">
+                    <div className="w-7 h-7 rounded bg-error-container text-error flex items-center justify-center">
+                      <span className="material-symbols-outlined text-[18px]">notifications_active</span>
+                    </div>
+                    <div>
+                      <h2 className="font-bold text-sm text-on-surface">Incident Alert Centre</h2>
+                      <span className="text-[11px] text-on-surface-variant">5 operational anomalies flagged</span>
+                    </div>
+                  </div>
+                  <button className="text-xs text-primary font-bold hover:underline">Filter (5)</button>
+                </div>
+
+                <div className="flex flex-col gap-2.5">
+                  <article className="p-3 rounded-lg bg-error-container/15 border-l-4 border-error text-xs flex flex-col gap-1">
+                    <div className="flex items-center justify-between font-bold">
+                      <span className="text-error uppercase text-[10px] bg-error text-on-error px-1.5 py-0.5 rounded">Stuck Order #SH-10482</span>
+                      <span className="text-error">&gt;48h Scan Lapse</span>
+                    </div>
+                    <p className="text-on-surface">Custom Bandhani Dress by <span className="font-semibold text-primary">Meena Solanki</span> (Khedoi Hub) not checked at transit node.</p>
+                    <div className="flex items-center justify-end gap-1.5 pt-1">
+                      <button onClick={() => navigate('/approvals/vendors')} className="px-2 py-1 rounded bg-surface-container-lowest text-on-surface hover:bg-surface-container text-[11px] font-semibold">Details</button>
+                      <button onClick={() => navigate('/delegation')} className="px-2 py-1 rounded bg-error text-on-error text-[11px] font-bold">Assign Runner</button>
+                    </div>
+                  </article>
+
+                  <article className="p-3 rounded-lg bg-secondary-container/15 border-l-4 border-secondary text-xs flex flex-col gap-1">
+                    <div className="flex items-center justify-between font-bold">
+                      <span className="text-secondary uppercase text-[10px]">UPI Mismatch • Ref #PY-9021</span>
+                      <span className="text-secondary font-mono">₹4,850</span>
+                    </div>
+                    <p className="text-on-surface">Payout to <strong>Sunita Patel</strong> rejected: Beneficiary listed as <em>Sunita Arvind Vankar</em>.</p>
+                    <div className="flex items-center justify-end gap-1.5 pt-1">
+                      <button onClick={() => navigate('/duplicates')} className="px-2 py-1 rounded bg-secondary text-on-secondary text-[11px] font-bold">Resolve Identity</button>
+                    </div>
+                  </article>
+
+                  <article className="p-3 rounded-lg bg-tertiary-container/10 border-l-4 border-tertiary text-xs flex flex-col gap-1">
+                    <div className="flex items-center justify-between font-bold">
+                      <span className="text-tertiary uppercase text-[10px]">Coverage Gap Alert</span>
+                      <span className="text-tertiary">Upcoming Weekend</span>
+                    </div>
+                    <p className="text-on-surface">Surge demand for bridal parlour services expected. Only 3 verified artisans currently active.</p>
+                  </article>
+                </div>
+              </section>
+            </div>
+
+            {/* Quick Batch Table */}
+            <section className="w-full bg-surface-container-lowest rounded-xl shadow-sm p-4 flex flex-col gap-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h2 className="font-bold text-base text-on-surface flex items-center gap-2">
+                    <span className="material-symbols-outlined text-secondary text-[20px]">auto_stories</span>
+                    High-Priority Batch Disbursement Ledger
+                  </h2>
+                  <p className="text-xs text-on-surface-variant">Review handloom deliverables before executing dual-sign batch transfers</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button onClick={() => navigate('/approvals/vendors')} className="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-bold hover:bg-primary-container transition-colors">
+                    Go to Full Queue (28) →
+                  </button>
+                </div>
+              </div>
+
+              <div className="overflow-x-auto rounded-lg border border-surface-container">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead className="bg-surface-container-low text-outline font-bold uppercase tracking-wider text-[11px]">
+                    <tr>
+                      <th className="py-2.5 px-3">Artisan</th>
+                      <th className="py-2.5 px-3">Craft</th>
+                      <th className="py-2.5 px-3">Cluster</th>
+                      <th className="py-2.5 px-3 text-right">Disbursement</th>
+                      <th className="py-2.5 px-3">Audit</th>
+                      <th className="py-2.5 px-3 text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-surface-container">
+                    <tr className="hover:bg-primary/5 transition-colors cursor-pointer" onClick={() => navigate('/users/USR-10482')}>
+                      <td className="py-2 px-3 font-semibold text-primary">Radha Ben Vankar</td>
+                      <td className="py-2 px-3">Ajrakh Block Print</td>
+                      <td className="py-2 px-3 text-on-surface-variant">Dhamadka</td>
+                      <td className="py-2 px-3 text-right font-bold font-mono">₹32,400</td>
+                      <td className="py-2 px-3"><span className="text-tertiary font-bold text-[10px] bg-tertiary/10 px-1.5 py-0.5 rounded">100% Passed</span></td>
+                      <td className="py-2 px-3 text-right">
+                        <button className="px-2 py-1 rounded bg-primary text-on-primary text-[11px] font-bold">Dual Sign</button>
+                      </td>
+                    </tr>
+                    <tr className="hover:bg-primary/5 transition-colors cursor-pointer" onClick={() => navigate('/approvals/dossier')}>
+                      <td className="py-2 px-3 font-semibold text-primary">Sunita Devji Patel</td>
+                      <td className="py-2 px-3">Lippan & Mud Art</td>
+                      <td className="py-2 px-3 text-on-surface-variant">Mundra Baroi</td>
+                      <td className="py-2 px-3 text-right font-bold font-mono">₹28,750</td>
+                      <td className="py-2 px-3"><span className="text-secondary font-bold text-[10px] bg-secondary/15 px-1.5 py-0.5 rounded">Sample Pending</span></td>
+                      <td className="py-2 px-3 text-right">
+                        <button className="px-2 py-1 rounded bg-secondary text-on-secondary text-[11px] font-bold">Audit Dossier</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </AppLayout>
+      );
+    }
+
+    // Screen 3: Vendor Registration Queue
+    function VendorQueueScreen() {
+      const navigate = useNavigate();
+
+      return (
+        <AppLayout>
+          <div className="flex flex-col w-full gap-4">
+            <div className="bg-secondary-fixed/50 px-4 py-2.5 rounded-xl flex items-center justify-between text-xs text-on-secondary-fixed shadow-sm">
+              <div className="flex items-center gap-2">
+                <span className="material-symbols-outlined text-secondary text-[18px]">warning</span>
+                <span><strong>SLA Critical Notice:</strong> 5 applications crossed the 72h turnaround threshold in Mundra & Bhuj.</span>
+              </div>
+              <span className="font-bold uppercase text-[10px] text-secondary">Sync Live</span>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h1 className="text-xl font-bold text-primary">Vendor Registration Queue</h1>
+                <p className="text-xs text-on-surface-variant mt-0.5">28 Total applications (9 Pending Super Admin Decision)</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button onClick={() => navigate('/approvals/dossier')} className="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-bold shadow-sm flex items-center gap-1">
+                  <span>Open Selected Dossier (#APP-10482)</span>
+                  <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Metrics */}
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <div className="bg-surface-container-lowest p-3.5 rounded-xl shadow-xs">
+                <span className="text-[10px] font-bold uppercase text-outline">Awaiting Final Review</span>
+                <div className="text-2xl font-bold text-primary mt-1">09</div>
+                <div className="text-[11px] text-outline mt-0.5">Ready for signature</div>
+              </div>
+              <div className="bg-surface-container-lowest p-3.5 rounded-xl shadow-xs">
+                <span className="text-[10px] font-bold uppercase text-outline">Sub-Leader Queue</span>
+                <div className="text-2xl font-bold text-on-surface mt-1">06</div>
+                <div className="text-[11px] text-outline mt-0.5">Physical visit pending</div>
+              </div>
+              <div className="bg-surface-container-lowest p-3.5 rounded-xl shadow-xs">
+                <span className="text-[10px] font-bold uppercase text-outline">SLA Breached (&gt;72h)</span>
+                <div className="text-2xl font-bold text-error mt-1">05</div>
+                <div className="text-[11px] text-error font-semibold mt-0.5">Critical attention</div>
+              </div>
+              <div className="bg-surface-container-lowest p-3.5 rounded-xl shadow-xs">
+                <span className="text-[10px] font-bold uppercase text-outline">Approved This Week</span>
+                <div className="text-2xl font-bold text-tertiary mt-1">42</div>
+                <div className="text-[11px] text-tertiary font-semibold mt-0.5">+18% vs target</div>
+              </div>
+            </div>
+
+            {/* Table */}
+            <div className="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+              <div className="p-3 bg-surface-container-low flex items-center justify-between text-xs">
+                <span className="font-bold text-on-surface">Queue Ledger (Filtered: Mundra & Bhuj)</span>
+                <span className="text-outline">Showing 5 of 28 applicants</span>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-surface-container-low/60 uppercase font-bold text-outline text-[11px]">
+                    <tr>
+                      <th className="py-2 px-3">Applicant & ID</th>
+                      <th className="py-2 px-3">Role</th>
+                      <th className="py-2 px-3">Work Group</th>
+                      <th className="py-2 px-3">Cluster</th>
+                      <th className="py-2 px-3">Leader Rec</th>
+                      <th className="py-2 px-3">Status</th>
+                      <th className="py-2 px-3 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-surface-container">
+                    <tr className="hover:bg-primary/5 transition-colors cursor-pointer bg-primary-fixed/10" onClick={() => navigate('/approvals/dossier')}>
+                      <td className="py-2.5 px-3">
+                        <div className="font-bold text-primary">Sunita Devji Patel</div>
+                        <div className="text-[11px] text-outline font-mono">#APP-10482 • 98••••3210</div>
+                      </td>
+                      <td className="py-2.5 px-3"><span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary-fixed text-on-primary-fixed">Seller Artisan</span></td>
+                      <td className="py-2.5 px-3">Stitching & Suf</td>
+                      <td className="py-2.5 px-3">Mundra Baroi</td>
+                      <td className="py-2.5 px-3"><span className="text-tertiary font-bold flex items-center gap-1"><span className="material-symbols-outlined text-[14px]">check_circle</span>Recommend</span></td>
+                      <td className="py-2.5 px-3"><span className="px-2 py-0.5 rounded text-[10px] bg-secondary-fixed text-on-secondary-fixed font-bold">Pending Admin</span></td>
+                      <td className="py-2.5 px-3 text-right">
+                        <button className="px-2.5 py-1 rounded bg-primary text-on-primary text-xs font-bold hover:bg-primary-container">Inspect Dossier →</button>
+                      </td>
+                    </tr>
+                    <tr className="hover:bg-primary/5 transition-colors cursor-pointer" onClick={() => navigate('/duplicates')}>
+                      <td className="py-2.5 px-3">
+                        <div className="font-bold text-on-surface">Meena Ben Solanki</div>
+                        <div className="text-[11px] text-outline font-mono">#APP-1042 • 94••••4491</div>
+                      </td>
+                      <td className="py-2.5 px-3"><span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-tertiary-fixed text-tertiary">Service Provider</span></td>
+                      <td className="py-2.5 px-3">Home Parlour & Spa</td>
+                      <td className="py-2.5 px-3">Bhuj West</td>
+                      <td className="py-2.5 px-3"><span className="text-secondary font-bold">Needs Info</span></td>
+                      <td className="py-2.5 px-3"><span className="px-2 py-0.5 rounded text-[10px] bg-error-container text-error font-bold">Flagged Match</span></td>
+                      <td className="py-2.5 px-3 text-right">
+                        <button onClick={(e) => { e.stopPropagation(); navigate('/duplicates'); }} className="px-2.5 py-1 rounded bg-secondary text-on-secondary text-xs font-bold">Resolve Match</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </AppLayout>
+      );
+    }
+
+    // Screen 4: Vendor Registration Detail Dossier
+    function VendorDossierScreen() {
+      const navigate = useNavigate();
+      const [revealed, setRevealed] = useState(false);
+      const [confirmed, setConfirmed] = useState(false);
+      const [docTab, setDocTab] = useState('aadhaar-f');
+
+      const handleApprove = () => {
+        if (!confirmed) {
+          alert('Mandatory Compliance Step: Please confirm that physical verification logs have been inspected.');
+          return;
+        }
+        alert('Success! Sunita Devji Patel (#APP-10482) is now accredited. Notification sent to artisan.');
+        navigate('/users/USR-10482');
+      };
+
+      return (
+        <AppLayout>
+          <div className="flex flex-col w-full pb-24 gap-4">
+            {/* Concurrent strip */}
+            <div className="w-full bg-secondary-fixed/50 text-on-secondary-fixed px-4 py-2 rounded-xl text-xs flex items-center justify-between shadow-xs">
+              <div className="flex items-center gap-2">
+                <span className="material-symbols-outlined text-secondary text-[20px]">warning</span>
+                <span>Sub-leader <strong>Hansa Ben Parmar</strong> reviewed this dossier (Action recorded).</span>
+              </div>
+              <span className="font-bold text-secondary uppercase text-[10px]">Lock Active</span>
+            </div>
+
+            {/* Title Header */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <button onClick={() => navigate('/approvals/vendors')} className="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface hover:bg-surface-variant transition-colors">
+                  <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+                </button>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-primary-fixed text-primary">Dossier #APP-10482</span>
+                    <h1 className="text-xl font-bold text-on-surface">Sunita Devji Patel</h1>
+                    <span className="text-xs text-on-surface-variant">| Mundra Cluster SHG-88</span>
+                  </div>
+                  <p className="text-xs text-on-surface-variant mt-0.5">Submission 21 Oct 2024 • Aadhaar-linked Rural Enterprise Application</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="px-3 py-1 rounded-full bg-secondary-fixed/40 text-secondary text-xs font-bold">Pending Admin Decision</span>
+                <span className="px-3 py-1 rounded-full bg-error-container text-error text-xs font-bold">SLA: 4 hrs left</span>
+              </div>
+            </div>
+
+            {/* 3-Col Review Grid */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              {/* Left Bio Card */}
+              <div className="lg:col-span-4 flex flex-col gap-4">
+                <div className="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-3">
+                  <div className="flex items-start gap-3">
+                    <img 
+                      className="w-16 h-16 rounded-xl object-cover shadow-sm bg-surface-container" 
+                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsNXTmeGPAoGMstr4GLjspZQuobmqkIdXi250CBeXOXnKQpr9UKQbHbHcphF186tkamb2bVce08FfvRNb87JN2kwGm2abCEpedSZNz5uVRca7h5HKplES2IDvLCEsS33QY4_AVkcI6RmvcagzMwtFk4CbWyPmE5HK4x30Ynxipi2aD4EmQjh9a7UOrwPc8IzMwdHBBaMCYeqoYbAAumSGQb_AcvVU79o2YuYXKoszIguPbiev6DAL2" 
+                      alt="Artisan portrait" 
+                    />
+                    <div>
+                      <div className="text-xs font-bold uppercase text-primary tracking-wider">Applicant Bio</div>
+                      <div className="font-bold text-sm text-on-surface">Sunita D. Patel</div>
+                      <div className="text-xs text-on-surface-variant mt-0.5">34 yrs • Female • Gujarati/Hindi</div>
+                      <span className="mt-1 inline-block px-1.5 py-0.5 rounded bg-surface-container text-[10px] font-mono">SHG-MND-4029</span>
+                    </div>
+                  </div>
+
+                  <div className="h-px bg-surface-container-high w-full"></div>
+
+                  <div className="flex flex-col gap-2 text-xs">
+                    <span className="text-[10px] uppercase font-bold text-outline">Coordinates</span>
+                    <div className="p-2 rounded bg-surface-container-low flex justify-between items-center">
+                      <div>
+                        <div className="text-[10px] text-on-surface-variant">Phone</div>
+                        <div className="font-mono font-semibold">{revealed ? '+91 98251 43210' : '98••••3210'}</div>
+                      </div>
+                      <button onClick={() => setRevealed(!revealed)} className="text-primary font-bold text-[11px] underline">
+                        {revealed ? 'Hide' : 'Reveal'}
+                      </button>
+                    </div>
+
+                    <div className="p-2 rounded bg-surface-container-low">
+                      <div className="text-[10px] text-on-surface-variant">Bank A/C</div>
+                      <div className="font-semibold">HDFC Bank, Mundra • ••••••••5812</div>
+                      <div className="text-[10px] text-tertiary font-bold mt-0.5">Penny Drop: Verified Match</div>
+                    </div>
+
+                    <div className="p-2 rounded bg-surface-container-low">
+                      <div className="text-[10px] text-on-surface-variant">Speciality</div>
+                      <div className="font-semibold text-primary">Stitching & Traditional Embroidery</div>
+                      <div className="text-xs text-on-surface-variant mt-0.5">Kutchi Bharat, Mirror Work, Aari Border</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Middle Work Samples & KYC Viewer */}
+              <div className="lg:col-span-5 flex flex-col gap-4">
+                <div className="bg-surface-container-lowest rounded-xl p-4 shadow-sm">
+                  <div className="flex items-center justify-between mb-3">
+                    <h3 className="font-bold text-sm text-on-surface">Submitted Work Samples (4)</h3>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-tertiary-fixed text-tertiary">Inspection: Passed</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <div className="rounded overflow-hidden bg-surface-container-low p-1 text-xs">
+                      <div className="h-24 bg-surface-variant rounded overflow-hidden">
+                        <img className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2qFGLjg-22ZVY_fQXEE8-BSzmP6l5_4KIt7_M0daJuwfuW-XFc3oYsITcmMQPEoW08Ezj-6na8WihqZuk1vsB5TxjeUSWYWUWDYdK6gq1d0_OQNbyxo62d7SPsump_jO2X0QCYNwbyc-7clx_RuEYzgAUQ4i4PBPPOt8A7hv4B6YgC6ohM7891IHePAJaQ4pM-1GNqbC2esvd6mbPkJBtiotgN1zxJxXM6MZk4FP7PObtJAMM-cqq" alt="Sample 1" />
+                      </div>
+                      <span className="block font-bold mt-1 truncate">Kutchi Kurta Aari</span>
+                    </div>
+                    <div className="rounded overflow-hidden bg-surface-container-low p-1 text-xs">
+                      <div className="h-24 bg-surface-variant rounded overflow-hidden">
+                        <img className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8N-E2ueOkH6UcnJ1SGyV8WMP4uzeb1F2Y3uimxjH6Sl1VnLi12RPSDP9UI6B01jUxibbp3FNiwvilAAoIyd3RvJ5JXaVkpADNaXJvARp5nnRRMvjMaMf48zmtcBH4KKdHR-t-07kBSg2GxKEeW-W7dh8ru414RhDrCvMtOoJM6_Tnod0sZ4sAE9lxVBXEwpf9DsGkSpnGsK8WjVH2WbSyu0zhZl8M_GMg_DRmd5S65ZR1nsggpr0s" alt="Sample 2" />
+                      </div>
+                      <span className="block font-bold mt-1 truncate">Embroidered Silk Border</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-2">
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-bold text-sm text-on-surface">KYC Document Viewer</h3>
+                    <span className="text-[10px] text-tertiary font-bold bg-tertiary/10 px-2 py-0.5 rounded-full">DigiLocker Verified</span>
+                  </div>
+                  <div className="flex gap-1 p-1 bg-surface-container-low rounded text-xs">
+                    <button onClick={() => setDocTab('aadhaar-f')} className={`flex-1 py-1 rounded ${docTab === 'aadhaar-f' ? 'bg-surface-container-lowest font-bold text-primary shadow-xs' : 'text-on-surface-variant'}`}>Aadhaar Front</button>
+                    <button onClick={() => setDocTab('aadhaar-b')} className={`flex-1 py-1 rounded ${docTab === 'aadhaar-b' ? 'bg-surface-container-lowest font-bold text-primary shadow-xs' : 'text-on-surface-variant'}`}>Aadhaar Back</button>
+                    <button onClick={() => setDocTab('passbook')} className={`flex-1 py-1 rounded ${docTab === 'passbook' ? 'bg-surface-container-lowest font-bold text-primary shadow-xs' : 'text-on-surface-variant'}`}>Passbook</button>
+                  </div>
+                  <div className="bg-surface-container-high rounded p-4 text-center text-xs text-on-surface-variant relative">
+                    <span className="font-mono text-outline block text-[10px]">WATERMARK: SAHELI AUDIT ONLY</span>
+                    <div className="my-3 font-semibold text-on-surface">UIDAI Identity Record Verified: Sunita Devji Patel</div>
+                    <span className="text-[11px] text-tertiary font-bold">SHA256: 4a8f9c...b12 (Authentic)</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Recommendation & Checklist */}
+              <div className="lg:col-span-3 flex flex-col gap-4">
+                <div className="bg-surface-container-lowest rounded-xl p-4 shadow-sm">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-[10px] font-bold uppercase text-secondary">Cluster Lead</span>
+                    <span className="px-2 py-0.5 rounded bg-tertiary-fixed text-tertiary font-bold text-[10px]">Recommended</span>
+                  </div>
+                  <div className="text-xs">
+                    <div className="font-bold text-on-surface">Hansa Ben Parmar</div>
+                    <div className="text-[11px] text-on-surface-variant">Mundra Stitching Lead</div>
+                    <p className="italic bg-surface-container-low p-2 rounded mt-2 text-[11px]">
+                      "Sunita Ben attended 3-day quality training. Craftsmanship is top grade. Ready for uniform orders."
+                    </p>
+                  </div>
+                </div>
+
+                <div className="bg-surface-container-lowest rounded-xl p-4 shadow-sm text-xs">
+                  <span className="font-bold text-outline text-[10px] uppercase block mb-2">Verification Checks</span>
+                  <div className="space-y-1.5">
+                    <div className="p-1.5 rounded bg-surface-container-low flex items-center justify-between">
+                      <span>Physical Workshop Visit</span>
+                      <span className="text-tertiary font-bold">Passed</span>
+                    </div>
+                    <div className="p-1.5 rounded bg-surface-container-low flex items-center justify-between">
+                      <span>Practical Score</span>
+                      <span className="text-primary font-bold">92/100</span>
+                    </div>
+                    <div className="p-1.5 rounded bg-secondary-fixed/30 flex items-center justify-between">
+                      <span>Fuzzy Name Check</span>
+                      <span className="text-secondary font-bold">95% Match</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Floating Bar */}
+            <div className="fixed bottom-0 left-[260px] right-0 bg-surface-container-lowest/95 backdrop-blur-md shadow-2xl px-6 py-3 z-30 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-surface-container">
+              <label className="flex items-center gap-2 cursor-pointer text-xs select-none">
+                <input 
+                  type="checkbox" 
+                  checked={confirmed} 
+                  onChange={(e) => setConfirmed(e.target.checked)} 
+                  className="w-4 h-4 rounded text-primary accent-primary" 
+                />
+                <span>I confirm that physical verification logs & craft standards have been inspected.</span>
+              </label>
+
+              <div className="flex items-center gap-2">
+                <button onClick={() => navigate('/duplicates')} className="px-3 py-1.5 rounded-lg bg-surface-container text-xs font-bold text-error hover:bg-error-container">
+                  Check Duplicates
+                </button>
+                <button onClick={handleApprove} className="px-4 py-2 rounded-lg bg-primary text-on-primary text-xs font-bold hover:bg-primary-container shadow-md flex items-center gap-1.5">
+                  <span className="material-symbols-outlined text-[16px]">verified</span>
+                  <span>Approve & Activate Vendor</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </AppLayout>
+      );
+    }
+
+    // Screen 5: Listing Detail Dossier (#LST-8921)
+    function ListingDossierScreen() {
+      const navigate = useNavigate();
+      const [acknowledged, setAcknowledged] = useState(false);
+
+      const handlePublish = () => {
+        if (!acknowledged) {
+          alert('Action required: Please review and check "Acknowledge +32% Price Jump" before publishing.');
+          return;
+        }
+        alert('Success! Dossier #LST-8921 has been marked APPROVED and is now live on the marketplace.');
+        navigate('/approvals/listings');
+      };
+
+      return (
+        <AppLayout>
+          <div className="flex flex-col w-full pb-24 gap-4">
+            <div className="flex items-center justify-between text-xs text-on-surface-variant">
+              <div className="flex items-center gap-1">
+                <span className="cursor-pointer hover:text-primary" onClick={() => navigate('/approvals/listings')}>Approvals</span>
+                <span>/</span>
+                <span className="font-bold text-primary">Dossier #LST-8921</span>
+              </div>
+              <span className="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-secondary font-bold text-[11px]">SLA: 05h 42m Left</span>
+            </div>
+
+            {/* Warning strip */}
+            <div className="p-3 rounded-xl bg-surface-container-high flex items-start gap-3 text-xs">
+              <span className="material-symbols-outlined text-secondary text-[20px]">warning</span>
+              <div className="flex-1">
+                <strong className="text-secondary">Significant Price Edit (+32.14%):</strong> Unit price increased ₹1,400 → ₹1,850.
+                Artisan states diameter expanded from 12-inch to 16-inch with 68 additional mirrors.
+              </div>
+            </div>
+
+            <div className="bg-surface-container-lowest rounded-xl p-4 shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-primary-fixed text-primary">#LST-8921</span>
+                    <h1 className="text-lg font-bold text-on-surface">Handmade Kutchi Peacock Mirror-work Wall Hanging (16" Toran)</h1>
+                  </div>
+                  <p className="text-xs text-on-surface-variant mt-0.5">Submitted by Sunita Devji Patel • Mundra Vankar Vas SHG-88 • GI-384 Certified</p>
+                </div>
+                <div className="text-right">
+                  <span className="text-[10px] uppercase text-outline block">Benchmark Band</span>
+                  <span className="text-base font-bold text-tertiary">₹1,600 – ₹2,000</span>
+                </div>
+              </div>
+            </div>
+
+            {/* 3 Columns */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              {/* Buyer Mock */}
+              <div className="lg:col-span-4 flex flex-col gap-3">
+                <div className="bg-surface-container-lowest rounded-xl p-3 shadow-sm text-xs">
+                  <div className="font-bold uppercase text-outline text-[10px] mb-2">Storefront Preview</div>
+                  <div className="rounded-lg bg-surface-container-low p-2">
+                    <div className="aspect-square bg-surface-variant rounded overflow-hidden relative">
+                      <img className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCA1RHI2fe8VrRBIBUTDMNZN21uO7N5UA0bKLFy9Twm57ZLTUGeAWBnBO1FKnPZ4u5Un--0BRTLKpBtx6znzwUad4h3P15F3Lu0arvaJ8PlYvSuLXpKJPPfdmXBWtGl8R6jn7w7pnJs_LH_WvcgyoJqND6JeFUSGqLwjkICL8wULMifbsoZyzPi6pqScmBq4wKi76f8ae2GZdBRlHib5z-WaKnfROBCnuJuJbx5dfp9pHFbmRmeFlNY" alt="Product" />
+                      <span className="absolute top-1 left-1 bg-primary text-on-primary text-[9px] font-bold px-1.5 py-0.2 rounded">GI Certified</span>
+                    </div>
+                    <div className="mt-2">
+                      <div className="font-bold text-sm text-on-surface">₹1,850 <span className="line-through text-outline text-xs">₹2,200</span></div>
+                      <div className="text-[11px] text-on-surface-variant mt-0.5">Handmade Kutchi Peacock Mirror-work Wall Hanging</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Spec Diff */}
+              <div className="lg:col-span-5 flex flex-col gap-3">
+                <div className="bg-surface-container-lowest rounded-xl p-4 shadow-sm text-xs flex flex-col gap-3">
+                  <h3 className="font-bold text-sm text-on-surface">Listing Specifications & Diff</h3>
+                  <div className="p-2.5 rounded bg-secondary-fixed/20 border-l-2 border-secondary">
+                    <div className="flex justify-between font-bold text-secondary">
+                      <span>Price Revision</span>
+                      <span>+32.14%</span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 mt-1">
+                      <div>Old Rate: <span className="line-through text-outline font-mono">₹1,400</span></div>
+                      <div>Requested: <span className="font-bold text-primary font-mono">₹1,850</span></div>
+                    </div>
+                  </div>
+
+                  <div className="p-2.5 rounded bg-surface-container-low">
+                    <div className="font-semibold text-on-surface">Dimensions & Construction</div>
+                    <div className="text-on-surface-variant mt-0.5">Diameter expanded to 16" (previously 12"). Pure raw silk base with 124 lead-free mirror inserts.</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Checklist & Endorsement */}
+              <div className="lg:col-span-3 flex flex-col gap-3 text-xs">
+                <div className="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex flex-col gap-2">
+                  <h4 className="font-bold text-sm text-on-surface">Review Checklist</h4>
+                  <label className="flex items-start gap-2 cursor-pointer">
+                    <input type="checkbox" defaultChecked className="mt-0.5 text-primary accent-primary" />
+                    <span>Material & Authenticity (Passed)</span>
+                  </label>
+                  <label className="flex items-start gap-2 cursor-pointer">
+                    <input type="checkbox" defaultChecked className="mt-0.5 text-primary accent-primary" />
+                    <span>Fair-Trade Corridor (Passed)</span>
+                  </label>
+                  <label className="flex items-start gap-2 cursor-pointer bg-secondary-fixed/20 p-2 rounded">
+                    <input 
+                      type="checkbox" 
+                      checked={acknowledged} 
+                      onChange={(e) => setAcknowledged(e.target.checked)} 
+                      className="mt-0.5 text-primary accent-primary" 
+                    />
+                    <span className="font-bold text-secondary">Acknowledge +32% Price Jump</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Bar */}
+            <div className="fixed bottom-0 left-[260px] right-0 bg-surface-container-lowest/95 backdrop-blur-md shadow-2xl px-6 py-3 z-30 flex items-center justify-between border-t border-surface-container">
+              <span className="text-xs text-on-surface-variant">Cluster Admin Decision: <strong>Kavita Rathod</strong></span>
+              <div className="flex items-center gap-2">
+                <button onClick={() => navigate('/approvals/listings')} className="px-3 py-1.5 rounded-lg bg-surface-container text-xs font-semibold">Back to Queue</button>
+                <button onClick={handlePublish} className="px-4 py-2 rounded-lg bg-primary text-on-primary text-xs font-bold hover:bg-primary-container shadow-md flex items-center gap-1.5">
+                  <span className="material-symbols-outlined text-[16px]">auto_awesome</span>
+                  <span>Approve & Publish</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </AppLayout>
+      );
+    }
+
+    // Screen 6: Listing Approvals Queue
+    function ListingQueueScreen() {
+      const navigate = useNavigate();
+
+      return (
+        <AppLayout>
+          <div className="flex flex-col w-full gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h1 className="text-xl font-bold text-on-surface">Listing Approval & Compliance Queue</h1>
+                <p className="text-xs text-on-surface-variant mt-0.5">28 Listings Pending Quality Assurance & Price Parity Review</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button className="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-bold shadow-sm">
+                  Bulk Approve Eligible (8)
+                </button>
+              </div>
+            </div>
+
+            <div className="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+              <div className="p-3 bg-surface-container-low flex items-center justify-between text-xs">
+                <span className="font-bold text-on-surface">Active Catalogue Listings</span>
+                <span className="text-outline">6 items displayed</span>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-surface-container-low/60 uppercase font-bold text-outline text-[11px]">
+                    <tr>
+                      <th className="py-2.5 px-3">Item & Details</th>
+                      <th className="py-2.5 px-3">Artisan</th>
+                      <th className="py-2.5 px-3 text-right">Price</th>
+                      <th className="py-2.5 px-3">Status</th>
+                      <th className="py-2.5 px-3">Flags</th>
+                      <th className="py-2.5 px-3 text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-surface-container">
+                    <tr className="hover:bg-primary/5 transition-colors cursor-pointer bg-error-container/10" onClick={() => navigate('/approvals/listing/8921')}>
+                      <td className="py-2.5 px-3 font-semibold text-primary">Kutchi Peacock Mirror Wall Hanging (#KUT-MR-409)</td>
+                      <td className="py-2.5 px-3">Sunita D. Patel</td>
+                      <td className="py-2.5 px-3 text-right font-mono font-bold">₹1,850</td>
+                      <td className="py-2.5 px-3"><span className="px-2 py-0.5 rounded text-[10px] bg-secondary-container text-on-secondary-container font-bold">Significant Edit</span></td>
+                      <td className="py-2.5 px-3"><span className="px-1.5 py-0.5 rounded bg-error text-on-error text-[10px] font-bold">Price Jump +32%</span></td>
+                      <td className="py-2.5 px-3 text-right">
+                        <button className="px-2.5 py-1 rounded bg-primary text-on-primary text-xs font-bold">Review Dossier →</button>
+                      </td>
+                    </tr>
+                    <tr className="hover:bg-primary/5 transition-colors cursor-pointer" onClick={() => navigate('/approvals/listing/8921')}>
+                      <td className="py-2.5 px-3 font-semibold text-on-surface">Natural Indigo Ajrakh Stole (#AJK-ST-112)</td>
+                      <td className="py-2.5 px-3">Fatima Begum Khatri</td>
+                      <td className="py-2.5 px-3 text-right font-mono font-bold">₹2,450</td>
+                      <td className="py-2.5 px-3"><span className="px-2 py-0.5 rounded text-[10px] bg-tertiary-fixed text-tertiary font-bold">New Listing</span></td>
+                      <td className="py-2.5 px-3"><span className="text-tertiary font-bold text-[10px]">GI Certified</span></td>
+                      <td className="py-2.5 px-3 text-right">
+                        <button className="px-2.5 py-1 rounded bg-surface-container-high text-on-surface text-xs font-semibold">Review</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </AppLayout>
+      );
+    }
+
+    // Screen 7: Platform User Directory
+    function UsersScreen() {
+      const navigate = useNavigate();
+      const [revealedAll, setRevealedAll] = useState(false);
+
+      return (
+        <AppLayout>
+          <div className="flex flex-col w-full gap-4">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div>
+                <h1 className="text-xl font-bold text-primary">Platform User Management</h1>
+                <p className="text-xs text-on-surface-variant mt-0.5">Master governance ledger across self-help craft federations and buyers (14,892 Registered)</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button onClick={() => setRevealedAll(!revealedAll)} className="px-3 py-1.5 rounded-lg bg-surface-container-high text-xs font-bold text-on-surface flex items-center gap-1">
+                  <span className="material-symbols-outlined text-[16px]">{revealedAll ? 'visibility_off' : 'visibility'}</span>
+                  <span>{revealedAll ? 'Mask PII' : 'Audit Reveal'}</span>
+                </button>
+                <button onClick={() => navigate('/delegation')} className="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-bold shadow-sm">
+                  Role Delegation Manager →
+                </button>
+              </div>
+            </div>
+
+            {/* User Directory Table */}
+            <div className="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+              <div className="p-3 bg-surface-container-low flex justify-between items-center text-xs">
+                <span className="font-bold text-on-surface">Registered Members Directory</span>
+                <span className="text-outline">Latency: 28ms</span>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-surface-container-low/60 uppercase font-bold text-outline text-[11px]">
+                    <tr>
+                      <th className="py-2.5 px-3">User & ID</th>
+                      <th className="py-2.5 px-3">Contact</th>
+                      <th className="py-2.5 px-3">Role Tier</th>
+                      <th className="py-2.5 px-3">Cluster Hub</th>
+                      <th className="py-2.5 px-3">Status</th>
+                      <th className="py-2.5 px-3 text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-surface-container">
+                    <tr className="hover:bg-primary/5 transition-colors cursor-pointer" onClick={() => navigate('/users/USR-10482')}>
+                      <td className="py-2.5 px-3">
+                        <div className="font-bold text-primary">Sunita Devji Patel</div>
+                        <div className="text-[10px] text-outline font-mono">#USR-10482</div>
+                      </td>
+                      <td className="py-2.5 px-3 font-mono">{revealedAll ? '9879153210' : '98••••3210'}</td>
+                      <td className="py-2.5 px-3"><span className="px-2 py-0.5 rounded-full text-[10px] bg-secondary-fixed text-on-secondary-fixed font-bold">Sub-Leader (SHG)</span></td>
+                      <td className="py-2.5 px-3 text-on-surface-variant">Mundra Cluster 04</td>
+                      <td className="py-2.5 px-3"><span className="text-tertiary font-bold">Active</span></td>
+                      <td className="py-2.5 px-3 text-right">
+                        <button className="px-2 py-1 rounded bg-surface-container text-primary font-bold text-xs hover:bg-surface-container-high">View Profile →</button>
+                      </td>
+                    </tr>
+                    <tr className="hover:bg-primary/5 transition-colors cursor-pointer" onClick={() => navigate('/users/USR-10482')}>
+                      <td className="py-2.5 px-3">
+                        <div className="font-bold text-on-surface">Jignesh K. Vankar</div>
+                        <div className="text-[10px] text-outline font-mono">#USR-09412</div>
+                      </td>
+                      <td className="py-2.5 px-3 font-mono">{revealedAll ? '9428317721' : '94••••7721'}</td>
+                      <td className="py-2.5 px-3"><span className="px-2 py-0.5 rounded-full text-[10px] bg-tertiary-fixed text-tertiary font-bold">Delivery Partner</span></td>
+                      <td className="py-2.5 px-3 text-on-surface-variant">Anjar Heritage</td>
+                      <td className="py-2.5 px-3"><span className="text-tertiary font-bold">Active (On Route)</span></td>
+                      <td className="py-2.5 px-3 text-right">
+                        <button className="px-2 py-1 rounded bg-surface-container text-on-surface font-bold text-xs">View →</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </AppLayout>
+      );
+    }
+
+    // Screen 8: Role Delegation & Workload Matrix
+    function DelegationScreen() {
+      const navigate = useNavigate();
+      const [wizardOpen, setWizardOpen] = useState(false);
+
+      return (
+        <AppLayout>
+          <div className="flex flex-col w-full gap-4">
+            <div className="w-full bg-secondary-container/20 rounded-xl p-3.5 shadow-sm flex items-center justify-between text-xs">
+              <div className="flex items-center gap-2">
+                <span className="material-symbols-outlined text-secondary text-[22px]">gavel</span>
+                <span><strong>Maker-Checker Enforced:</strong> Leader reassignments log into Kutch Central Ledger.</span>
+              </div>
+              <button onClick={() => setWizardOpen(true)} className="px-3 py-1.5 rounded bg-primary text-on-primary font-bold shadow-xs">
+                Batch Force Reassign
+              </button>
+            </div>
+
+            <div className="flex justify-between items-center">
+              <div>
+                <h1 className="text-xl font-bold text-on-surface">Work Group Leadership & Workload Matrix</h1>
+                <p className="text-xs text-on-surface-variant mt-0.5">Manage backlogs, sub-leader promotions, and task delegations</p>
+              </div>
+            </div>
+
+            {/* Nominations */}
+            <div className="bg-surface-container-lowest rounded-xl p-4 shadow-sm">
+              <h2 className="font-bold text-sm text-on-surface mb-3 flex items-center gap-2">
+                <span className="material-symbols-outlined text-secondary text-[18px]">how_to_reg</span>
+                Pending Sub-Leader Endorsements (3)
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                <div className="bg-surface-container-low p-3 rounded-xl flex flex-col justify-between gap-2">
+                  <div className="font-bold text-on-surface">Laxmi Ben Rabari</div>
+                  <div className="text-on-surface-variant">Suf & Rabari Embroidery • Mundra</div>
+                  <div className="flex justify-between items-center pt-2">
+                    <span className="text-tertiary font-bold">96% Peer Score</span>
+                    <button onClick={() => alert('Activated Sub-Leader Laxmi Ben')} className="px-2.5 py-1 bg-primary text-on-primary rounded font-bold">Activate</button>
+                  </div>
+                </div>
+                <div className="bg-surface-container-low p-3 rounded-xl flex flex-col justify-between gap-2">
+                  <div className="font-bold text-on-surface">Devji Bhai Vankar</div>
+                  <div className="text-on-surface-variant">Handloom Dhabla Weaving • Bhuj</div>
+                  <div className="flex justify-between items-center pt-2">
+                    <span className="text-tertiary font-bold">91% Peer Score</span>
+                    <button onClick={() => alert('Activated Sub-Leader Devji Bhai')} className="px-2.5 py-1 bg-primary text-on-primary rounded font-bold">Activate</button>
+                  </div>
+                </div>
+                <div className="bg-surface-container-low p-3 rounded-xl flex flex-col justify-between gap-2">
+                  <div className="font-bold text-on-surface">Manju Ben Khatri</div>
+                  <div className="text-on-surface-variant">Ajrakh Block Print • Dhamadka</div>
+                  <div className="flex justify-between items-center pt-2">
+                    <span className="text-secondary font-bold">88% Peer Score</span>
+                    <button onClick={() => alert('Activated Sub-Leader Manju Ben')} className="px-2.5 py-1 bg-primary text-on-primary rounded font-bold">Activate</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Workload Directory */}
+            <div className="bg-surface-container-lowest rounded-xl shadow-sm p-4 text-xs">
+              <h3 className="font-bold text-sm text-on-surface mb-3">Leadership Backlog Matrix</h3>
+              <div className="space-y-2">
+                <div className="p-3 rounded-lg bg-error-container/10 border-l-4 border-error flex items-center justify-between">
+                  <div>
+                    <div className="font-bold text-on-surface text-sm">Hansa Ben Parmar (Cluster Lead)</div>
+                    <div className="text-error font-semibold mt-0.5">14 Pending Approvals • 3 SLA Breaches (Stalled 72h)</div>
+                  </div>
+                  <button onClick={() => setWizardOpen(true)} className="px-3 py-1.5 bg-primary text-on-primary rounded font-bold">
+                    Force Reassign Tasks
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Modal Drawer */}
+            {wizardOpen && (
+              <div className="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-xs flex justify-end">
+                <div className="w-full max-w-xl bg-surface-container-lowest h-full p-6 shadow-2xl flex flex-col justify-between overflow-y-auto">
+                  <div className="flex flex-col gap-4">
+                    <div className="flex justify-between items-center">
+                      <h2 className="text-lg font-bold text-on-surface">Force Reassignment Wizard</h2>
+                      <button onClick={() => setWizardOpen(false)} className="text-outline hover:text-on-surface">
+                        <span className="material-symbols-outlined text-[20px]">close</span>
+                      </button>
+                    </div>
+                    <div className="p-3 bg-surface-container-low rounded-lg text-xs">
+                      Migrating 17 in-flight tasks from <strong>Hansa Ben Parmar</strong> to another supervisor.
+                    </div>
+                    <div className="text-xs space-y-2">
+                      <label className="font-bold block">Target Supervisor</label>
+                      <select className="w-full h-9 px-3 rounded bg-surface-container-low text-xs">
+                        <option>Kavita Rathod (Super Admin Takeover)</option>
+                        <option>Geeta Ben (Mud Work Sub-lead)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div className="pt-4 border-t flex justify-end gap-2">
+                    <button onClick={() => setWizardOpen(false)} className="px-3 py-2 rounded bg-surface-container text-xs font-semibold">Cancel</button>
+                    <button 
+                      onClick={() => { alert('Reassignment executed successfully.'); setWizardOpen(false); }} 
+                      className="px-4 py-2 rounded bg-primary text-on-primary text-xs font-bold"
+                    >
+                      Execute Migration
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </AppLayout>
+      );
+    }
+
+    // Screen 9: 360-Degree User Profile
+    function UserProfileScreen() {
+      const navigate = useNavigate();
+      const [unmasked, setUnmasked] = useState(false);
+
+      return (
+        <AppLayout>
+          <div className="flex flex-col w-full gap-4 pb-12">
+            <div className="flex items-center justify-between text-xs text-on-surface-variant">
+              <span className="cursor-pointer hover:text-primary" onClick={() => navigate('/users')}>← Return to User Directory</span>
+              <span className="text-tertiary font-bold">Audit Session Active</span>
+            </div>
+
+            {/* Profile Hero Header */}
+            <div className="bg-surface-container-lowest rounded-xl p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <img 
+                  className="w-20 h-20 rounded-xl object-cover shadow-sm" 
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCw-Wm6mEeBA4LBqJhc1XBydf2lC5Fc8MoEFwgc_LPv3t9tBTflY3H2RI7ot3abMkKvP2_bwsos_eb3arYZ1L2QdofskMvFy-1ZN583BIBxCejv98EKjg_FHUM8AqQeMcm-NeIEipLiyd27V-BjMJ7TiAPUumX8ZOACP5SEEtjTkd6f9dIJR8uUJLuRb9kWmxMTbeM2E7LXs1vFccyu99K1SlA72G_gib8CtYrBttKJgHmhF_76b6Za" 
+                  alt="Sunita Patel"
+                />
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h1 className="text-xl font-bold text-on-surface">Sunita Devji Patel</h1>
+                    <span className="text-xs font-mono bg-surface-container px-2 py-0.5 rounded font-bold">#USR-10482</span>
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-tertiary/15 text-tertiary">Active</span>
+                  </div>
+                  <div className="text-xs text-on-surface-variant mt-1">Mundra Cluster • Self Help Group: Jay Ambey Mahila Mandal</div>
+                  <div className="flex gap-2 mt-2">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] bg-primary-fixed text-primary font-bold">Seller Artisan</span>
+                    <span className="px-2 py-0.5 rounded-full text-[10px] bg-secondary-fixed text-secondary font-bold">Sub-Leader</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button onClick={() => setUnmasked(!unmasked)} className="px-3 py-2 rounded-lg bg-surface-container text-xs font-bold text-primary flex items-center gap-1">
+                  <span className="material-symbols-outlined text-[16px]">{unmasked ? 'lock' : 'visibility'}</span>
+                  <span>{unmasked ? 'Mask PII' : 'Reveal Masked PII'}</span>
+                </button>
+                <button onClick={() => navigate('/duplicates')} className="px-3 py-2 rounded-lg bg-secondary text-on-secondary text-xs font-bold">
+                  Identity Resolver
+                </button>
+              </div>
+            </div>
+
+            {/* Profile 3 Panels */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+              <div className="bg-surface-container-lowest p-4 rounded-xl shadow-sm space-y-2">
+                <h3 className="font-bold text-sm text-on-surface">Contact & PII Coordinates</h3>
+                <div className="p-2 rounded bg-surface-container-low font-mono">
+                  Phone: {unmasked ? '+91 98792 63210' : '98••••3210'}
+                </div>
+                <div className="p-2 rounded bg-surface-container-low font-mono">
+                  UPI: {unmasked ? 'sunita.patel@okhdfcbank' : 'sunita••••@okhdfcbank'}
+                </div>
+                <div className="p-2 rounded bg-surface-container-low">
+                  Location: House 42, Vankar Vas, Baroi Road, Mundra
+                </div>
+              </div>
+
+              <div className="bg-surface-container-lowest p-4 rounded-xl shadow-sm space-y-2">
+                <h3 className="font-bold text-sm text-on-surface">Lifetime Performance</h3>
+                <div className="p-2 rounded bg-surface-container-low flex justify-between">
+                  <span>Lifetime Disbursed:</span>
+                  <strong className="text-primary font-mono text-sm">₹4,12,800</strong>
+                </div>
+                <div className="p-2 rounded bg-surface-container-low flex justify-between">
+                  <span>Completed Orders:</span>
+                  <strong>142 Orders</strong>
+                </div>
+                <div className="p-2 rounded bg-surface-container-low flex justify-between">
+                  <span>Buyer Rating:</span>
+                  <strong className="text-secondary">4.92 / 5.0</strong>
+                </div>
+              </div>
+
+              <div className="bg-surface-container-lowest p-4 rounded-xl shadow-sm space-y-2">
+                <h3 className="font-bold text-sm text-on-surface">Security & 2FA State</h3>
+                <div className="p-2 rounded bg-surface-container-low">
+                  <span>Active Session: Samsung Galaxy M12</span>
+                </div>
+                <div className="p-2 rounded bg-surface-container-low flex justify-between items-center">
+                  <span>Aadhaar Biometric e-KYC:</span>
+                  <span className="text-tertiary font-bold">Passed</span>
+                </div>
+                <button onClick={() => navigate('/deletion-queue')} className="w-full py-2 bg-error-container text-error rounded font-bold text-xs">
+                  Review Data Rights & Erasure
+                </button>
+              </div>
+            </div>
+          </div>
+        </AppLayout>
+      );
+    }
+
+    // Screen 10: Duplicate Identity Resolver
+    function DuplicatesScreen() {
+      const navigate = useNavigate();
+
+      const handleMerge = () => {
+        alert('Identity records #USR-10482 and #APP-10591 have been successfully consolidated into Master Ledger.');
+        navigate('/users/USR-10482');
+      };
+
+      return (
+        <AppLayout>
+          <div className="flex flex-col w-full gap-4 pb-12">
+            <div className="flex items-center justify-between text-xs text-on-surface-variant">
+              <span>Admin / Identity Governance / Duplicate Detection</span>
+              <span className="text-secondary font-bold">Candidate Pair #DUP-4089</span>
+            </div>
+
+            <div className="p-4 rounded-xl bg-surface-container-lowest shadow-sm flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <span className="material-symbols-outlined text-secondary text-3xl">compare</span>
+                <div>
+                  <h1 className="text-lg font-bold text-on-surface">94% Identity Match Confidence</h1>
+                  <p className="text-xs text-on-surface-variant">Conflict between Mundra Master Register and incoming mobile desk application.</p>
+                </div>
+              </div>
+              <button onClick={handleMerge} className="px-4 py-2 rounded-lg bg-primary text-on-primary text-xs font-bold shadow-md hover:bg-primary-container">
+                Authorize Permanent Merge
+              </button>
+            </div>
+
+            {/* Candidates Side by Side */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div className="p-4 rounded-xl bg-surface-container-lowest shadow-sm border-2 border-primary">
+                <div className="flex justify-between items-start mb-2">
+                  <span className="px-2 py-0.5 rounded bg-primary text-on-primary font-bold text-[10px]">CANDIDATE A (KEEP PRIMARY)</span>
+                  <span className="text-tertiary font-bold">Active Account</span>
+                </div>
+                <h3 className="text-base font-bold text-on-surface">Sunita Devi Prajapati (#USR-10482)</h3>
+                <p className="text-on-surface-variant mt-1">Aadhaar Vault: SHA256:8f9a••••32b1</p>
+                <p className="text-on-surface-variant">Phone: +91 98••••3210</p>
+                <p className="text-on-surface-variant">UPI: sunita••••@okhdfcbank</p>
+              </div>
+
+              <div className="p-4 rounded-xl bg-surface-container-lowest shadow-sm border border-surface-container">
+                <div className="flex justify-between items-start mb-2">
+                  <span className="px-2 py-0.5 rounded bg-secondary text-on-secondary font-bold text-[10px]">CANDIDATE B (TO ABSORB)</span>
+                  <span className="text-secondary font-bold">New Intake</span>
+                </div>
+                <h3 className="text-base font-bold text-on-surface">Sunitaben Prajapati (#APP-10591)</h3>
+                <p className="text-on-surface-variant mt-1">Aadhaar Vault: SHA256:8f9a••••32b1 (100% Match)</p>
+                <p className="text-on-surface-variant">Phone: +91 98••••3210 (Exact)</p>
+                <p className="text-on-surface-variant">UPI: sunita.p••••@okaxis (Updated)</p>
+              </div>
+            </div>
+          </div>
+        </AppLayout>
+      );
+    }
+
+    // Screen 11: Deletion Queue & Right to be Forgotten
+    function DeletionQueueScreen() {
+      const [drawerOpen, setDrawerOpen] = useState(false);
+
+      return (
+        <AppLayout>
+          <div className="flex flex-col w-full gap-4 pb-12">
+            <div className="flex justify-between items-center">
+              <div>
+                <h1 className="text-xl font-bold text-on-surface">Account Deletion & DPDP Queue</h1>
+                <p className="text-xs text-on-surface-variant mt-0.5">Statutory Right-to-be-Forgotten compliance under Digital Personal Data Protection Act</p>
+              </div>
+              <button className="px-3 py-1.5 rounded-lg bg-primary text-on-primary text-xs font-bold">
+                Batch Process Eligible (4)
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+              <div className="bg-surface-container-lowest p-3 rounded-xl shadow-xs">
+                <span className="text-outline uppercase text-[10px] font-bold">Total In Queue</span>
+                <div className="text-2xl font-bold text-on-surface mt-1">18</div>
+              </div>
+              <div className="bg-surface-container-lowest p-3 rounded-xl shadow-xs">
+                <span className="text-error uppercase text-[10px] font-bold">Blocked by Obligations</span>
+                <div className="text-2xl font-bold text-error mt-1">12</div>
+              </div>
+              <div className="bg-surface-container-lowest p-3 rounded-xl shadow-xs">
+                <span className="text-tertiary uppercase text-[10px] font-bold">Eligible for Purge</span>
+                <div className="text-2xl font-bold text-tertiary mt-1">4</div>
+              </div>
+              <div className="bg-surface-container-lowest p-3 rounded-xl shadow-xs">
+                <span className="text-secondary uppercase text-[10px] font-bold">Completed (30d)</span>
+                <div className="text-2xl font-bold text-secondary mt-1">45</div>
+              </div>
+            </div>
+
+            <div className="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden text-xs">
+              <div className="p-3 bg-surface-container-low flex justify-between font-bold">
+                <span>Erasure Candidates</span>
+                <span>Audit Lock: Active</span>
+              </div>
+              <table className="w-full text-left">
+                <thead className="bg-surface-container-low/60 uppercase text-outline text-[11px]">
+                  <tr>
+                    <th className="p-3">User</th>
+                    <th className="p-3">Reason</th>
+                    <th className="p-3">Blockers</th>
+                    <th className="p-3">Status</th>
+                    <th className="p-3 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-surface-container">
+                  <tr className="hover:bg-primary/5 cursor-pointer" onClick={() => setDrawerOpen(true)}>
+                    <td className="p-3 font-bold text-primary">Rukhsana Bano (SHG-BHUJ-882)</td>
+                    <td className="p-3 text-on-surface-variant">Relocating to Surat</td>
+                    <td className="p-3 text-error font-semibold">Order #ORD-8821 in transit • ₹4,200 held in Escrow</td>
+                    <td className="p-3"><span className="px-2 py-0.5 rounded bg-error-container text-error font-bold text-[10px]">Blocked</span></td>
+                    <td className="p-3 text-right">
+                      <button className="px-2.5 py-1 rounded bg-surface-container-high text-xs font-semibold">Inspect Blockers</button>
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-primary/5">
+                    <td className="p-3 font-bold text-on-surface">Meena Ben Solanki</td>
+                    <td className="p-3 text-on-surface-variant">Closing business</td>
+                    <td className="p-3 text-tertiary font-semibold">Zero obligations</td>
+                    <td className="p-3"><span className="px-2 py-0.5 rounded bg-tertiary-fixed text-tertiary font-bold text-[10px]">Eligible</span></td>
+                    <td className="p-3 text-right">
+                      <button onClick={() => alert('Anonymized & Deleted user per DPDP Act.')} className="px-2.5 py-1 rounded bg-primary text-on-primary text-xs font-bold">Purge & Anonymize</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            {drawerOpen && (
+              <div className="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-xs flex justify-end">
+                <div className="w-full max-w-md bg-surface-container-lowest h-full p-5 shadow-2xl flex flex-col justify-between overflow-y-auto text-xs">
+                  <div className="space-y-4">
+                    <div className="flex justify-between items-center">
+                      <h2 className="text-base font-bold text-on-surface">Obligation Dependency Tree</h2>
+                      <button onClick={() => setDrawerOpen(false)}><span className="material-symbols-outlined text-[20px]">close</span></button>
+                    </div>
+                    <div className="p-3 bg-error-container/30 text-on-error-container rounded-lg">
+                      Deletion blocked: Order #ORD-8821 is currently in transit. Escrow ₹4,200 requires buyer clearance.
+                    </div>
+                  </div>
+                  <button onClick={() => setDrawerOpen(false)} className="w-full py-2 bg-surface-container rounded font-bold">Close Drawer</button>
+                </div>
+              </div>
+            )}
+          </div>
+        </AppLayout>
+      );
+    }
+
+    // Screen 12: Geography & Geofence Manager
+    function GeographyScreen() {
+      const [radius, setRadius] = useState(12);
+
+      return (
+        <AppLayout>
+          <div className="flex flex-col w-full gap-4 pb-12">
+            <div className="flex justify-between items-center">
+              <div>
+                <h1 className="text-xl font-bold text-on-surface">Area Tree & Geofence Manager</h1>
+                <p className="text-xs text-on-surface-variant mt-0.5">Administrative hierarchies, polygon boundaries, and delivery radii across Kutch</p>
+              </div>
+              <button onClick={() => alert('Changes saved to Geofence engine.')} className="px-4 py-2 bg-primary text-on-primary text-xs font-bold rounded-lg shadow-sm">
+                Save & Propagate Tree
+              </button>
+            </div>
+
+            <div className="grid grid-cols-12 gap-5 items-start">
+              {/* Tree view */}
+              <div className="col-span-12 lg:col-span-4 bg-surface-container-lowest p-4 rounded-xl shadow-sm text-xs space-y-2">
+                <h3 className="font-bold text-sm text-on-surface">Kutch Hierarchy</h3>
+                <div className="space-y-1">
+                  <div className="p-2 rounded bg-surface-container-low font-bold">Gujarat State (33 Districts)</div>
+                  <div className="ml-3 p-2 rounded bg-surface-container font-semibold">Kutch District (10 Talukas)</div>
+                  <div className="ml-6 p-2 rounded bg-primary-fixed/40 font-bold text-primary border-l-2 border-primary">
+                    Baroi Village (Selected • PIN 370421)
+                  </div>
+                  <div className="ml-6 p-2 rounded hover:bg-surface-container-low">Samaghogha Village</div>
+                  <div className="ml-6 p-2 rounded hover:bg-surface-container-low">Dhrub Village</div>
+                </div>
+              </div>
+
+              {/* Detail configuration */}
+              <div className="col-span-12 lg:col-span-8 bg-surface-container-lowest p-5 rounded-xl shadow-sm text-xs flex flex-col gap-4">
+                <div className="flex justify-between items-center">
+                  <div>
+                    <h2 className="text-base font-bold text-on-surface">Baroi Village Sector</h2>
+                    <span className="text-[11px] text-on-surface-variant">ID: GJ-KUT-MND-BAR-09 • 42 Artisans Active</span>
+                  </div>
+                  <span className="px-2 py-0.5 rounded bg-tertiary-fixed text-tertiary font-bold text-[10px]">Geofence Validated</span>
+                </div>
+
+                <div className="p-3 bg-surface-container-low rounded-xl space-y-2">
+                  <div className="flex justify-between font-bold">
+                    <span>Doorstep Pickup Radius</span>
+                    <span className="text-primary">{radius} km</span>
+                  </div>
+                  <input 
+                    type="range" 
+                    min="3" 
+                    max="25" 
+                    value={radius} 
+                    onChange={(e) => setRadius(e.target.value)} 
+                    className="w-full accent-primary" 
+                  />
+                </div>
+
+                {/* Map mock */}
+                <div className="relative h-64 rounded-xl bg-surface-container-high overflow-hidden flex items-center justify-center border border-surface-container">
+                  <svg className="w-full h-full" viewBox="0 0 400 200">
+                    <circle cx="200" cy="100" r={radius * 5} fill="#ffd8ea" fillOpacity="0.4" stroke="#710d52" strokeWidth="2" strokeDasharray="4,4" />
+                    <circle cx="200" cy="100" r="5" fill="#710d52" />
+                    <text x="210" y="105" fontSize="10" fontWeight="bold" fill="#710d52">Baroi Cluster Hub</text>
+                  </svg>
+                  <div className="absolute top-2 left-2 bg-surface-container-lowest/90 px-2 py-1 rounded text-[10px] font-bold">
+                    Radius: {radius} km • Coverage: 4.82 km²
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </AppLayout>
+      );
+    }
+
+    // Main App Component with Client-side MemoryRouter
+    function App() {
+      return (
+        <MemoryRouter initialEntries={[(() => { try { const r = new URLSearchParams(window.location.search).get('route'); return r && r.startsWith('/') ? r : '/dashboard'; } catch (e) { return '/dashboard'; } })()]}>
+          <Routes>
+            <Route path="/" element={<DashboardScreen />} />
+            <Route path="/auth" element={<AuthScreen />} />
+            <Route path="/dashboard" element={<DashboardScreen />} />
+            <Route path="/approvals/vendors" element={<VendorQueueScreen />} />
+            <Route path="/approvals/dossier" element={<VendorDossierScreen />} />
+            <Route path="/approvals/listings" element={<ListingQueueScreen />} />
+            <Route path="/approvals/listing/:id" element={<ListingDossierScreen />} />
+            <Route path="/users" element={<UsersScreen />} />
+            <Route path="/users/:id" element={<UserProfileScreen />} />
+            <Route path="/delegation" element={<DelegationScreen />} />
+            <Route path="/duplicates" element={<DuplicatesScreen />} />
+            <Route path="/deletion-queue" element={<DeletionQueueScreen />} />
+            <Route path="/geography" element={<GeographyScreen />} />
+          </Routes>
+        </MemoryRouter>
+      );
+    }
+
+    const root = createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>

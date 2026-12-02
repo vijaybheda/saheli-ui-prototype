@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="gu" class="">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport" />
+  <title>સખી કારીગર પોર્ટલ • Sakhi Artisan Portal</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-surface": "#211826",
+            "surface-bright": "#fff7fc",
+            "on-error": "#ffffff",
+            "primary": "#710d52",
+            "on-surface-variant": "#53424a",
+            "on-secondary-container": "#6e4600",
+            "inverse-on-surface": "#fbecff",
+            "secondary-fixed": "#ffddb5",
+            "on-error-container": "#93000a",
+            "on-background": "#211826",
+            "outline-variant": "#d8c0ca",
+            "inverse-surface": "#362d3b",
+            "primary-fixed-dim": "#ffaed9",
+            "on-secondary": "#ffffff",
+            "surface": "#fff7fc",
+            "on-primary-container": "#ffadd9",
+            "surface-dim": "#e4d5e8",
+            "tertiary-fixed":"#91f3ee",
+            "tertiary-container": "#005c59",
+            "on-primary-fixed-variant": "#7f1d5f",
+            "inverse-primary": "#ffaed9",
+            "on-primary": "#ffffff",
+            "on-tertiary-container": "#73d5d0",
+            "on-tertiary-fixed": "#00201f",
+            "error-container": "#ffdad6",
+            "secondary-container": "#fdb244",
+            "secondary": "#835400",
+            "surface-container-high": "#f3e3f7",
+            "on-primary-fixed": "#3c002a",
+            "tertiary-fixed-dim": "#75d6d2",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed-variant": "#00504d",
+            "surface-variant": "#edddf1",
+            "primary-fixed": "#ffd8ea",
+            "on-secondary-fixed-variant": "#633f00",
+            "tertiary": "#004340",
+            "surface-tint": "#9d3778",
+            "surface-container-lowest": "#ffffff",
+            "surface-container": "#f9e9fc",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#ffb956",
+            "outline": "#86727b",
+            "surface-container-low": "#fdefff",
+            "background": "#fff7fc",
+            "primary-container": "#8e2a6b",
+            "surface-container-highest": "#edddf1",
+            "on-secondary-fixed": "#2a1800"
+          },
+          borderRadius: {
+            "DEFAULT": "0.375rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "space-xl": "1.5rem",
+            "gutter-desktop": "1.5rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem",
+            "margin-desktop": "2rem",
+            "space-md": "0.75rem",
+            "gutter": "1rem",
+            "space-lg": "1rem",
+            "space-xs": "0.25rem"
+          },
+          fontFamily: {
+            "body-sm": ["Noto Sans", "sans-serif"],
+            "label-sm": ["Noto Sans", "sans-serif"],
+            "display-lg": ["Noto Sans", "sans-serif"],
+            "headline-lg": ["Noto Sans", "sans-serif"],
+            "body-md": ["Noto Sans", "sans-serif"],
+            "headline-md": ["Noto Sans", "sans-serif"],
+            "display-lg-mobile": ["Noto Sans", "sans-serif"],
+            "body-lg": ["Noto Sans", "sans-serif"],
+            "label-md": ["Noto Sans", "sans-serif"],
+            "headline-sm": ["Noto Sans", "sans-serif"],
+            "label-lg": ["Noto Sans", "sans-serif"]
+          },
+          fontSize: {
+            "body-sm": ["0.875rem", { lineHeight: "1.375rem", fontWeight: "400" }],
+            "label-sm": ["0.75rem", { lineHeight: "1rem", fontWeight: "500" }],
+            "display-lg": ["2.25rem", { lineHeight: "2.75rem", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "headline-lg": ["1.5rem", { lineHeight: "2rem", fontWeight: "700" }],
+            "body-md": ["0.9375rem", { lineHeight: "1.5rem", fontWeight: "400" }],
+            "headline-md": ["1.25rem", { lineHeight: "1.75rem", fontWeight: "600" }],
+            "display-lg-mobile": ["1.75rem", { lineHeight: "2.25rem", letterSpacing: "-0.01em", fontWeight: "700" }],
+            "body-lg": ["1rem", { lineHeight: "1.625rem", fontWeight: "400" }],
+            "label-md": ["0.875rem", { lineHeight: "1.125rem", fontWeight: "600" }],
+            "headline-sm": ["1.125rem", { lineHeight: "1.5rem", fontWeight: "600" }],
+            "label-lg": ["1rem", { lineHeight: "1.25rem", fontWeight: "600" }]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @layer base {
+      html, body { width: 100vw; margin: 0; padding: 0; }
+      body {
+        overscroll-behavior: none;
+        font-family: 'Noto Sans', sans-serif;
+        min-height: max(884px, 100dvh);
+      }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+    }
+    ::-webkit-scrollbar { display: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface dark:bg-inverse-surface font-body-md text-on-surface dark:text-inverse-on-surface flex flex-col min-h-screen">
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/history@5/umd/history.development.js"></script>
+  <script src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js"></script>
+  <script src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js"></script>
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+    const { createRoot } = ReactDOM;
+    const { MemoryRouter, Routes, Route, Link, useNavigate } = ReactRouterDOM;
+
+    // Mobile-only sibling apps (never link to web panels)
+    const SELLER_DESK_HTML = "1saheli_artisan_desk.html";
+    const ECOSYSTEM_HTML = "0saheli_rural_artisan_cooperative_ecosystem.html";
+    const getInitialRoute = (fallback = "/") => {
+      try {
+        const route = new URLSearchParams(window.location.search).get("route");
+        return route && route.startsWith("/") ? route : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    };
+
+    // Reusable Header Component
+    function AppHeader({ title, showBack = true }) {
+      const navigate = useNavigate();
+      const [isSpeaking, setIsSpeaking] = useState(false);
+
+      const handleVoice = () => {
+        setIsSpeaking(true);
+        setTimeout(() => setIsSpeaking(false), 2000);
+      };
+
+      return (
+        <header className="fixed top-0 inset-x-0 z-50 bg-surface/85 dark:bg-inverse-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(43,34,48,0.04)] pt-safe">
+          <div className="h-16 px-margin flex items-center justify-between gap-space-sm">
+            <div className="flex items-center gap-space-sm min-w-0">
+              {showBack ? (
+                <button
+                  aria-label="પાછા જાઓ (Go back)"
+                  className="w-11 h-11 flex items-center justify-center rounded-full text-on-surface dark:text-inverse-on-surface hover:bg-surface-container active:bg-surface-container-high transition-colors"
+                  onClick={() => navigate(-1)}
+                  type="button"
+                >
+                  <span className="material-symbols-outlined text-[24px]">arrow_back</span>
+                </button>
+              ) : (
+                <Link
+                  to="/"
+                  className="w-11 h-11 flex items-center justify-center rounded-full bg-primary-fixed text-primary"
+                >
+                  <span className="material-symbols-outlined text-[22px]">palette</span>
+                </Link>
+              )}
+              <h1 className="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface truncate tracking-tight">
+                {title}
+              </h1>
+            </div>
+            <div className="flex items-center gap-space-sm shrink-0">
+              <button
+                aria-label="સુણો - અવાજ સહાયક (Listen - Voice Assist)"
+                className={`h-11 px-space-md rounded-full flex items-center gap-space-xs shadow-[0_2px_6px_rgba(43,34,48,0.08)] active:scale-95 transition-all ${
+                  isSpeaking ? 'bg-primary text-on-primary' : 'bg-tertiary-container text-on-tertiary'
+                }`}
+                onClick={handleVoice}
+                type="button"
+              >
+                <span className="material-symbols-outlined text-[20px]">
+                  {isSpeaking ? 'graphic_eq' : 'volume_up'}
+                </span>
+                <span className="font-label-md text-label-md">
+                  {isSpeaking ? 'સંભળાય છે...' : 'સુણો'}
+                </span>
+              </button>
+              <Link
+                aria-label="કારીગર પ્રોફાઇલ (Artisan Profile)"
+                className="w-11 h-11 flex items-center justify-center"
+                to="/shop-profile"
+              >
+                <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm">
+                  <span className="material-symbols-outlined text-on-primary text-[18px]">person</span>
+                </div>
+              </Link>
+            </div>
+          </div>
+        </header>
+      );
+    }
+
+    // Reusable Bottom Navigation Bar
+    function BottomNav({ active }) {
+      const items = [
+        { id: 'home', path: '/', icon: 'home', label: 'ઘર' },
+        { id: 'requests', path: '/change-request', icon: 'inbox', label: 'વિનંતી' },
+        { id: 'orders', path: '/dispute', icon: 'shopping_bag', label: 'ઓર્ડર' },
+        { id: 'listings', path: '/shop-profile', icon: 'storefront', label: 'વસ્તુઓ' },
+        { id: 'more', path: '/seller-settings', icon: 'menu', label: 'વધુ' },
+      ];
+
+      return (
+        <nav className="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/90 dark:bg-inverse-surface/90 backdrop-blur-xl shadow-[0_-4px_20px_rgba(43,34,48,0.08)]">
+          <div className="flex justify-around items-center h-16 px-space-xs">
+            {items.map((item) => {
+              const isActive = active === item.id;
+              return (
+                <Link
+                  key={item.id}
+                  to={item.path}
+                  className={`flex flex-col items-center justify-center w-16 h-14 rounded-xl transition-colors ${
+                    isActive
+                      ? 'text-primary font-bold'
+                      : 'text-on-surface-variant dark:text-outline-variant hover:text-on-surface'
+                  }`}
+                >
+                  <span
+                    className="material-symbols-outlined text-[24px]"
+                    style={isActive ? { fontVariationSettings: "'FILL' 1" } : {}}
+                  >
+                    {item.icon}
+                  </span>
+                  <span className="font-label-sm text-label-sm mt-0.5">{item.label}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+      );
+    }
+
+    // Screen 1: Change Request
+    function ChangeRequestPage() {
+      const [isPlaying, setIsPlaying] = useState(false);
+      const [modalState, setModalState] = useState({ open: false, title: '', desc: '' });
+
+      return (
+        <div className="min-h-screen bg-surface dark:bg-inverse-surface">
+          <AppHeader title="Change Request" />
+          <main className="flex flex-col relative w-full pt-16 pb-safe min-h-screen">
+            <div className="flex flex-col w-full pb-10 px-margin gap-space-lg">
+              {/* Status Alert Banner */}
+              <section className="mt-space-md w-full bg-secondary-container/20 rounded-xl p-space-md shadow-sm">
+                <div className="flex items-center justify-between gap-space-sm">
+                  <div className="flex items-center gap-space-xs min-w-0">
+                    <span className="relative flex h-3 w-3 shrink-0">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-3 w-3 bg-secondary"></span>
+                    </span>
+                    <div className="flex flex-col min-w-0">
+                      <span className="font-label-md text-label-md text-secondary truncate">નવી ફેરફાર વિનંતી • New Change Request</span>
+                      <span className="font-body-sm text-body-sm text-on-surface-variant truncate">ઓર્ડર #CR-9042 • Ananya M.</span>
+                    </div>
+                  </div>
+                  <button
+                    aria-label="વિનંતી વિગત સાંભળો"
+                    className="h-10 px-space-sm rounded-full bg-tertiary text-on-tertiary flex items-center gap-space-xs shadow-sm active:scale-95 transition-transform shrink-0"
+                    type="button"
+                  >
+                    <span className="material-symbols-outlined text-[18px] text-tertiary-fixed">record_voice_over</span>
+                    <span className="font-label-sm text-label-sm font-semibold">ઓડિયો</span>
+                  </button>
+                </div>
+              </section>
+
+              {/* Product Snapshot Card */}
+              <div className="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center gap-space-md">
+                <div className="w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+                  <img
+                    alt="Rabari Embroidered Chaniya Choli"
+                    className="w-full h-full object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKuhkqNNVWTqI5D234y_U0bc2EpFrZAfE96po8l3OvpRHt3-Ewm_SpMF5EfP71gGX8zSTEOczyhhTjsYNxgFS7XJnAU2pBh7JiPQsJTsDj67eUjVacWkwlSjJHDEs4Q6c4X4CO75e6aa3LlhJSvVa-HO6zzLqUINLR_RctGf1e_tMhrs3quEeX7eWzAy83gdhutnYCp7dBySQ5HO5AmC68QOk3wIXJS3Jmn2VUEQMHidODyvz585R0_g"
+                  />
+                </div>
+                <div className="flex flex-col justify-center min-w-0">
+                  <span className="font-label-sm text-label-sm text-secondary font-semibold">કચ્છી હાથકારીગરી / Handcrafted</span>
+                  <h2 className="font-headline-sm text-headline-sm text-on-surface truncate">રબારી એમ્બ્રોઇડરી ચણિયા ચોળી</h2>
+                  <p className="font-body-sm text-body-sm text-on-surface-variant">Rabari Embroidered Chaniya Choli</p>
+                  <div className="flex items-center gap-space-xs mt-1">
+                    <span className="font-label-sm text-label-sm text-on-surface-variant">મૂળ કિંમત:</span>
+                    <span className="font-label-md text-label-md text-primary font-bold">₹7,200</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Original vs Requested Scope Comparison */}
+              <section className="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-space-xs">
+                    <span className="material-symbols-outlined text-primary text-[22px]">compare_arrows</span>
+                    <h3 className="font-headline-sm text-headline-sm text-on-surface">ફેરફાર સરખામણી / Scope Delta</h3>
+                  </div>
+                  <span className="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">v1 ➔ v2-req</span>
+                </div>
+
+                <div className="grid grid-cols-1 gap-space-sm">
+                  <div className="rounded-xl bg-surface-container-low p-space-md flex flex-col gap-space-xs">
+                    <div className="flex items-center justify-between">
+                      <span className="font-label-md text-label-md text-on-surface-variant flex items-center gap-1">
+                        <span className="material-symbols-outlined text-[16px] text-outline">history</span> મૂળ ઓર્ડર વિગત (Current Scope)
+                      </span>
+                      <span className="font-label-sm text-label-sm text-outline">12 Nov Delivery</span>
+                    </div>
+                    <p className="font-body-md text-body-md text-on-surface font-medium">મેરૂન બોર્ડર • 38 ઇંચ ઘેર લંબાઈ (38" Length)</p>
+                    <span className="font-body-sm text-body-sm text-on-surface-variant">Maroon silk border strip, standard 38-inch flare.</span>
+                  </div>
+
+                  <div className="rounded-xl bg-primary-fixed/30 p-space-md flex flex-col gap-space-xs relative overflow-hidden">
+                    <div className="flex items-center justify-between">
+                      <span className="font-label-md text-label-md text-primary flex items-center gap-1 font-bold">
+                        <span className="material-symbols-outlined text-[18px] text-primary" style={{ fontVariationSettings: "'FILL' 1" }}>add_circle</span> ગ્રાહકની નવી વિનંતી (Requested)
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-semibold">+3 ઇંચ / +3 Inches</span>
+                    </div>
+                    <p className="font-body-md text-body-md text-on-surface font-semibold">
+                      મોરપીંછ બોર્ડર એમ્બ્રોઇડરી ઉમેરો અને લંબાઈ વધારીને 41 ઇંચ કરો.
+                    </p>
+                    <p className="font-body-sm text-body-sm text-on-surface-variant">
+                      "Add extra royal blue peacock feather border embroidery and expand flair length to 41 inches."
+                    </p>
+                  </div>
+                </div>
+
+                {/* Customer Voice Note */}
+                <div className="rounded-xl bg-surface-container p-space-md flex flex-col gap-space-xs">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-1">
+                      <span className="material-symbols-outlined text-secondary text-[20px]" style={{ fontVariationSettings: "'FILL' 1" }}>mic</span>
+                      <span className="font-label-md text-label-md text-on-surface">ગ્રાહક વૉઇસ સંદેશ (Buyer Voice Note)</span>
+                    </div>
+                    <span className="font-label-sm text-label-sm text-on-surface-variant">0:32 મિનિટ</span>
+                  </div>
+
+                  <div className="flex items-center gap-space-sm bg-surface-container-lowest p-space-xs rounded-full shadow-sm mt-1">
+                    <button
+                      aria-label="વૉઇસ નોટ ચલાવો"
+                      className={`w-10 h-10 rounded-full text-on-secondary flex items-center justify-center shrink-0 active:scale-90 transition-transform ${
+                        isPlaying ? 'bg-primary' : 'bg-secondary'
+                      }`}
+                      onClick={() => setIsPlaying(!isPlaying)}
+                      type="button"
+                    >
+                      <span className="material-symbols-outlined text-[20px]">{isPlaying ? 'pause' : 'play_arrow'}</span>
+                    </button>
+                    <div className="flex items-center gap-1 flex-1 h-6 px-1">
+                      {[3, 5, 2, 6, 4, 3, 5, 6, 2, 4, 3, 2].map((h, i) => (
+                        <span
+                          key={i}
+                          className={`w-1 rounded-full h-${h} ${i < 4 || isPlaying ? 'bg-secondary' : 'bg-secondary/40'}`}
+                        ></span>
+                      ))}
+                    </div>
+                    <span className="font-label-sm text-label-sm text-on-surface-variant pr-space-sm">0:32</span>
+                  </div>
+
+                  <div className="mt-space-xs">
+                    <span className="font-label-sm text-label-sm text-on-surface-variant">ગ્રાહકે મોકલેલ સંદર્ભ ચિત્રો (Reference Samples):</span>
+                    <div className="flex gap-space-sm mt-1.5 overflow-x-auto pb-1">
+                      <div className="w-16 h-16 rounded-lg bg-surface-container-high shrink-0 overflow-hidden shadow-xs">
+                        <img
+                          alt="Reference 1"
+                          className="w-full h-full object-cover"
+                          src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbXPnGfOMrFNXW8fFmnPujLv5EB30IgjLLNmhQNhIgJkQVJJl8dEEyYZJUod-wkzRb1wJdzB_4I9PPycIe7d2pOWBr0v2FDIQd0mElZB73jIspNVT68v025JfKEBGqTaRxNVESVXB4Y3ueB2ow0HwtWbiyNuRKjEYdRQ3jkykArCCtyO2ig3Gb79-Yi3f0qpwFHkJsmIVILqITr8NgkDiESVxpg2o_X4cWBX-gZkUbQCNHyhywPUtzpA"
+                        />
+                      </div>
+                      <div className="w-16 h-16 rounded-lg bg-surface-container-high shrink-0 overflow-hidden shadow-xs">
+                        <img
+                          alt="Reference 2"
+                          className="w-full h-full object-cover"
+                          src="https://lh3.googleusercontent.com/aida-public/AB6AXuBW93d3VbD0tl4vqx94xafaQnVVhSL1azNXRC-Lj7bOEt54tHpOEIeiaaNNX4e6MrP33FvBAw5GFd0x_3LbHsULK5efQfvwYxaBvqlDA94fnd3Q7Juwrq4Bv5D1ZUd7KWUs5A0dkMdXa2IozqsDBnIkfUsL5nkJCfNz8miHFr9AWMoroWpfk7dTuIZPoDo86IZC3NKEOe-Q7Ewo63ep4QriznQ_m-BNWR0yt5hqStqfUybhxens2ZUEfg"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* Impact Calculation Card */}
+              <section className="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-md flex flex-col gap-space-md">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-space-xs">
+                    <span className="material-symbols-outlined text-secondary text-[24px]" style={{ fontVariationSettings: "'FILL' 1" }}>calculate</span>
+                    <h3 className="font-headline-sm text-headline-sm text-on-surface">અસર ગણતરી / Impact Calculation</h3>
+                  </div>
+                  <span className="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-semibold">સ્વતઃ ગણતરી</span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-space-sm">
+                  <div className="p-space-md rounded-xl bg-surface-container-low flex flex-col justify-between">
+                    <span className="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+                      <span className="material-symbols-outlined text-[16px] text-primary">add_shopping_cart</span> વધારાનો ખર્ચ
+                    </span>
+                    <div className="my-1">
+                      <span className="font-display-lg-mobile text-display-lg-mobile text-primary font-bold tracking-tight">+₹450</span>
+                    </div>
+                    <div className="flex flex-col text-[11px] text-on-surface-variant leading-tight">
+                      <span>• સામગ્રી: +₹150</span>
+                      <span>• હસ્તકારીગરી: +₹300</span>
+                    </div>
+                  </div>
+                  <div className="p-space-md rounded-xl bg-surface-container-low flex flex-col justify-between">
+                    <span className="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+                      <span className="material-symbols-outlined text-[16px] text-secondary">update</span> વધારાનો સમય
+                    </span>
+                    <div className="my-1">
+                      <span className="font-display-lg-mobile text-display-lg-mobile text-secondary font-bold tracking-tight">+2 દિવસ</span>
+                    </div>
+                    <div className="flex flex-col text-[11px] text-on-surface-variant leading-tight">
+                      <span>• નવી રવાનગી તારીખ:</span>
+                      <span className="font-semibold text-on-surface">14 Nov 2024</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="rounded-xl bg-surface-container-highest p-space-md flex items-center justify-between">
+                  <div className="flex flex-col">
+                    <span className="font-label-sm text-label-sm text-on-surface-variant">સુધારેલી કુલ રકમ (Revised Total)</span>
+                    <span className="font-body-sm text-body-sm text-outline">પહેલાંની રકમ: ₹7,200</span>
+                  </div>
+                  <div className="text-right">
+                    <span className="font-headline-lg text-headline-lg text-primary font-bold">₹7,650</span>
+                    <span className="block font-label-sm text-label-sm text-secondary font-semibold">એસ્ક્રો ખાતરી સાથે</span>
+                  </div>
+                </div>
+              </section>
+
+              {/* Decision Action Matrix */}
+              <section className="w-full flex flex-col gap-space-sm pt-space-xs">
+                <button
+                  className="w-full min-h-[52px] px-space-lg rounded-xl bg-primary-container text-on-primary flex items-center justify-center gap-space-sm shadow-md active:scale-[0.98] transition-transform"
+                  onClick={() => setModalState({
+                    open: true,
+                    title: 'ફેરફાર સ્વીકારવો છે? (Approve Change)',
+                    desc: 'ઓર્ડર #CR-9042 માં +₹450 અને +2 દિવસ ઉમેરાશે. નવી Quote v2 જનરેટ થશે.'
+                  })}
+                  type="button"
+                >
+                  <span className="material-symbols-outlined text-[22px]">check_circle</span>
+                  <div className="flex flex-col text-left">
+                    <span className="font-label-lg text-label-lg font-bold leading-tight">ફેરફાર સ્વીકારો • Approve Change</span>
+                    <span className="font-label-sm text-label-sm opacity-90 leading-tight">+₹450 ઉમેરો, 14 Nov રવાનગી</span>
+                  </div>
+                </button>
+                <button
+                  className="w-full min-h-[48px] px-space-lg rounded-xl bg-surface-container-high text-primary flex items-center justify-center gap-space-sm shadow-sm active:scale-[0.98] transition-transform"
+                  onClick={() => setModalState({
+                    open: true,
+                    title: 'સામો પ્રસ્તાવ મોકલો (Counter Offer)',
+                    desc: 'ગ્રાહકને વધુ સમય (+4 દિવસ) અથવા રકમ (+₹600) નો વિકલ્પ મોકલાશે.'
+                  })}
+                  type="button"
+                >
+                  <span className="material-symbols-outlined text-[20px]">swap_horiz</span>
+                  <span className="font-label-md text-label-md font-semibold">સામો પ્રસ્તાવ આપો • Counter-Offer (+₹600 / +4 Days)</span>
+                </button>
+                <button
+                  className="w-full min-h-[48px] px-space-lg rounded-xl bg-transparent text-error flex items-center justify-center gap-space-xs active:bg-error-container/20 transition-colors"
+                  onClick={() => setModalState({
+                    open: true,
+                    title: 'ફેરફાર અસ્વીકાર (Keep Original)',
+                    desc: 'ઓર્ડર જૂની શરતો (38 ઇંચ, 12 Nov, ₹7,200) મુજબ યથાવત રહેશે.'
+                  })}
+                  type="button"
+                >
+                  <span className="material-symbols-outlined text-[18px]">close</span>
+                  <span className="font-label-md text-label-md">અસ્વીકાર કરો (મૂળ કામ ચાલુ રાખો) • Keep Original Scope</span>
+                </button>
+              </section>
+            </div>
+
+            {modalState.open && (
+              <React.Fragment>
+                <div
+                  className="fixed inset-0 bg-on-surface/40 z-40 transition-opacity"
+                  onClick={() => setModalState({ ...modalState, open: false })}
+                ></div>
+                <div className="fixed inset-x-0 bottom-0 z-50 bg-surface-container-lowest p-space-lg rounded-t-2xl shadow-2xl flex flex-col gap-space-md">
+                  <div className="w-12 h-1.5 bg-surface-variant rounded-full mx-auto mb-1"></div>
+                  <div className="flex items-center gap-space-sm">
+                    <div className="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+                      <span className="material-symbols-outlined text-[22px]">thumb_up</span>
+                    </div>
+                    <div>
+                      <h4 className="font-headline-sm text-headline-sm text-on-surface">{modalState.title}</h4>
+                      <p className="font-body-sm text-body-sm text-on-surface-variant">{modalState.desc}</p>
+                    </div>
+                  </div>
+                  <div className="flex gap-space-sm mt-space-sm">
+                    <button
+                      className="flex-1 py-3 rounded-xl bg-surface-container-high text-on-surface font-label-md text-label-md"
+                      onClick={() => setModalState({ ...modalState, open: false })}
+                      type="button"
+                    >
+                      પાછા જાઓ (Cancel)
+                    </button>
+                    <button
+                      className="flex-1 py-3 rounded-xl bg-primary text-on-primary font-label-md text-label-md font-bold shadow-md"
+                      onClick={() => setModalState({ ...modalState, open: false })}
+                      type="button"
+                    >
+                      હા, આગળ વધો (Proceed)
+                    </button>
+                  </div>
+                </div>
+              </React.Fragment>
+            )}
+          </main>
+        </div>
+      );
+    }
+
+    // Screen 2: Slot & Schedule Settings
+    function SlotSettingsPage() {
+      const [capacity, setCapacity] = useState(2);
+      const [earlySlot, setEarlySlot] = useState(true);
+      const [travelBuffer, setTravelBuffer] = useState(true);
+      const [days, setDays] = useState([
+        { key: 'mon', short: 'સોમ', active: true, slots: ['સવાર', 'બપોર', 'સાંજ'] },
+        { key: 'tue', short: 'મંગળ', active: true, slots: ['સવાર', 'બપોર'] },
+        { key: 'wed', short: 'બુધ', active: true, slots: ['સવાર', 'બપોર', 'સાંજ'] },
+        { key: 'thu', short: 'ગુરુ', active: true, slots: ['સવાર', 'બપોર', 'સાંજ'] },
+        { key: 'fri', short: 'શુક્ર', active: true, slots: ['સવાર', 'બપોર', 'સાંજ'] },
+        { key: 'sat', short: 'શનિ', active: true, slots: ['સવાર', 'બપોર', 'સાંજ'] },
+        { key: 'sun', short: 'રવિ', active: false, slots: [] },
+      ]);
+      const [holidays, setHolidays] = useState([
+        { id: 1, month: 'ઓક્ટો', day: '૩૧', title: 'દિવાળી અને બેસતું વર્ષ રજાઓ', sub: '૩૧ ઓક્ટોબર - ૩ નવેમ્બર (૪ દિવસ)', note: 'બધા ઓનલાઇન બુકિંગ બંધ' },
+        { id: 2, month: 'નવે', day: '૧૫', title: 'ગ્રામીણ હસ્તકલા મેળો', sub: '૧૫ નવેમ્બર - બપોર બાદ સ્લોટ બંધ', note: 'ઓર્ડર ડિલિવરી માટે ખુલ્લું' },
+      ]);
+      const [toast, setToast] = useState('');
+
+      const triggerToast = (msg) => {
+        setToast(msg);
+        setTimeout(() => setToast(''), 2400);
+      };
+
+      const toggleDay = (key) => {
+        setDays(days.map(d => d.key === key ? { ...d, active: !d.active } : d));
+        triggerToast('દિવસની સ્થિતિ બદલાઈ');
+      };
+
+      const addHoliday = () => {
+        setHolidays([
+          { id: Date.now(), month: 'ડિસે', day: '૨૫', title: 'વ્યક્તિગત પારિવારિક રજા', sub: '૨૫ ડિસેમ્બર - આખો દિવસ', note: 'નવી રજા ઉમેરાયેલ' },
+          ...holidays,
+        ]);
+        triggerToast('નવી રજા ઉમેરી દેવામાં આવી છે');
+      };
+
+      return (
+        <div className="min-h-screen bg-surface dark:bg-inverse-surface">
+          <AppHeader title="Slot & Schedule Settings" />
+          <main className="flex flex-col relative w-full pt-16 pb-32 min-h-screen">
+            <div className="px-margin pt-space-md flex flex-col gap-space-md">
+              {/* Weekly Plan Summary */}
+              <div className="bg-surface-container p-space-md rounded-xl shadow-sm flex flex-col gap-space-sm">
+                <div className="flex items-start justify-between gap-space-sm">
+                  <div className="flex items-center gap-space-xs text-primary">
+                    <span className="material-symbols-outlined text-[20px]" style={{ fontVariationSettings: "'FILL' 1" }}>calendar_month</span>
+                    <span className="font-label-md text-label-md uppercase tracking-wider">સાપ્તાહિક કાર્યસૂચિ (Weekly Plan)</span>
+                  </div>
+                  <button
+                    className="h-8 px-space-sm rounded-full bg-tertiary-container text-on-tertiary flex items-center gap-space-xs text-label-sm font-label-sm shadow-sm active:scale-95 transition-transform"
+                    onClick={() => triggerToast('ઓડિયો માર્ગદર્શિકા ચાલુ થઈ')}
+                    type="button"
+                  >
+                    <span className="material-symbols-outlined text-[16px] text-on-tertiary-container">volume_up</span>
+                    <span>ઓડિયો માર્ગદર્શિકા</span>
+                  </button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="font-headline-sm text-headline-sm text-on-surface">નિયમિત સમય અને ક્ષમતા</p>
+                    <p className="font-body-sm text-body-sm text-on-surface-variant">અઠવાડિયાના ૬ દિવસ ઉપલબ્ધ • ૨ ખાસ સ્લોટ સક્રિય</p>
+                  </div>
+                  <div className="bg-surface-container-lowest px-space-md py-space-xs rounded-lg text-center shadow-sm">
+                    <span className="block font-headline-sm text-headline-sm text-primary">૭૮%</span>
+                    <span className="font-label-sm text-label-sm text-on-surface-variant">બુકિંગ દર</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Conflict Alert */}
+              <div className="bg-error-container text-on-error-container p-space-md rounded-xl shadow-sm flex items-start gap-space-md">
+                <div className="w-10 h-10 rounded-full bg-error text-on-error flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-[22px]">warning</span>
+                </div>
+                <div className="flex flex-col gap-space-xs min-w-0">
+                  <span className="font-label-md text-label-md font-bold uppercase tracking-wide">સમય સંઘર્ષ ચેતવણી (Conflict Alert)</span>
+                  <p className="font-body-sm text-body-sm text-on-error-container">
+                    <strong>૨૩ ઓક્ટોબર, બપોરે ૩:૩૦</strong> સ્લોટ કન્ફર્મ થયેલ મહેંદી ઓર્ડર <strong>#JOB-5821</strong> સાથે ઓવરલેપ થાય છે.
+                  </p>
+                </div>
+              </div>
+
+              {/* Weekly Pattern Grid */}
+              <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-md">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-space-xs">
+                    <span className="material-symbols-outlined text-primary text-[22px]">event_repeat</span>
+                    <h2 className="font-headline-sm text-headline-sm text-on-surface">સાપ્તાહિક સમય પત્રક</h2>
+                  </div>
+                  <span className="font-label-sm text-label-sm text-on-surface-variant">સોમ - રવિ કાર્યકાળ</span>
+                </div>
+
+                <div className="flex flex-col gap-space-sm">
+                  {days.map(day => (
+                    <div
+                      key={day.key}
+                      className={`p-space-sm rounded-xl flex items-center justify-between transition-colors ${
+                        day.active ? 'bg-surface-container' : 'bg-surface-container-high opacity-75'
+                      }`}
+                    >
+                      <div className="flex items-center gap-space-md">
+                        <button
+                          className={`w-10 h-10 rounded-full flex items-center justify-center font-label-md text-label-md shadow-sm ${
+                            day.active ? 'bg-primary text-on-primary' : 'bg-surface-dim text-on-surface-variant'
+                          }`}
+                          onClick={() => toggleDay(day.key)}
+                          type="button"
+                        >
+                          {day.short}
+                        </button>
+                        <div className="flex flex-col">
+                          <span className="font-label-md text-label-md text-on-surface">
+                            {day.active ? 'કાર્યરત દિવસ (Active)' : 'સાપ્તાહિક રજા (Off Day)'}
+                          </span>
+                          <div className="flex items-center gap-space-xs mt-0.5">
+                            {day.active ? (
+                              day.slots.map(s => (
+                                <span key={s} className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-primary text-on-primary">{s}</span>
+                              ))
+                            ) : (
+                              <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-surface-dim text-on-surface-variant">બધા સ્લોટ બંધ</span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                      <button
+                        className="w-9 h-9 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center shadow-sm"
+                        onClick={() => toggleDay(day.key)}
+                        type="button"
+                      >
+                        <span className="material-symbols-outlined text-[18px]">tune</span>
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Capacity Stepper */}
+              <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-md">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <h2 className="font-headline-sm text-headline-sm text-on-surface">મહત્તમ ઓર્ડર ક્ષમતા (Slot Capacity)</h2>
+                    <p className="font-body-sm text-body-sm text-on-surface-variant">એક જ સમયગાળામાં સ્વીકારાતા ગ્રાહક મુલાકાત</p>
+                  </div>
+                  <div className="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed shrink-0">
+                    <span className="material-symbols-outlined text-[22px]">group</span>
+                  </div>
+                </div>
+                <div className="p-space-md rounded-xl bg-surface-container flex items-center justify-between">
+                  <div className="flex flex-col">
+                    <span className="font-label-lg text-label-lg text-on-surface">એક સ્લોટ દીઠ ગ્રાહકો</span>
+                    <span className="font-body-sm text-body-sm text-on-surface-variant">મહેંદી, માપણી કે ડિલિવરી</span>
+                  </div>
+                  <div className="flex items-center gap-space-sm bg-surface-container-lowest p-1 rounded-xl shadow-sm">
+                    <button
+                      className="w-11 h-11 rounded-lg bg-surface-container flex items-center justify-center text-on-surface"
+                      onClick={() => setCapacity(Math.max(1, capacity - 1))}
+                      type="button"
+                    >
+                      <span className="material-symbols-outlined text-[20px]">remove</span>
+                    </button>
+                    <span className="w-8 text-center font-headline-md text-headline-md text-primary">{capacity}</span>
+                    <button
+                      className="w-11 h-11 rounded-lg bg-primary text-on-primary flex items-center justify-center"
+                      onClick={() => setCapacity(Math.min(8, capacity + 1))}
+                      type="button"
+                    >
+                      <span className="material-symbols-outlined text-[20px]">add</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Special Slots */}
+              <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-md">
+                <div className="flex items-center gap-space-xs">
+                  <span className="material-symbols-outlined text-primary text-[22px]">hotel_class</span>
+                  <h2 className="font-headline-sm text-headline-sm text-on-surface">વિશેષ સેવા સ્લોટ્સ</h2>
+                </div>
+                <div className="p-space-md rounded-xl bg-surface-container flex items-start justify-between gap-space-md">
+                  <div className="flex flex-col gap-space-xs">
+                    <div className="flex items-center gap-space-xs">
+                      <span className="font-label-lg text-label-lg text-on-surface">વહેલી સવારનો સ્લોટ (7 AM - 9 AM)</span>
+                      <span className="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">+૨૦% ફી</span>
+                    </div>
+                    <p className="font-body-sm text-body-sm text-on-surface-variant">તહેવારો અને લગ્નની મોસમમાં વહેલી સવારે મહેંદી સેવાઓ માટે.</p>
+                  </div>
+                  <button
+                    aria-checked={earlySlot}
+                    className={`w-12 h-7 rounded-full relative transition-colors shrink-0 mt-1 ${earlySlot ? 'bg-primary' : 'bg-surface-dim'}`}
+                    onClick={() => setEarlySlot(!earlySlot)}
+                    role="switch"
+                    type="button"
+                  >
+                    <span className={`w-5 h-5 bg-surface-container-lowest rounded-full absolute top-1 transition-all ${earlySlot ? 'right-1' : 'left-1'}`}></span>
+                  </button>
+                </div>
+
+                <div className="p-space-md rounded-xl bg-surface-container flex items-start justify-between gap-space-md">
+                  <div className="flex flex-col gap-space-xs">
+                    <span className="font-label-lg text-label-lg text-on-surface">મુસાફરી બફર સમય (Travel Buffer)</span>
+                    <p className="font-body-sm text-body-sm text-on-surface-variant">બે મુલાકાત વચ્ચે આપોઆપ ૩૦ મિનિટનો સમય છોડવો.</p>
+                  </div>
+                  <button
+                    aria-checked={travelBuffer}
+                    className={`w-12 h-7 rounded-full relative transition-colors shrink-0 mt-1 ${travelBuffer ? 'bg-primary' : 'bg-surface-dim'}`}
+                    onClick={() => setTravelBuffer(!travelBuffer)}
+                    role="switch"
+                    type="button"
+                  >
+                    <span className={`w-5 h-5 bg-surface-container-lowest rounded-full absolute top-1 transition-all ${travelBuffer ? 'right-1' : 'left-1'}`}></span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Holidays */}
+              <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-md">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-space-xs">
+                    <span className="material-symbols-outlined text-primary text-[22px]">event_busy</span>
+                    <h2 className="font-headline-sm text-headline-sm text-on-surface">તહેવારોની રજાઓ / બ્લોક સમય</h2>
+                  </div>
+                  <button className="text-primary font-label-md text-label-md flex items-center gap-space-xs" onClick={addHoliday} type="button">
+                    <span className="material-symbols-outlined text-[18px]">add_circle</span>
+                    <span>રજા ઉમેરો</span>
+                  </button>
+                </div>
+                <div className="flex flex-col gap-space-sm">
+                  {holidays.map(h => (
+                    <div key={h.id} className="p-space-md rounded-xl bg-surface-container flex items-center justify-between">
+                      <div className="flex items-center gap-space-md">
+                        <div className="w-12 h-12 rounded-xl bg-secondary-fixed flex flex-col items-center justify-center text-on-secondary-fixed">
+                          <span className="font-label-sm text-label-sm leading-none font-bold">{h.month}</span>
+                          <span className="font-headline-sm text-headline-sm leading-none font-bold mt-0.5">{h.day}</span>
+                        </div>
+                        <div className="flex flex-col">
+                          <span className="font-label-lg text-label-lg text-on-surface">{h.title}</span>
+                          <span className="font-body-sm text-body-sm text-on-surface-variant">{h.sub}</span>
+                          <span className="font-label-sm text-label-sm text-secondary mt-0.5">{h.note}</span>
+                        </div>
+                      </div>
+                      <button
+                        aria-label="રજા હટાવો"
+                        className="w-10 h-10 rounded-full bg-surface-container-lowest text-error flex items-center justify-center shadow-sm"
+                        onClick={() => setHolidays(holidays.filter(item => item.id !== h.id))}
+                        type="button"
+                      >
+                        <span className="material-symbols-outlined text-[20px]">delete</span>
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="fixed bottom-0 inset-x-0 bg-surface/95 backdrop-blur-md px-margin py-space-sm pb-safe shadow-[0_-4px_20px_rgba(43,34,48,0.12)] z-40">
+              <div className="flex items-center gap-space-sm max-w-md mx-auto">
+                <button
+                  className="h-12 flex-1 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-space-xs shadow-md active:bg-primary-container transition-all"
+                  onClick={() => triggerToast('સ્લોટ સેટિંગ્સ સફળતાપૂર્વક સાચવવામાં આવ્યા!')}
+                  type="button"
+                >
+                  <span className="material-symbols-outlined text-[20px]">check_circle</span>
+                  <span>સ્લોટ સેટિંગ્સ સાચવો (Save Rules)</span>
+                </button>
+              </div>
+            </div>
+
+            {toast && (
+              <div className="fixed top-20 inset-x-4 mx-auto max-w-sm bg-inverse-surface text-inverse-on-surface p-space-md rounded-xl shadow-xl flex items-center gap-space-sm z-50">
+                <span className="material-symbols-outlined text-secondary-fixed text-[24px]">task_alt</span>
+                <span className="font-body-sm text-body-sm">{toast}</span>
+              </div>
+            )}
+          </main>
+        </div>
+      );
+    }
+
+    // Screen 3: Delivery & Pickup Preferences
+    function DeliverySettingsPage() {
+      const [radius, setRadius] = useState(8.0);
+      const [feeType, setFeeType] = useState('free');
+      const [modes, setModes] = useState({ self: true, saheli: true, pickup: true, fragile: true, heavy: true, payOnPickup: true });
+      const [toast, setToast] = useState('');
+
+      const triggerToast = (msg) => {
+        setToast(msg);
+        setTimeout(() => setToast(''), 2200);
+      };
+
+      const toggleMode = (key) => {
+        setModes({ ...modes, [key]: !modes[key] });
+        triggerToast('વિકલ્પ અપડેટ કર્યો');
+      };
+
+      return (
+        <div className="min-h-screen bg-surface dark:bg-inverse-surface">
+          <AppHeader title="Delivery & Pickup" />
+          <main className="flex flex-col relative w-full pt-16 pb-32 min-h-screen">
+            <div className="px-margin pt-space-md pb-space-sm">
+              <div className="bg-surface-container-high rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm">
+                <div className="flex items-center gap-space-sm min-w-0">
+                  <div className="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0 shadow-sm">
+                    <span className="material-symbols-outlined text-[20px]" style={{ fontVariationSettings: "'FILL' 1" }}>local_shipping</span>
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-headline-sm text-headline-sm text-on-surface truncate">ઓર્ડર પહોંચાડવાની વ્યવસ્થા</p>
+                    <p className="font-body-sm text-body-sm text-on-surface-variant truncate">ડિલિવરી અને પિકઅપ સેટિંગ્સ સેટ કરો</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <section className="px-margin mt-space-sm">
+              <div className="flex items-center justify-between mb-space-xs">
+                <h2 className="font-headline-sm text-headline-sm text-on-surface flex items-center gap-space-xs">
+                  <span className="material-symbols-outlined text-primary text-[20px]">tune</span>
+                  વિતરણ વિકલ્પો (Dispatch Modes)
+                </h2>
+                <span className="font-label-sm text-label-sm text-secondary font-semibold bg-secondary-fixed/50 px-space-sm py-0.5 rounded-full">૩ સક્રિય</span>
+              </div>
+              <div className="space-y-space-sm">
+                {[
+                  { key: 'self', title: 'હું પોતે પહોંચાડીશ', badge: 'સ્વ-ડિલિવરી', desc: 'સ્થાનિક ઓર્ડર જાતે અથવા કુટુંબના સભ્ય દ્વારા ઘર સુધી પહોંચાડો.', icon: 'directions_walk' },
+                  { key: 'saheli', title: 'સખી ડિલિવરી સાથી', badge: 'સખી સંઘ', desc: 'ગામ અને તાલુકાની મહિલા સખીઓ દ્વારા સલામત પાર્સલ વિતરણ.', icon: 'two_wheeler' },
+                  { key: 'pickup', title: 'ગ્રાહક જાતે લઈ જશે', badge: 'રૂબરૂ મુલાકાત', desc: 'ગ્રાહક તમારા વર્કશોપ કે ઘર પર આવીને રૂબરૂ સામાન મેળવશે.', icon: 'storefront' },
+                ].map(item => (
+                  <div key={item.key} className="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+                    <div className="flex items-start justify-between gap-space-sm">
+                      <div className="flex gap-space-sm min-w-0">
+                        <div className="w-10 h-10 rounded-full bg-secondary-container/40 text-secondary flex items-center justify-center shrink-0">
+                          <span className="material-symbols-outlined text-[22px]">{item.icon}</span>
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-space-xs flex-wrap">
+                            <span className="font-headline-sm text-headline-sm text-on-surface">{item.title}</span>
+                            <span className="font-label-sm text-label-sm text-secondary-container bg-on-secondary-container/10 px-space-xs py-0.5 rounded">{item.badge}</span>
+                          </div>
+                          <p className="font-body-sm text-body-sm text-on-surface-variant mt-0.5">{item.desc}</p>
+                        </div>
+                      </div>
+                      <button
+                        aria-checked={modes[item.key]}
+                        className={`w-12 h-7 rounded-full relative p-0.5 shrink-0 transition-colors ${modes[item.key] ? 'bg-primary' : 'bg-surface-dim'}`}
+                        onClick={() => toggleMode(item.key)}
+                        role="switch"
+                        type="button"
+                      >
+                        <span className={`block w-6 h-6 bg-surface-container-lowest rounded-full shadow-md transform transition-transform ${modes[item.key] ? 'translate-x-5' : 'translate-x-0'}`}></span>
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Delivery Radius */}
+            <section className="px-margin mt-space-lg">
+              <div className="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-md">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h3 className="font-headline-sm text-headline-sm text-on-surface">ડિલિવરી વિસ્તાર ત્રિજ્યા (Radius)</h3>
+                    <p className="font-body-sm text-body-sm text-on-surface-variant">મુંદ્રા વર્કશોપથી મહત્તમ અંતર</p>
+                  </div>
+                  <span className="font-headline-md text-headline-md text-primary font-bold bg-primary-fixed px-space-sm py-0.5 rounded-lg">
+                    {parseFloat(radius).toFixed(1)} km
+                  </span>
+                </div>
+
+                <div className="relative w-full h-44 rounded-xl overflow-hidden shadow-sm bg-surface-variant">
+                  <div
+                    className="w-full h-full bg-cover bg-center"
+                    style={{ backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuDmj8v4HmrHRC6fZddbpawkkysXIimfdQNuvdck6piaVvM_mZ6DHbfGZI9M_RD2G82lK3UHRXGYk5lwJxuqXC7Fg7KKpXyO1BN9kfc0cXoQB9ITa4Yoo3bCeRcTIpNeoy2P34nkj5tqTWkG6EBWjc9QZYVhh2xxwsb_mpeJFn8bHo3GlIJ9zX0TNUIrJtC2stPXFbPG2Dxrq2fJDHnOarv85uFsyHGAdhZ7wm4HxxV5CBB7x-X4M8sbUQ')" }}
+                  ></div>
+                  <div className="absolute inset-0 bg-primary/20 backdrop-brightness-95 flex items-center justify-center">
+                    <div
+                      className="rounded-full bg-primary/30 animate-pulse flex items-center justify-center transition-all duration-300"
+                      style={{ width: `${Math.min(160, Math.max(90, 80 + radius * 5))}px`, height: `${Math.min(160, Math.max(90, 80 + radius * 5))}px` }}
+                    >
+                      <div className="w-16 h-16 rounded-full bg-primary/40 flex items-center justify-center">
+                        <div className="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg">
+                          <span className="material-symbols-outlined text-[18px]">palette</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <input
+                  className="w-full h-2 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary"
+                  max="15"
+                  min="2"
+                  onChange={(e) => setRadius(parseFloat(e.target.value))}
+                  step="0.5"
+                  type="range"
+                  value={radius}
+                />
+
+                <div className="grid grid-cols-2 gap-space-xs p-1 bg-surface-container rounded-xl">
+                  <button
+                    className={`py-space-xs px-space-sm rounded-lg font-label-md text-label-md text-center transition-all ${
+                      feeType === 'free' ? 'text-on-primary bg-primary shadow-sm' : 'text-on-surface-variant'
+                    }`}
+                    onClick={() => setFeeType('free')}
+                    type="button"
+                  >
+                    મફત ડિલિવરી
+                    <span className="block font-label-sm text-label-sm opacity-80">₹૧,૦૦૦ થી વધુ ઓર્ડર પર</span>
+                  </button>
+                  <button
+                    className={`py-space-xs px-space-sm rounded-lg font-label-md text-label-md text-center transition-all ${
+                      feeType === 'fixed' ? 'text-on-primary bg-primary shadow-sm' : 'text-on-surface-variant'
+                    }`}
+                    onClick={() => setFeeType('fixed')}
+                    type="button"
+                  >
+                    નિયત શુલ્ક
+                    <span className="block font-label-sm text-label-sm opacity-80">૫ કિ.મી. સુધી ₹૪૦</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            {/* Sticky Save */}
+            <div className="fixed bottom-0 inset-x-0 bg-surface/90 backdrop-blur-md px-margin py-space-md shadow-[0_-4px_20px_rgba(43,34,48,0.12)] z-40">
+              <div className="max-w-md mx-auto">
+                <button
+                  className="w-full h-12 bg-primary hover:bg-primary-container text-on-primary rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-space-xs shadow-md active:scale-[0.98] transition-all"
+                  onClick={() => triggerToast('ડિલિવરી સેટિંગ્સ સફળતાપૂર્વક સાચવાયા!')}
+                  type="button"
+                >
+                  <span className="material-symbols-outlined text-[20px]">done_all</span>
+                  <span>સેટિંગ્સ સાચવો (Save Preferences)</span>
+                </button>
+              </div>
+            </div>
+
+            {toast && (
+              <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-inverse-surface text-inverse-on-surface px-space-md py-space-sm rounded-full shadow-lg flex items-center gap-space-xs">
+                <span className="material-symbols-outlined text-[20px] text-tertiary-fixed">check_circle</span>
+                <span className="font-label-md text-label-md">{toast}</span>
+              </div>
+            )}
+          </main>
+        </div>
+      );
+    }
+
+    // Screen 4: More Menu / Earnings & Quick Hub
+    function MoreMenuPage() {
+      const [showBanner, setShowBanner] = useState(true);
+      const [showBreakdown, setShowBreakdown] = useState(true);
+
+      const quickLinks = [
+        { path: '/change-request', icon: 'compare_arrows', label: 'ફેરફાર વિનંતી', sub: 'Change Request' },
+        { path: '/slot-settings', icon: 'calendar_month', label: 'સમય પત્રક', sub: 'Slot Settings' },
+        { path: '/delivery-settings', icon: 'local_shipping', label: 'ડિલિવરી નિયમો', sub: 'Delivery Setup' },
+        { path: '/payout-details', icon: 'account_balance', label: 'બેંક / UPI', sub: 'Payout Details' },
+        { path: '/reviews', icon: 'star', label: 'મારી સમીક્ષાઓ', sub: 'My Reviews' },
+        { path: '/dispute', icon: 'gavel', label: 'તકરાર વિગત', sub: 'Dispute Detail' },
+        { path: '/shop-profile', icon: 'storefront', label: 'દુકાન પ્રોફાઇલ', sub: 'Shop Portfolio' },
+        { path: '/seller-settings', icon: 'settings', label: 'સેટિંગ્સ', sub: 'Seller Settings' },
+        { path: '/reports', icon: 'bar_chart', label: 'મારો હિસાબ', sub: 'My Reports' },
+      ];
+      const externalLinks = [
+        { href: SELLER_DESK_HTML, icon: 'dashboard', label: 'વેચાણ ડેસ્ક', sub: 'Seller Desk' },
+        { href: `${ECOSYSTEM_HTML}?route=/workspace-switch`, icon: 'swap_horiz', label: 'ભૂમિકા બદલો', sub: 'Workspace' },
+      ];
+
+      return (
+        <div className="min-h-screen bg-surface dark:bg-inverse-surface">
+          <AppHeader title="સખી કારીગર હોમ • More Menu" showBack={false} />
+          <main className="flex flex-col relative w-full pt-16 pb-24 min-h-screen">
+            <div className="flex flex-col w-full px-margin pb-6 gap-y-5">
+              {showBanner && (
+                <aside className="relative overflow-hidden rounded-xl bg-secondary-container text-on-secondary-container p-space-md shadow-sm mt-space-md">
+                  <div className="flex items-start gap-space-sm">
+                    <div className="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                      <span className="material-symbols-outlined text-[22px]">badge</span>
+                    </div>
+                    <div className="flex-1 min-w-0 pr-6">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span className="font-headline-sm text-headline-sm font-bold tracking-tight">આધાર કાર્ડ વેરીફિકેશન બાકી છે</span>
+                        <span className="px-2 py-0.5 rounded-full bg-on-secondary-container/10 font-label-sm text-label-sm uppercase tracking-wider font-bold">જરૂરી</span>
+                      </div>
+                      <p className="font-body-sm text-body-sm text-on-secondary-container/90 mt-1">
+                        પ્રથમ ઉપાડ સીધો બેંક કે UPI માં મેળવવા માટે તમારું ઓળખ કાર્ડ અપલોડ કરો.
+                      </p>
+                      <div className="mt-3 flex items-center gap-space-sm flex-wrap">
+                        <Link
+                          to="/shop-profile"
+                          className="h-10 px-4 rounded-lg bg-on-secondary-container text-secondary-fixed font-label-md text-label-md flex items-center gap-1.5 shadow-sm"
+                        >
+                          <span className="material-symbols-outlined text-[18px]">upload_file</span>
+                          <span>ID અપલોડ કરો</span>
+                        </Link>
+                      </div>
+                    </div>
+                    <button
+                      aria-label="બંધ કરો"
+                      className="absolute top-2 right-2 w-8 h-8 rounded-full flex items-center justify-center text-on-secondary-container/70 hover:bg-black/10"
+                      onClick={() => setShowBanner(false)}
+                      type="button"
+                    >
+                      <span className="material-symbols-outlined text-[20px]">close</span>
+                    </button>
+                  </div>
+                </aside>
+              )}
+
+              {/* Artisan Welcome Micro-Bar */}
+              <section className="flex items-center justify-between p-space-md rounded-xl bg-surface-container shadow-sm">
+                <div className="flex items-center gap-space-sm min-w-0">
+                  <div className="w-12 h-12 rounded-full overflow-hidden shrink-0 bg-primary-fixed flex items-center justify-center shadow-inner">
+                    <img
+                      alt="Sunita Patel"
+                      className="w-full h-full object-cover"
+                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTqo5FfACmwDtiEQbw_GlueGbGcFZqWxBs-oCGIR9ACEJ2N-WlgKJigMlaF7r5k30aGJyC5M1gBEAtSAYFAm1aXDig083cf2g1DKckH_CJgm1afjJ7HNPTBxy3AjL8ej4K_A62FZgRSJwaC3tWVwrG52eQFD8p7I-MdG9ysrfKc6b6tHb2Hk21qWuIi-2vLMrKfRlHUkUmFaWBh0Wq4WNp5OOzIvayoi1bAY64-uUI5MhKw92t_012IA"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      <h2 className="font-headline-sm text-headline-sm text-on-surface truncate">સુનિતાબેન પટેલ</h2>
+                      <span className="material-symbols-outlined text-secondary text-[18px]" style={{ fontVariationSettings: "'FILL' 1" }}>verified</span>
+                    </div>
+                    <p className="font-body-sm text-body-sm text-on-surface-variant truncate">કચ્છ હસ્તકલા સખી મંડળ • સભ્ય #8492</p>
+                  </div>
+                </div>
+                <div className="text-right shrink-0">
+                  <span className="font-label-sm text-label-sm text-on-surface-variant block">ખાતું સુરક્ષિત</span>
+                  <span className="inline-flex items-center gap-1 text-tertiary font-label-md text-label-md">
+                    <span className="material-symbols-outlined text-[16px]">lock</span>
+                    <span>DBT માન્ય</span>
+                  </span>
+                </div>
+              </section>
+
+              {/* Quick Navigation Grid to All Screens */}
+              <section className="rounded-xl bg-surface-container-lowest p-space-md shadow-sm">
+                <h3 className="font-headline-sm text-headline-sm text-on-surface mb-space-sm">ઝડપી મેનુ (All Screens)</h3>
+                <div className="grid grid-cols-3 gap-space-xs">
+                  {quickLinks.map(link => (
+                    <Link
+                      key={link.path}
+                      to={link.path}
+                      className="p-space-sm rounded-xl bg-surface-container-low hover:bg-surface-container flex flex-col items-center text-center gap-1 transition-colors"
+                    >
+                      <span className="material-symbols-outlined text-primary text-[22px]">{link.icon}</span>
+                      <span className="font-label-sm text-label-sm text-on-surface font-semibold leading-tight">{link.label}</span>
+                      <span className="text-[10px] text-on-surface-variant leading-none">{link.sub}</span>
+                    </Link>
+                  ))}
+                  {externalLinks.map(link => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      className="p-space-sm rounded-xl bg-primary-fixed/40 hover:bg-primary-fixed flex flex-col items-center text-center gap-1 transition-colors"
+                    >
+                      <span className="material-symbols-outlined text-primary text-[22px]">{link.icon}</span>
+                      <span className="font-label-sm text-label-sm text-on-surface font-semibold leading-tight">{link.label}</span>
+                      <span className="text-[10px] text-on-surface-variant leading-none">{link.sub}</span>
+                    </a>
+                  ))}
+                </div>
+              </section>
+
+              {/* 4 Financial KPI Status Cards */}
+              <section className="grid grid-cols-2 gap-space-sm">
+                <div className="rounded-xl bg-surface-container-lowest p-space-md shadow-sm flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+                        <span className="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+                      </div>
+                      <span className="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-semibold">તૈયાર</span>
+                    </div>
+                    <span className="font-label-md text-label-md text-on-surface-variant block">ઉપલબ્ધ રકમ</span>
+                    <div className="font-display-lg-mobile text-display-lg-mobile text-primary font-bold tracking-tight mt-0.5">₹3,200</div>
+                  </div>
+                </div>
+                <div className="rounded-xl bg-surface-container-lowest p-space-md shadow-sm flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="w-8 h-8 rounded-full bg-secondary-fixed/50 text-secondary flex items-center justify-center">
+                        <span className="material-symbols-outlined text-[20px]">hourglass_top</span>
+                      </div>
+                      <span className="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">ઓર્ડર</span>
+                    </div>
+                    <span className="font-label-md text-label-md text-on-surface-variant block">ચાલુ ઓર્ડરમાં રોકાયેલ</span>
+                    <div className="font-display-lg-mobile text-display-lg-mobile text-on-surface font-bold tracking-tight mt-0.5">₹4,850</div>
+                  </div>
+                </div>
+              </section>
+
+              {/* Primary Instant Payout Action Button */}
+              <Link
+                to="/payout-details"
+                className="w-full min-h-[56px] py-3 px-5 rounded-xl bg-primary text-on-primary shadow-md flex items-center justify-between"
+              >
+                <div className="flex items-center gap-space-sm text-left">
+                  <div className="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center">
+                    <span className="material-symbols-outlined text-[24px] text-on-primary">send_to_mobile</span>
+                  </div>
+                  <div>
+                    <span className="font-headline-sm text-headline-sm text-on-primary block font-bold leading-tight">ખાતામાં જમા કરો</span>
+                    <span className="font-body-sm text-body-sm text-primary-fixed-dim block">તરત UPI ટ્રાન્સફર (₹3,200)</span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1 bg-white/20 px-3 py-1.5 rounded-lg">
+                  <span className="font-label-lg text-label-lg text-on-primary font-bold">ઉપાડો</span>
+                  <span className="material-symbols-outlined text-[20px] text-on-primary">arrow_forward</span>
+                </div>
+              </Link>
+
+              {/* Collapsible Order Breakdown */}
+              <section className="rounded-xl bg-surface-container-lowest p-space-md shadow-sm">
+                <div className="flex items-start justify-between">
+                  <div className="flex items-center gap-space-sm min-w-0">
+                    <div className="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center shrink-0">
+                      <span className="material-symbols-outlined text-[22px] text-primary">receipt_long</span>
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="font-headline-sm text-headline-sm text-on-surface font-bold">ઓર્ડર #ORD-84920</span>
+                        <span className="px-2 py-0.5 rounded-full bg-tertiary-fixed/30 text-tertiary font-label-sm text-label-sm font-semibold">ચૂકવાયું</span>
+                      </div>
+                      <p className="font-body-sm text-body-sm text-on-surface-variant truncate">કચ્છ વર્ક દુપટ્ટો (૨ નંગ)</p>
+                    </div>
+                  </div>
+                  <button
+                    className="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center"
+                    onClick={() => setShowBreakdown(!showBreakdown)}
+                    type="button"
+                  >
+                    <span className="material-symbols-outlined text-[22px] text-on-surface">
+                      {showBreakdown ? 'expand_less' : 'expand_more'}
+                    </span>
+                  </button>
+                </div>
+                {showBreakdown && (
+                  <div className="mt-4 flex flex-col gap-y-2.5">
+                    <div className="flex items-center justify-between font-body-md text-body-md py-1">
+                      <span className="text-on-surface">ગ્રાહક ખરીદી કિંમત</span>
+                      <span className="text-on-surface font-semibold">₹ 2,400</span>
+                    </div>
+                    <div className="flex items-center justify-between font-body-md text-body-md py-1">
+                      <span className="text-on-surface">ડિલિવરી સપોર્ટ સહાય</span>
+                      <span className="text-tertiary font-bold">+₹ 80</span>
+                    </div>
+                    <div className="mt-2 p-space-md rounded-xl bg-primary text-on-primary flex items-center justify-between shadow-sm">
+                      <div>
+                        <span className="font-label-md text-label-md text-primary-fixed block">કારીગર ચોખ્ખી કમાણી</span>
+                        <span className="font-headline-lg text-headline-lg text-on-primary font-bold">₹ 2,480</span>
+                      </div>
+                      <span className="material-symbols-outlined text-[24px] text-on-primary">payments</span>
+                    </div>
+                  </div>
+                )}
+              </section>
+            </div>
+          </main>
+          <BottomNav active="home" />
+        </div>
+      );
+    }
+
+    // Screen 5: Payout Details
+    function PayoutDetailsPage() {
+      const [showVpa, setShowVpa] = useState(false);
+      const [showOtp, setShowOtp] = useState(false);
+      const [showBank, setShowBank] = useState(false);
+      const [accType, setAccType] = useState('savings');
+      const [toast, setToast] = useState('');
+
+      const triggerToast = (msg) => {
+        setToast(msg);
+        setTimeout(() => setToast(''), 2500);
+      };
+
+      return (
+        <div className="min-h-screen bg-surface dark:bg-inverse-surface">
+          <AppHeader title="Payout Details" />
+          <main className="flex flex-col relative w-full pt-16 pb-safe min-h-screen">
+            <div className="px-margin pt-space-md pb-space-sm">
+              <div className="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-start gap-space-md">
+                <div className="w-11 h-11 rounded-xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed shrink-0">
+                  <span className="material-symbols-outlined text-[26px]">event_repeat</span>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <span className="font-label-md text-label-md text-secondary font-bold">સ્વચાલિત જમા • Auto Payout</span>
+                  <p className="font-body-md text-body-md text-on-surface mt-0.5 leading-snug">
+                    દર સોમવારે બપોરે ૨:૦૦ વાગ્યે વૉલેટ સિલક તમારા ખાતામાં જમા થાય છે.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="px-margin py-space-xs">
+              <div className="w-full bg-secondary-container/20 rounded-xl p-space-md flex items-start gap-space-md shadow-sm">
+                <div className="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-[24px]">shield_lock</span>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="font-label-md text-label-md text-on-secondary-container font-bold">સુરક્ષા સૂચના (48h Cooling)</p>
+                  <p className="font-body-sm text-body-sm text-on-surface mt-1">
+                    કોઈપણ નવું UPI કે ખાતું ઉમેર્યા બાદ <strong>48 કલાક</strong> સુધી રકમ ઉપાડ સુરક્ષા કારણોસર રોકવામાં આવશે.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Primary Active UPI Card */}
+            <div className="px-margin py-space-sm">
+              <div className="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-md flex flex-col gap-space-md">
+                <div className="flex items-center justify-between">
+                  <span className="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-1">
+                    <span className="material-symbols-outlined text-[15px]">check_circle</span> મુખ્ય ચૂકવણી / Primary UPI
+                  </span>
+                  <span className="px-2.5 py-1 rounded-full bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm font-semibold">સક્રિય / Active</span>
+                </div>
+
+                <div className="flex items-center gap-space-md">
+                  <div className="w-14 h-14 rounded-xl bg-surface-container-high flex flex-col items-center justify-center text-primary shrink-0">
+                    <span className="material-symbols-outlined text-[28px]">account_balance_wallet</span>
+                    <span className="text-[10px] font-bold">BHIM UPI</span>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-label-sm text-label-sm text-on-surface-variant">લિંક કરેલ UPI ID</p>
+                    <div className="flex items-center gap-space-xs">
+                      <span className="font-headline-sm text-headline-sm text-on-surface font-mono">
+                        {showVpa ? 'sunita2024@okaxis' : 'su••••••24@okaxis'}
+                      </span>
+                      <button onClick={() => setShowVpa(!showVpa)} type="button" className="text-outline">
+                        <span className="material-symbols-outlined text-[18px]">{showVpa ? 'visibility_off' : 'visibility'}</span>
+                      </button>
+                    </div>
+                    <p className="font-body-sm text-body-sm text-on-surface-variant text-xs">એક્સિસ બેંક (Axis Bank)</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-space-sm">
+                  <button
+                    className="flex-1 min-h-[48px] rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-space-xs shadow-sm"
+                    onClick={() => setShowOtp(!showOtp)}
+                    type="button"
+                  >
+                    <span className="material-symbols-outlined text-[20px]">edit</span>
+                    <span>UPI બદલો / Change UPI</span>
+                  </button>
+                  <button
+                    className="min-h-[48px] px-space-md rounded-xl bg-surface-container-high text-on-surface-variant font-label-md text-label-md flex items-center justify-center gap-space-xs"
+                    onClick={() => triggerToast('ચકાસણી માટે ₹1 તમારા ખાતામાં જમા કરવામાં આવ્યો છે.')}
+                    type="button"
+                  >
+                    <span className="material-symbols-outlined text-[20px]">payments</span>
+                    <span>ચકાસો (₹1)</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {showOtp && (
+              <div className="px-margin py-space-xs">
+                <div className="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-md flex flex-col gap-space-md">
+                  <div className="flex items-center justify-between">
+                    <h2 className="font-headline-sm text-headline-sm text-on-surface">સુરક્ષા ચકાસણી / OTP</h2>
+                    <button onClick={() => setShowOtp(false)} type="button">
+                      <span className="material-symbols-outlined text-[22px]">close</span>
+                    </button>
+                  </div>
+                  <div className="flex justify-between items-center gap-2">
+                    {['4', '8', '2', '', '', ''].map((v, idx) => (
+                      <input
+                        key={idx}
+                        defaultValue={v}
+                        maxLength="1"
+                        className="w-11 h-12 text-center font-headline-md bg-surface-container-high text-on-surface rounded-xl"
+                      />
+                    ))}
+                  </div>
+                  <button
+                    className="w-full min-h-[48px] rounded-xl bg-primary text-on-primary font-label-lg text-label-lg"
+                    onClick={() => { setShowOtp(false); triggerToast('નવું UPI 48 કલાક બાદ સક્રિય થશે.'); }}
+                    type="button"
+                  >
+                    ખરાઈ કરો / Verify OTP
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Collapsible Bank Account */}
+            <div className="px-margin py-space-sm">
+              <div className="w-full bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+                <button
+                  className="w-full min-h-[56px] px-space-md py-space-sm flex items-center justify-between text-left bg-surface-container"
+                  onClick={() => setShowBank(!showBank)}
+                  type="button"
+                >
+                  <div className="flex items-center gap-space-sm">
+                    <span className="material-symbols-outlined text-primary text-[22px]">account_balance</span>
+                    <div>
+                      <p className="font-label-lg text-label-lg text-on-surface font-bold">વૈકલ્પિક બેંક ખાતું</p>
+                      <p className="font-body-sm text-body-sm text-on-surface-variant">Alternate Bank Account</p>
+                    </div>
+                  </div>
+                  <span className="material-symbols-outlined text-on-surface">{showBank ? 'expand_less' : 'expand_more'}</span>
+                </button>
+                {showBank && (
+                  <div className="p-space-md flex flex-col gap-space-md">
+                    <input className="h-[48px] bg-surface-container-high rounded-xl px-space-md" defaultValue="સુનીતાબેન પટેલ" />
+                    <input className="h-[48px] bg-surface-container-high rounded-xl px-space-md font-mono" defaultValue="•••• •••• 8841" />
+                    <input className="h-[48px] bg-surface-container-high rounded-xl px-space-md font-mono uppercase" defaultValue="SBIN0001248" />
+                    <div className="grid grid-cols-2 gap-space-sm">
+                      <button
+                        className={`h-12 rounded-xl font-label-md ${accType === 'savings' ? 'bg-primary text-on-primary' : 'bg-surface-container-high text-on-surface'}`}
+                        onClick={() => setAccType('savings')}
+                        type="button"
+                      >
+                        બચત (Savings)
+                      </button>
+                      <button
+                        className={`h-12 rounded-xl font-label-md ${accType === 'current' ? 'bg-primary text-on-primary' : 'bg-surface-container-high text-on-surface'}`}
+                        onClick={() => setAccType('current')}
+                        type="button"
+                      >
+                        ચાલુ (Current)
+                      </button>
+                    </div>
+                    <button
+                      className="h-12 rounded-xl bg-primary-container text-on-primary font-label-lg"
+                      onClick={() => { setShowBank(false); triggerToast('બેંક ખાતું સફળતાપૂર્વક સાચવ્યું'); }}
+                      type="button"
+                    >
+                      ખાતું સાચવો / Save Bank Account
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {toast && (
+              <div className="fixed bottom-6 left-margin right-margin z-50 bg-inverse-surface text-inverse-on-surface rounded-xl p-space-md shadow-xl flex items-center gap-space-sm">
+                <span className="material-symbols-outlined text-tertiary-fixed text-[24px]">task_alt</span>
+                <p className="font-body-sm text-body-sm">{toast}</p>
+              </div>
+            )}
+          </main>
+        </div>
+      );
+    }
+
+    // Screen 6: My Reviews
+    function MyReviewsPage() {
+      const [replyOpen, setReplyOpen] = useState(null);
+      const [filter, setFilter] = useState('all');
+
+      return (
+        <div className="min-h-screen bg-surface dark:bg-inverse-surface">
+          <AppHeader title="My Reviews" />
+          <main className="flex flex-col relative w-full pt-16 pb-24 min-h-screen">
+            <div className="flex flex-col w-full pb-8 px-margin pt-space-md gap-space-md">
+              {/* Rating Summary */}
+              <section className="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+                <div className="flex items-center justify-between gap-space-xs">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold">
+                    <span className="material-symbols-outlined text-[16px]" style={{ fontVariationSettings: "'FILL' 1" }}>verified</span>
+                    ટોચની કારીગર (Top Rated)
+                  </span>
+                  <span className="font-label-sm text-label-sm text-tertiary">100% ખરાઈ કરેલ</span>
+                </div>
+                <div className="flex items-center gap-space-lg">
+                  <div className="flex flex-col items-center justify-center bg-surface-container-low rounded-xl px-space-md py-space-sm shrink-0 min-w-[104px]">
+                    <span className="font-display-lg-mobile text-display-lg-mobile text-primary leading-none">4.8</span>
+                    <div className="flex items-center gap-0.5 mt-1 text-secondary">
+                      {[1, 2, 3, 4].map(i => (
+                        <span key={i} className="material-symbols-outlined text-[18px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                      ))}
+                      <span className="material-symbols-outlined text-[18px]" style={{ fontVariationSettings: "'FILL' 1" }}>star_half</span>
+                    </div>
+                    <span className="font-label-sm text-label-sm text-on-surface-variant mt-1">142 સમીક્ષાઓ</span>
+                  </div>
+                  <div className="flex-1 flex flex-col gap-1.5 min-w-0">
+                    {[{ s: 5, p: '82%' }, { s: 4, p: '14%' }, { s: 3, p: '3%' }, { s: 2, p: '1%' }, { s: 1, p: '0%' }].map(row => (
+                      <div key={row.s} className="flex items-center gap-2">
+                        <span className="font-label-sm text-label-sm text-on-surface-variant w-4 text-right">{row.s}</span>
+                        <div className="flex-1 h-2 rounded-full bg-surface-variant overflow-hidden">
+                          <div className="h-full rounded-full bg-primary" style={{ width: row.p }}></div>
+                        </div>
+                        <span className="font-label-sm text-label-sm text-on-surface-variant w-8 text-right">{row.p}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
+              {/* Filter Chips */}
+              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                {[
+                  { id: 'all', label: 'બધી (142)' },
+                  { id: 'photos', label: 'ફોટાવાળી (38)' },
+                  { id: 'custom', label: 'કસ્ટમ વર્ક (44)' },
+                ].map(c => (
+                  <button
+                    key={c.id}
+                    className={`h-9 px-4 rounded-full font-label-md text-label-md shrink-0 ${
+                      filter === c.id ? 'bg-primary text-on-primary' : 'bg-surface-container text-on-surface'
+                    }`}
+                    onClick={() => setFilter(c.id)}
+                    type="button"
+                  >
+                    {c.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Review Card 1 */}
+              <article className="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+                <div className="flex items-start justify-between">
+                  <div className="flex items-center gap-space-sm">
+                    <div className="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-bold">P</div>
+                    <div>
+                      <h3 className="font-label-lg text-label-lg text-on-surface">પૂજા શાહ (Pooja Shah)</h3>
+                      <p className="font-label-sm text-label-sm text-on-surface-variant">અમદાવાદ • 2 દિવસ પહેલાં</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-0.5 text-secondary bg-surface-container-low px-2 py-1 rounded-full">
+                    <span className="material-symbols-outlined text-[16px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                    <span className="font-label-md text-label-md font-bold text-on-surface">5.0</span>
+                  </div>
+                </div>
+                <p className="font-body-md text-body-md text-on-surface bg-surface-container-low/60 p-space-sm rounded-lg">
+                  "કુરતીનું કામ અને આભલા ફિનિશિંગ ખૂબ સુંદર છે! નવરાત્રિ માટે યોગ્ય."
+                </p>
+                <div className="grid grid-cols-2 gap-space-sm">
+                  <img
+                    alt="Review 1"
+                    className="rounded-lg h-28 w-full object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxtbBhihYMBtPvPBeD0s5fK6z5XLwwKw9YWKo2u8O3cuNL23fHqHQcl_0Z9sjsIRUSYIC5WaLsIpHVBzjDAmxjhPPrw09KEyKkBZCpg1ncsF5FitpfWIq1w97mnJLb6StV8tkTHukDFzpPjILK4vtHcwCHlH5VQ7DNESMfgOFsgyaF29gCzeatuMAurM423JhNlqkMK_wVgjPRWMw1c65HqmaAlJLu6SLAKlspjRZyX79CK5BDhdZrLQ"
+                  />
+                  <img
+                    alt="Review 2"
+                    className="rounded-lg h-28 w-full object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSo4x-qNWyAN_b7vf31FBmZfz3O9WZbA4BXZpbyAjW3xvlqAUVSzDpPimQL7qLL_rG9Fwv2U7k7lOArWxY4xJCW_MiLJcJNGaMDW6jp-0-KD2Il_I16mnMwn2t0MN7CSaUUte1a803Vo5IX6IlVG1nZD-B2dKMDEjDAauemX1fiGimiCN_M7kkZcvIBPHWSYfi6QsVWSD0TOL3VM6DQ48Lo9ZYQWuv6PiTuVfjBURQx212tZvqkJ72BA"
+                  />
+                </div>
+                <div className="bg-surface-container-high rounded-xl p-space-sm">
+                  <span className="font-label-sm text-label-sm font-bold text-primary">તમારો જવાબ:</span>
+                  <p className="font-body-sm text-body-sm text-on-surface">"ધન્યવાદ પૂજાબેન! ફરી સેવા આપવાનો મોકો આપજો."</p>
+                </div>
+              </article>
+
+              {/* Review Card 2 */}
+              <article className="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+                <div className="flex items-start justify-between">
+                  <div className="flex items-center gap-space-sm">
+                    <div className="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed font-bold">K</div>
+                    <div>
+                      <h3 className="font-label-lg text-label-lg text-on-surface">કવિતા એમ. (Kavita M.)</h3>
+                      <p className="font-label-sm text-label-sm text-on-surface-variant">સુરત • 4 દિવસ પહેલાં</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-0.5 text-secondary bg-surface-container-low px-2 py-1 rounded-full">
+                    <span className="material-symbols-outlined text-[16px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                    <span className="font-label-md text-label-md font-bold text-on-surface">5.0</span>
+                  </div>
+                </div>
+                <p className="font-body-md text-body-md text-on-surface bg-surface-container-low/60 p-space-sm rounded-lg">
+                  "Time-punctual for Mehendi service, beautiful peacock motif and organic dark stain."
+                </p>
+                <button
+                  className="min-h-[44px] px-space-md rounded-xl bg-surface-container text-primary font-label-md text-label-md font-semibold flex items-center gap-2 self-start"
+                  onClick={() => setReplyOpen(replyOpen === 2 ? null : 2)}
+                  type="button"
+                >
+                  <span className="material-symbols-outlined text-[20px]">chat</span>
+                  Reply (જવાબ આપો)
+                </button>
+                {replyOpen === 2 && (
+                  <div className="flex gap-2 bg-surface-container-low p-space-sm rounded-xl">
+                    <input className="flex-1 h-10 px-3 rounded-lg bg-surface-container-lowest text-on-surface" placeholder="જવાબ લખો..." type="text" />
+                    <button
+                      className="px-4 rounded-lg bg-primary text-on-primary font-label-sm font-bold"
+                      onClick={() => setReplyOpen(null)}
+                      type="button"
+                    >
+                      મોકલો
+                    </button>
+                  </div>
+                )}
+              </article>
+            </div>
+          </main>
+          <BottomNav active="more" />
+        </div>
+      );
+    }
+
+    // Screen 7: Dispute Detail
+    function DisputeDetailPage() {
+      const [isPlaying, setIsPlaying] = useState(false);
+
+      return (
+        <div className="min-h-screen bg-surface dark:bg-inverse-surface">
+          <AppHeader title="Dispute Detail" />
+          <main className="flex flex-col relative w-full pt-16 pb-28 min-h-screen">
+            <section className="mx-margin mt-space-md bg-secondary-container text-on-secondary-container rounded-xl p-space-md shadow-sm flex items-start gap-space-sm">
+              <div className="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-[24px]">hourglass_top</span>
+              </div>
+              <div className="flex flex-col min-w-0 flex-1">
+                <span className="font-label-sm text-label-sm uppercase tracking-wider font-bold">સમય મર્યાદા • Deadline</span>
+                <p className="font-headline-sm text-headline-sm mt-0.5 leading-tight">૧૮ કલાક ૨૪ મિનિટ</p>
+                <p className="font-body-sm text-body-sm opacity-90 mt-0.5">જવાબ આપવાનો બાકી સમય (18h 24m)</p>
+              </div>
+            </section>
+
+            <section className="mx-margin mt-space-md bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+              <div className="flex items-center gap-space-xs flex-wrap">
+                <span className="px-space-sm py-1 rounded-full bg-surface-container text-primary font-label-sm text-label-sm font-bold">ઓર્ડર #ORD-84920</span>
+                <span className="font-label-sm text-label-sm text-on-surface-variant font-medium">તકરાર #DISP-409</span>
+              </div>
+              <h2 className="font-headline-md text-headline-md text-on-surface mt-space-xs">કચ્છ ભરતકામ કુર્તી ક્લેમ</h2>
+              <span className="font-body-sm text-body-sm text-on-surface-variant">Handcrafted Mirrorwork Chaniya Choli Set</span>
+            </section>
+
+            {/* Buyer Claim */}
+            <section className="mx-margin mt-space-md bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+              <div className="flex items-center justify-between pb-space-sm">
+                <h3 className="font-headline-sm text-headline-sm text-on-surface">ગ્રાહક ફરિયાદ વિગત</h3>
+                <span className="px-space-sm py-0.5 bg-error-container text-on-error-container font-label-sm text-label-sm font-bold rounded-full">₹૧,૪૫૦ રીફંડ માગણી</span>
+              </div>
+              <p className="font-body-md text-body-md text-on-surface bg-surface-container p-space-sm rounded-lg">
+                "કાપડનો રંગ ફોટા કરતા અલગ છે અને આભલા ઢીલા છે (Color variation &amp; loose mirror work)"
+              </p>
+              <div className="grid grid-cols-2 gap-space-sm mt-space-md">
+                <img
+                  alt="Evidence 1"
+                  className="w-full h-32 object-cover rounded-lg"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-tt1ZHnice0F4DwTXaeBNEBjSXeonGxvMNm7cGGIN5aT2-zaTvgtNjKPHNGoruBbOnt-9o2Id-5_bAz_FUm2MEiEMbn1WeNawiPZjuybam3Lo_JIttHmZZl0ZgeRtUT_r2TQZoN9ooeTtqEHxQmCzdmVOssl19tYHz55NVPVMpIWhzqUyHHg_sHHIGo3nngzFJ7BBpVfjTlmv9sIWv7FDyqt3uL62lmg00_hOMBDlk9gpltFwDnHP2w"
+                />
+                <img
+                  alt="Evidence 2"
+                  className="w-full h-32 object-cover rounded-lg"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfUEFyPDqQI0wfD430Thj5IOzMfeSk9uhFfxkmMzEyXDPrR0qQmo__N7GZC63hCde9ZEgWu4cvniOEZGNgwLsVqfS8ocdruaj8hYPo6I_Jr6e8EbaxXU-zzIYznLZOVJ8CO6780NlrBTIRPH9cUgSb0mpw1h98SroJ55-YhISsFT-yBvlTNXgHH-IPCo_gfEKtI4i0vfoYNSLv55hvrecJGyUQL5MDJCSbc4oNsV48X7LWLAiFIL-wWw"
+                />
+              </div>
+            </section>
+
+            {/* Artisan Voice & Response */}
+            <section className="mx-margin mt-space-md bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+              <h3 className="font-headline-sm text-headline-sm text-on-surface">તમારો જવાબ અને પુરાવા</h3>
+              <div className="bg-surface-container-high rounded-xl p-space-md flex items-center justify-between gap-space-sm">
+                <button
+                  className="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md"
+                  onClick={() => setIsPlaying(!isPlaying)}
+                  type="button"
+                >
+                  <span className="material-symbols-outlined text-[26px]">{isPlaying ? 'pause' : 'play_arrow'}</span>
+                </button>
+                <div className="flex-1 flex items-center gap-1 h-8">
+                  {[3, 6, 8, 5, 7, 4, 6, 8, 3, 5].map((h, i) => (
+                    <div key={i} className={`w-1.5 h-${h} rounded-full ${i < 5 ? 'bg-primary' : 'bg-outline'}`}></div>
+                  ))}
+                </div>
+                <span className="font-label-sm text-label-sm font-mono">01:20</span>
+              </div>
+              <textarea
+                className="w-full bg-surface-container-low rounded-xl p-space-sm font-body-md text-body-md text-on-surface"
+                defaultValue="અમે ઓર્ડર પહેલાં નેચરલ ડાઈ કલર સેમ્પલ મંજૂર કરાવ્યો હતો અને આભલા હાથવણાટના હોવાથી સહેજ લચીલા હોય છે."
+                rows="3"
+              />
+              <button className="w-full min-h-[48px] bg-primary text-on-primary rounded-xl font-label-lg font-bold" type="button">
+                જવાબ સબમિટ કરો (Submit Counter-Evidence)
+              </button>
+            </section>
+
+            {/* Proposed Outcome */}
+            <section className="mx-margin mt-space-md bg-surface-container-lowest rounded-xl p-space-md shadow-md flex flex-col gap-space-sm">
+              <div className="rounded-xl bg-secondary-fixed text-on-secondary-fixed p-space-md">
+                <span className="font-label-md font-bold uppercase">સૂચિત સમાધાન (Proposed Outcome)</span>
+                <p className="font-headline-md font-bold mt-1">આંશિક રિફંડ ₹૩૦૦ (Partial Refund ₹300)</p>
+                <p className="font-body-sm mt-1">ગ્રાહકને આભલા ફિક્સિંગ માટે ₹૩૦૦ આપવા અને બાકી રકમ ₹૧,૧૫૦ તમને મળશે.</p>
+              </div>
+              <button className="w-full min-h-[48px] bg-tertiary text-on-tertiary rounded-xl font-label-lg font-bold" type="button">
+                સ્વીકારો (Accept ₹300 Settlement)
+              </button>
+            </section>
+          </main>
+          <BottomNav active="orders" />
+        </div>
+      );
+    }
+
+    // Screen 8: Shop Profile & Portfolio Editor
+    function ShopProfilePage() {
+      const [isRecording, setIsRecording] = useState(false);
+      const [saved, setSaved] = useState(false);
+
+      const portfolio = [
+        { title: 'રબારી ઘેરદાર ચોળી', price: '₹ ૪,૫૦૦', tag: 'ચણિયા ચોળી', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCw0jT_CEwbZlETDNa5lXEwitLFqBhWYw5B0C1eSqN7qnWXEMhPeZ7LCLVZBceUbhYbas7kUE_IPZExnwVOifM9MOLJOuypS7TIwyZS2VaBQWXxEMAKjbhc150P_XpmO6ljt9Q-0uCiEYDPM0q6u_3-taaQ_kqC_thpNqdj7KN6DSHr-w4yBDsBbA6Gn0-BjfaD7oZ3gIr-YeNDyxGDrj2y-5Oe3RdPR3IYegReppKiS1tysNctNutHZQ' },
+        { title: 'લિપ્પન મિરર પ્લેટ', price: '₹ ૧,૨૦૦', tag: 'લીંપણ કળા', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAXzM2myNd8ug8-Ttk0VoBgYT5AuCWC5NYtvERGs1z7HTxsja_wdi3Yl6jtR-_Tz9M-CSwlEP7h_-fxaJIZB826DeW0u5UJ4UIetxeyrN8aSwzqkiqhLpfCAF0nMrHPwCUZ0TyzYecb1SRXOz753PBzVe_mWVooDIc0kY-Q_AYMiAR8GHpGxM2oJEXI1LQF88JUGlDZdr418f5WFuLedjePri74nJL4yNqqoh5XPewMwvAzWM5-El89Yw' },
+        { title: 'જીવન વૃક્ષ રોગન ફ્રેમ', price: '₹ ૨,૮૦૦', tag: 'રોગન પેઇન્ટિંગ', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDuDdsBj8mt00EJINBWH0Mg3UrmU6Aomec7MumcmQICElIw_Plw1_B2RjTtjWj_8KuSm42OVrFQFimQMwri5lJ8Zh__JUw4o35jt9A4b-VbOjUAYKK7dYOt8ZVQdJ3Qx81abh9G1obBOX0ifvH-8eiP9UKxjFRF2vUASoi3B3Ylt1FslgigrmHxdOBS6AV5tFkr4RQrqRtqKT8-o5NmH27ADnSOGEBxr3mPAu-A3XekWht2F-SL_N9PBw' },
+        { title: 'લગ્ન સ્પેશિયલ મેંદી', price: '₹ ૮૫૦', tag: 'મેંદી સર્વિસ', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBCtKVfqkAcz-ZetmZby9GObQt6LQq4_ww6DaIsXcC2_8PoS9-8wDFvA0oeIVSoiPMIrDaSkMkOTZcK9ZK75SwPFHSy7wqN_5xDH_xKvTRh3cV3DU-CFNwHvNXftw1Y_LvWsoK3X7xuKIU-ty3jjBnVBjAT_0TNUCjzQffpdi-thclnksgFIlCYLZhvg2opS1gixBYaQmxuqEocUwplwagMx5rv39hftlDQ8NcxWqGSS-PYMDEPrH-mPg' },
+      ];
+
+      return (
+        <div className="min-h-screen bg-surface dark:bg-inverse-surface">
+          <AppHeader title="Shop Profile & Portfolio" />
+          <main className="flex flex-col relative w-full pt-16 pb-32 min-h-screen">
+            <section className="px-margin pt-space-md">
+              <div className="relative w-full rounded-2xl overflow-hidden shadow-sm bg-surface-container">
+                <div
+                  className="w-full h-36 bg-cover bg-center relative"
+                  style={{ backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuBJdOdpb_XV-GWv9DhLz8qMzsOzE0J4cvVcPmwrN-A2YXkiP8KYTTOfPZzyO6Ix-R-lw6xL-3l_2Eu72LqV1JUUMiRdYutj0UqdfTA4rXkqLhn5IZI5chf3-8ewaYxGscISPoehIcDnBQBJQCkuwDFu0Iy4ZD7EpMWH_NEpKXcNWCOrt6UsYvWh1t-ZcyIj3cijvP_6G5p11Cn4wR_EeiDWgRNemXCdJKBBv87ZKFhy_3vmFjmBzVfHHA')" }}
+                >
+                  <div className="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-transparent to-transparent"></div>
+                </div>
+                <div className="p-space-md pt-0 relative flex items-end gap-space-md -mt-10">
+                  <img
+                    alt="Artisan"
+                    className="w-20 h-20 rounded-2xl object-cover shadow-md bg-surface-container-lowest p-1"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuB06lRSLvbhym8ODwt1t5B0xsBUN6X339CNWKlpugVY9Q-nEKUgMZqFWKllqFZQ4r5p0I6nbzme0uE9phUdNmyrauBdRWduaXSu728LGIRk0FqPY0odYqbkjrl37K0CRpLTLU4luxhv08MlFAw-MBEWmd7Tz2BveV_c8MliyHJlopcnzEguUZZ6VqTnoNPIY_MPD44i9FaZ7E6vZ21a6nL5m5Zo17sccgb-nRwfkuk-S9zwC0dFFLY9CA"
+                  />
+                  <div className="min-w-0 flex-1 pb-1">
+                    <span className="font-label-sm text-label-sm text-secondary font-bold">વેરિફાઇડ સ્ટોર</span>
+                    <h2 className="font-headline-sm text-headline-sm text-on-surface truncate">કચ્છ હસ્તકલા સખી કેન્દ્ર</h2>
+                    <p className="font-body-sm text-body-sm text-on-surface-variant truncate">Kutch Artisan Craft Studio</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section className="mt-space-lg px-margin flex flex-col gap-space-md">
+              <div className="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm flex flex-col gap-space-sm">
+                <textarea
+                  className="w-full bg-transparent font-body-md text-body-md text-on-surface focus:outline-none resize-none"
+                  defaultValue="અમે 15 મહિલાઓ મળીને પરંપરાગત રબારી ભરતકામ અને અજરખ કળા બનાવીએ છીએ."
+                  rows="3"
+                />
+                <div className="flex items-center justify-between pt-2 border-t border-surface-container">
+                  <span className="font-label-sm text-tertiary font-semibold">બોલીને લખાવો</span>
+                  <button
+                    className={`min-h-[44px] px-space-md rounded-full flex items-center gap-space-xs shadow-sm ${
+                      isRecording ? 'bg-error text-on-error animate-pulse' : 'bg-primary-container text-on-primary'
+                    }`}
+                    onClick={() => setIsRecording(!isRecording)}
+                    type="button"
+                  >
+                    <span className="material-symbols-outlined text-[20px]">{isRecording ? 'graphic_eq' : 'mic'}</span>
+                    <span className="font-label-md">{isRecording ? 'રેકોર્ડિંગ શરૂ છે...' : 'ઓડિયો રેકોર્ડ'}</span>
+                  </button>
+                </div>
+              </div>
+
+              <h3 className="font-headline-sm text-headline-sm text-on-surface">કળાસંગ્રહ ગેલેરી (Portfolio)</h3>
+              <div className="grid grid-cols-2 gap-space-sm">
+                {portfolio.map((item, idx) => (
+                  <div key={idx} className="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm flex flex-col">
+                    <div className="relative w-full aspect-square">
+                      <img alt={item.title} className="w-full h-full object-cover" src={item.img} />
+                      <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-inverse-surface/75 text-inverse-on-surface font-label-sm">
+                        {item.tag}
+                      </span>
+                    </div>
+                    <div className="p-space-sm">
+                      <div className="font-label-md text-on-surface truncate">{item.title}</div>
+                      <div className="font-body-sm text-secondary font-semibold">{item.price}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <div className="fixed bottom-0 left-0 right-0 z-40 bg-surface/95 backdrop-blur-md px-margin py-space-sm pb-safe shadow-[0_-4px_20px_rgba(43,34,48,0.1)] flex items-center gap-space-md">
+              <button
+                className="min-h-[48px] h-12 px-space-xl rounded-xl bg-primary-container text-on-primary font-label-lg font-bold shadow-md flex-1 flex items-center justify-center gap-space-xs"
+                onClick={() => { setSaved(true); setTimeout(() => setSaved(false), 1800); }}
+                type="button"
+              >
+                <span className="material-symbols-outlined text-[20px]">{saved ? 'done_all' : 'check_circle'}</span>
+                <span>{saved ? 'સફળતાપૂર્વક સચવાયું!' : 'સાચવો (Save)'}</span>
+              </button>
+            </div>
+          </main>
+        </div>
+      );
+    }
+
+    // Screen 9: Seller Settings
+    function SellerSettingsPage() {
+      const [shopPaused, setShopPaused] = useState(false);
+      const [lateNightOptOut, setLateNightOptOut] = useState(true);
+      const [lang, setLang] = useState('gu');
+      const [taxType, setTaxType] = useState('unregistered');
+
+      return (
+        <div className="min-h-screen bg-surface dark:bg-inverse-surface">
+          <AppHeader title="Seller Settings" />
+          <main className="flex flex-col relative w-full pt-16 pb-24 min-h-screen">
+            <div className="px-margin pt-space-md flex flex-col gap-space-lg">
+              {/* Quick Links to Sub-settings */}
+              <div className="grid grid-cols-2 gap-space-sm">
+                <Link to="/slot-settings" className="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-space-sm">
+                  <span className="material-symbols-outlined text-primary">calendar_month</span>
+                  <span className="font-label-md text-on-surface">સમય પત્રક</span>
+                </Link>
+                <Link to="/delivery-settings" className="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-space-sm">
+                  <span className="material-symbols-outlined text-primary">local_shipping</span>
+                  <span className="font-label-md text-on-surface">ડિલિવરી નિયમો</span>
+                </Link>
+                <Link to="/payout-details" className="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-space-sm">
+                  <span className="material-symbols-outlined text-primary">account_balance</span>
+                  <span className="font-label-md text-on-surface">બેંક / UPI</span>
+                </Link>
+                <Link to="/reports" className="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-space-sm">
+                  <span className="material-symbols-outlined text-primary">bar_chart</span>
+                  <span className="font-label-md text-on-surface">મારો હિસાબ</span>
+                </Link>
+                <a href={SELLER_DESK_HTML} className="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-space-sm col-span-2">
+                  <span className="material-symbols-outlined text-primary">dashboard</span>
+                  <span className="font-label-md text-on-surface">Back to Seller Desk (Orders & Listings)</span>
+                </a>
+              </div>
+
+              {/* Pause Shop */}
+              <section className="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+                <div className="flex items-center justify-between gap-space-sm">
+                  <div className="flex items-center gap-space-sm">
+                    <span className="material-symbols-outlined text-primary text-[24px]">pause_circle</span>
+                    <div>
+                      <h2 className="font-headline-sm text-headline-sm text-on-surface">દુકાન કામચલાઉ બંધ</h2>
+                      <p className="font-label-sm text-label-sm text-on-surface-variant">Pause Shop (Emergency / Break)</p>
+                    </div>
+                  </div>
+                  <button
+                    aria-checked={shopPaused}
+                    className={`relative inline-flex h-8 w-14 shrink-0 rounded-full transition-colors ${shopPaused ? 'bg-primary' : 'bg-surface-dim'}`}
+                    onClick={() => setShopPaused(!shopPaused)}
+                    role="switch"
+                    type="button"
+                  >
+                    <span className={`inline-block h-6 w-6 mt-1 rounded-full bg-surface-container-lowest shadow-md transform transition ${shopPaused ? 'translate-x-7' : 'translate-x-1'}`}></span>
+                  </button>
+                </div>
+              </section>
+
+              {/* Quiet Time */}
+              <section className="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm">
+                <div>
+                  <p className="font-label-lg text-label-lg text-on-surface font-bold">મોડી રાત્રે ઓર્ડર અટકાવો</p>
+                  <p className="font-body-sm text-body-sm text-on-surface-variant">9:00 PM થી 7:00 AM સુધી તત્કાલ ઓર્ડર બંધ</p>
+                </div>
+                <button
+                  aria-checked={lateNightOptOut}
+                  className={`relative inline-flex h-8 w-14 shrink-0 rounded-full transition-colors ${lateNightOptOut ? 'bg-primary' : 'bg-surface-dim'}`}
+                  onClick={() => setLateNightOptOut(!lateNightOptOut)}
+                  role="switch"
+                  type="button"
+                >
+                  <span className={`inline-block h-6 w-6 mt-1 rounded-full bg-surface-container-lowest shadow-md transform transition ${lateNightOptOut ? 'translate-x-7' : 'translate-x-1'}`}></span>
+                </button>
+              </section>
+
+              {/* Tax & GSTIN */}
+              <section className="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+                <h2 className="font-headline-sm text-headline-sm text-on-surface">વેરો અને વ્યાપાર ઓળખ (GSTIN)</h2>
+                <label className="flex items-center gap-space-sm p-space-sm rounded-xl bg-surface-container-low cursor-pointer">
+                  <input checked={taxType === 'unregistered'} className="accent-primary" name="tax" onChange={() => setTaxType('unregistered')} type="radio" />
+                  <span className="font-label-md text-on-surface">સામાન્ય ગ્રામીણ કારીગર (&lt; ₹20 લાખ)</span>
+                </label>
+                <label className="flex items-center gap-space-sm p-space-sm rounded-xl bg-surface-container-low cursor-pointer">
+                  <input checked={taxType === 'registered'} className="accent-primary" name="tax" onChange={() => setTaxType('registered')} type="radio" />
+                  <span className="font-label-md text-on-surface">નોંધાયેલ GSTIN નંબર</span>
+                </label>
+                {taxType === 'registered' && (
+                  <input className="h-[48px] bg-surface-container-high rounded-xl px-space-md uppercase font-mono" placeholder="દા.ત. 24AAAAA0000A1Z5" />
+                )}
+              </section>
+
+              {/* Language */}
+              <section className="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+                <h2 className="font-headline-sm text-headline-sm text-on-surface">ભાષા અને અવાજ સહાય</h2>
+                <div className="grid grid-cols-3 gap-space-xs p-1 bg-surface-container-high rounded-xl">
+                  {[{ id: 'gu', label: 'ગુજરાતી' }, { id: 'hi', label: 'हिन्दी' }, { id: 'en', label: 'English' }].map(l => (
+                    <button
+                      key={l.id}
+                      className={`min-h-[44px] rounded-lg font-label-md ${lang === l.id ? 'bg-primary text-on-primary font-bold' : 'text-on-surface'}`}
+                      onClick={() => setLang(l.id)}
+                      type="button"
+                    >
+                      {l.label}
+                    </button>
+                  ))}
+                </div>
+              </section>
+            </div>
+          </main>
+          <BottomNav active="more" />
+        </div>
+      );
+    }
+
+    // Screen 10: My Reports
+    function MyReportsPage() {
+      const [isPlaying, setIsPlaying] = useState(false);
+
+      return (
+        <div className="min-h-screen bg-surface dark:bg-inverse-surface">
+          <AppHeader title="My Reports" />
+          <main className="flex flex-col relative w-full pt-16 pb-24 min-h-screen">
+            <div className="flex flex-col w-full px-margin space-y-space-md pt-space-md pb-6">
+              {/* Voice Audio Summary */}
+              <div className="rounded-xl bg-gradient-to-r from-tertiary-container to-tertiary p-space-md text-on-tertiary shadow-sm flex items-center justify-between gap-space-sm">
+                <div className="flex items-center gap-space-sm min-w-0">
+                  <button
+                    className="w-12 h-12 shrink-0 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shadow-md"
+                    onClick={() => setIsPlaying(!isPlaying)}
+                    type="button"
+                  >
+                    <span className="material-symbols-outlined text-[26px]">{isPlaying ? 'pause' : 'volume_up'}</span>
+                  </button>
+                  <div className="min-w-0">
+                    <p className="font-label-sm uppercase text-tertiary-fixed">ઓડિયો હિસાબ • Gujarati Voice</p>
+                    <p className="font-label-lg font-bold truncate">આ મહિનાનો હિસાબ સાંભળો</p>
+                    <p className="font-body-sm text-tertiary-fixed-dim truncate">કુલ નફો: ₹24,850</p>
+                  </div>
+                </div>
+                <span className="px-2 py-1 rounded-full text-label-sm font-semibold bg-tertiary text-tertiary-fixed-dim">1:15 મિ</span>
+              </div>
+
+              {/* Net Profit Card */}
+              <div className="rounded-xl bg-surface-container-lowest p-space-md shadow-sm space-y-space-md">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <span className="font-label-sm uppercase font-semibold text-on-surface-variant">ચોખ્ખી બચત (Net Artisan Profit)</span>
+                    <div className="flex items-baseline gap-2 mt-1">
+                      <span className="font-display-lg-mobile font-bold text-primary">₹24,850</span>
+                      <span className="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm font-bold">38% માર્જિન</span>
+                    </div>
+                  </div>
+                  <div className="w-12 h-12 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary">
+                    <span className="material-symbols-outlined text-[28px]">savings</span>
+                  </div>
+                </div>
+
+                <div className="w-full h-4 rounded-full bg-surface-container flex overflow-hidden">
+                  <div className="h-full bg-primary" style={{ width: '38%' }}></div>
+                  <div className="h-full bg-secondary-container" style={{ width: '44%' }}></div>
+                  <div className="h-full bg-tertiary-fixed-dim" style={{ width: '18%' }}></div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="p-2 rounded-lg bg-surface-container-low">
+                    <p className="font-label-sm text-on-surface-variant">ચોખ્ખો નફો</p>
+                    <p className="font-label-md font-bold text-on-surface">₹24,850 (38%)</p>
+                  </div>
+                  <div className="p-2 rounded-lg bg-surface-container-low">
+                    <p className="font-label-sm text-on-surface-variant">કાચો માલ</p>
+                    <p className="font-label-md font-bold text-on-surface">₹28,400 (44%)</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Top Crafts */}
+              <div className="space-y-space-xs">
+                <h3 className="font-headline-sm text-headline-sm text-on-surface">સૌથી વધુ કમાણી કરાવેલ વસ્તુઓ</h3>
+                <div className="rounded-xl bg-surface-container-lowest p-space-sm shadow-sm flex items-center gap-space-sm">
+                  <img
+                    alt="Kurti"
+                    className="w-16 h-16 rounded-lg object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuYvCNkq8-d3lf8c3aZn71JkkJvwOuCAk1bi1HZKNSypHZjB6qPtX6UHm7ZFMt3bBDPyKTdUYyKH7MrVtJa5lVfnYnjwjWNpFRI_ig8_SYBDsR4kcqXL4NfwF1Q9JKRVtRUW5UGvUJ6dO9Xy-29CiKIWL02Q4YrTF2DpAa6wIsm7znMZS-1pjaDUgA42xynpKmqPtwbddh8uYbZRDvTRWLra8q_cJD07-51nF4xqhLfAe3VTBf9i0twA"
+                  />
+                  <div className="flex-1 min-w-0">
+                    <h4 className="font-label-lg font-bold text-on-surface truncate">રબારી ભરતકામ કુરતી</h4>
+                    <p className="font-body-sm text-on-surface-variant">૧૮ નંગ વેચાયા • નફો: ₹7,740</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </main>
+          <BottomNav active="more" />
+        </div>
+      );
+    }
+
+    function App() {
+      return (
+        <MemoryRouter initialEntries={[getInitialRoute("/")]}>
+          <Routes>
+            <Route path="/" element={<MoreMenuPage />} />
+            <Route path="/change-request" element={<ChangeRequestPage />} />
+            <Route path="/slot-settings" element={<SlotSettingsPage />} />
+            <Route path="/delivery-settings" element={<DeliverySettingsPage />} />
+            <Route path="/payout-details" element={<PayoutDetailsPage />} />
+            <Route path="/reviews" element={<MyReviewsPage />} />
+            <Route path="/dispute" element={<DisputeDetailPage />} />
+            <Route path="/shop-profile" element={<ShopProfilePage />} />
+            <Route path="/seller-settings" element={<SellerSettingsPage />} />
+            <Route path="/reports" element={<MyReportsPage />} />
+          </Routes>
+        </MemoryRouter>
+      );
+    }
+
+    const root = createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>

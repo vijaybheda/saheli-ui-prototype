@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+  <title>Saheli Leader - Rural Women's Artisan Collective Platform</title>
+
+  <!-- Google Material Symbols & Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <!-- Tailwind CSS CDN & Config -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-primary-fixed": "#3c002a",
+            "on-secondary-container": "#6e4600",
+            "error": "#ba1a1a",
+            "secondary": "#835400",
+            "on-error-container": "#93000a",
+            "tertiary-fixed": "#91f3ee",
+            "primary-fixed-dim": "#ffaed9",
+            "on-surface-variant": "#53424a",
+            "on-primary": "#ffffff",
+            "primary-fixed": "#ffd8ea",
+            "surface-container": "#f9e9fc",
+            "outline-variant": "#d8c0ca",
+            "outline": "#86727b",
+            "secondary-fixed-dim": "#ffb956",
+            "inverse-surface": "#362d3b",
+            "surface": "#fff7fc",
+            "inverse-primary": "#ffaed9",
+            "on-tertiary-fixed-variant": "#00504d",
+            "surface-tint": "#9d3778",
+            "primary": "#710d52",
+            "surface-container-highest": "#edddf1",
+            "on-primary-fixed-variant": "#7f1d5f",
+            "on-tertiary-container": "#73d5d0",
+            "tertiary-container": "#005c59",
+            "surface-container-lowest": "#ffffff",
+            "surface-variant": "#edddf1",
+            "on-tertiary-fixed": "#00201f",
+            "on-secondary": "#ffffff",
+            "surface-bright": "#fff7fc",
+            "tertiary": "#004340",
+            "inverse-on-surface": "#fbecff",
+            "on-primary-container": "#ffadd9",
+            "primary-container": "#8e2a6b",
+            "on-error": "#ffffff",
+            "surface-container-low": "#fdefff",
+            "surface-dim": "#e4d5e8",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed": "#ffddb5",
+            "on-secondary-fixed": "#2a1800",
+            "tertiary-fixed-dim": "#75d6d2",
+            "on-background": "#211826",
+            "error-container": "#ffdad6",
+            "on-surface": "#211826",
+            "background": "#fff7fc",
+            "surface-container-high": "#f3e3f7",
+            "secondary-container": "#fdb244",
+            "on-secondary-fixed-variant": "#633f00"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          fontFamily: {
+            sans: ["Noto Sans", "sans-serif"],
+            body: ["Noto Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    @layer base {
+      html, body {
+        width: 100vw;
+        margin: 0;
+        padding: 0;
+        font-family: 'Noto Sans', sans-serif;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .pt-safe {
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+
+  <!-- React & Router dependencies -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/history@5/umd/history.development.js"></script>
+  <script src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js"></script>
+  <script src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js"></script>
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+  <div id="root" class="flex flex-col min-h-screen"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+    const { createRoot } = ReactDOM;
+    const { MemoryRouter, Routes, Route, Link, useNavigate, useLocation } = ReactRouterDOM;
+
+    // Mobile-only sibling apps (never link to web panels)
+    const ECOSYSTEM_HTML = "../2 Saheli Mobile App. CommonSeller/0saheli_rural_artisan_cooperative_ecosystem.html";
+    const MARKET_INSIGHTS_HTML = "2 Saheli - Kutch Artisan Cooperative & Marketplace.html";
+    const getInitialRoute = (fallback = "/") => {
+      try {
+        const route = new URLSearchParams(window.location.search).get("route");
+        return route && route.startsWith("/") ? route : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    };
+
+    // Toast & Global State Helper Context
+    const GlobalContext = React.createContext();
+
+    function GlobalProvider({ children }) {
+      const [lang, setLang] = useState('GU'); // 'GU', 'HI', 'EN'
+      const [onDuty, setOnDuty] = useState(true);
+      const [toastMsg, setToastMsg] = useState(null);
+      const [toastIcon, setToastIcon] = useState('check_circle');
+
+      const showToast = (msg, icon = 'check_circle') => {
+        setToastMsg(msg);
+        setToastIcon(icon);
+        setTimeout(() => {
+          setToastMsg(null);
+        }, 3200);
+      };
+
+      const playVoice = (text) => {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = lang === 'GU' ? 'gu-IN' : lang === 'HI' ? 'hi-IN' : 'en-IN';
+          window.speechSynthesis.speak(utterance);
+        }
+        showToast(`🔊 ${text}`, 'volume_up');
+      };
+
+      return (
+        <GlobalContext.Provider value={{ lang, setLang, onDuty, setOnDuty, showToast, playVoice }}>
+          {children}
+          {toastMsg && (
+            <div className="fixed top-20 left-4 right-4 z-[999] bg-inverse-surface text-inverse-on-surface p-3.5 rounded-xl shadow-2xl flex items-center justify-between transition-all transform animate-bounce">
+              <div className="flex items-center gap-2.5">
+                <span className="material-symbols-outlined text-secondary-fixed text-[22px]">{toastIcon}</span>
+                <span className="text-sm font-medium">{toastMsg}</span>
+              </div>
+              <button onClick={() => setToastMsg(null)} className="text-inverse-on-surface/80 p-1">
+                <span className="material-symbols-outlined text-[18px]">close</span>
+              </button>
+            </div>
+          )}
+        </GlobalContext.Provider>
+      );
+    }
+
+    // Header Component
+    function AppHeader({ title, backPath, showClusterBadge = true, isCompact = false }) {
+      const navigate = useNavigate();
+      const { lang, setLang, onDuty, setOnDuty, playVoice } = React.useContext(GlobalContext);
+
+      return (
+        <header className="fixed top-0 inset-x-0 w-full z-50 bg-surface/95 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-b border-surface-container">
+          <div className={`px-4 flex flex-col justify-between py-1.5 ${isCompact ? 'h-16' : 'h-28'}`}>
+            <div className="flex items-center justify-between gap-2 h-14">
+              <div className="flex items-center gap-2">
+                {backPath ? (
+                  <button 
+                    onClick={() => navigate(backPath)} 
+                    aria-label="Go back"
+                    className="w-10 h-10 rounded-full flex items-center justify-center text-primary-container active:scale-90 hover:bg-surface-container transition-transform"
+                  >
+                    <span className="material-symbols-outlined text-[24px]">arrow_back</span>
+                  </button>
+                ) : (
+                  <div className="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-sm">
+                    <span className="material-symbols-outlined text-[20px]">spa</span>
+                  </div>
+                )}
+                <div className="flex flex-col">
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-bold text-lg text-primary tracking-tight leading-none">
+                      {title ? title : 'સહેલી Saheli'}
+                    </span>
+                  </div>
+                  <span className="text-xs text-on-surface-variant font-medium leading-tight">કચ્છ મહિલા મંડળ · Leader Desk</span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1.5">
+                <button
+                  onClick={() => playVoice('નમસ્તે, સહેલી લીડર ડેસ્ક પર તમારું સ્વાગત છે.')}
+                  aria-label="Voice guide"
+                  className="h-9 px-2 rounded-full bg-tertiary-container/10 text-tertiary-container flex items-center justify-center gap-1 active:scale-95"
+                >
+                  <span className="material-symbols-outlined text-[20px]">volume_up</span>
+                  <span className="text-xs font-semibold hidden xs:inline">સાંભળો</span>
+                </button>
+                <div className="flex items-center bg-surface-container-high rounded-full p-0.5">
+                  <button onClick={() => setLang('GU')} className={`h-7 px-2 rounded-full text-xs font-bold transition-all ${lang === 'GU' ? 'bg-primary-container text-on-primary' : 'text-on-surface-variant'}`}>ગુ</button>
+                  <button onClick={() => setLang('HI')} className={`h-7 px-2 rounded-full text-xs font-bold transition-all ${lang === 'HI' ? 'bg-primary-container text-on-primary' : 'text-on-surface-variant'}`}>हिં</button>
+                  <button onClick={() => setLang('EN')} className={`h-7 px-2 rounded-full text-xs font-bold transition-all ${lang === 'EN' ? 'bg-primary-container text-on-primary' : 'text-on-surface-variant'}`}>EN</button>
+                </div>
+                <Link to="/more" className="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-on-primary text-[18px]">person</span>
+                </Link>
+              </div>
+            </div>
+
+            {!isCompact && showClusterBadge && (
+              <div className="flex items-center justify-between w-full h-10 px-3 bg-surface-container rounded-xl text-left">
+                <div className="flex items-center gap-2 overflow-hidden">
+                  <span className={`w-2.5 h-2.5 rounded-full ${onDuty ? 'bg-emerald-600 animate-pulse' : 'bg-outline'} shrink-0`}></span>
+                  <span className="text-xs font-semibold text-primary truncate">Sub-leader · Stitching · Mundra, Anjar</span>
+                  <span className="text-xs text-on-surface-variant shrink-0">(જૂથ મુખી)</span>
+                </div>
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-surface-container-highest text-primary">કચ્છ પશ્ચિમ</span>
+              </div>
+            )}
+          </div>
+        </header>
+      );
+    }
+
+    // Bottom Navigation Bar
+    function AppNav() {
+      const location = useLocation();
+      const currentPath = location.pathname;
+
+      const navItems = [
+        { path: '/', label: 'Home', icon: 'dashboard', badge: null },
+        { path: '/approvals', label: 'Approvals', icon: 'fact_check', badge: '5' },
+        { path: '/requests', label: 'Requests', icon: 'pending_actions', badge: '•' },
+        { path: '/sellers', label: 'Sellers', icon: 'diversity_1', badge: null },
+        { path: '/more', label: 'More', icon: 'more_horiz', badge: null },
+      ];
+
+      return (
+        <nav className="fixed bottom-0 inset-x-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-4px_20px_-2px_rgba(43,34,48,0.08)] border-t border-surface-container">
+          <div className="flex justify-around items-center h-16 px-1 max-w-lg mx-auto">
+            {navItems.map((item) => {
+              const isActive = (item.path === '/' && currentPath === '/') || (item.path !== '/' && currentPath.startsWith(item.path));
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`flex flex-col items-center justify-center min-w-[56px] min-h-[48px] py-1 transition-all ${
+                    isActive ? 'text-primary-container font-bold scale-105' : 'text-on-surface-variant font-medium'
+                  }`}
+                >
+                  <div className="relative flex items-center justify-center">
+                    <span className="material-symbols-outlined text-[24px]">{item.icon}</span>
+                    {item.badge && (
+                      <span className="absolute -top-1 -right-2 px-1.5 py-0.2 bg-primary-container text-on-primary text-[10px] font-bold rounded-full min-w-[16px] text-center">
+                        {item.badge}
+                      </span>
+                    )}
+                  </div>
+                  <span className="text-[11px] mt-0.5">{item.label}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+      );
+    }
+
+    // SCREEN 1: Home Dashboard
+    function HomeScreen() {
+      const navigate = useNavigate();
+      const { onDuty, setOnDuty, showToast, playVoice } = React.useContext(GlobalContext);
+      const [isPlayingAudio, setIsPlayingAudio] = useState(false);
+      const [selectedCluster, setSelectedCluster] = useState('all');
+
+      const handleAudioToggle = () => {
+        setIsPlayingAudio(!isPlayingAudio);
+        if (!isPlayingAudio) {
+          playVoice('આજનો અહેવાલ: દક્ષાબેનની અરજી ૩૮ કલાકથી બાકી છે અને અમદાવાદના કસ્ટમ ઓર્ડરમાં ગ્રાહકે તાત્કાલિક સંપર્ક માંગ્યો છે.');
+        }
+      };
+
+      return (
+        <div className="flex flex-col min-h-screen bg-surface">
+          <AppHeader />
+          <main className="flex-1 w-full px-4 pt-32 pb-24 space-y-4 max-w-lg mx-auto">
+            {/* Cluster Quick Filter */}
+            <div className="flex flex-col gap-2 bg-surface-container-low p-3.5 rounded-xl shadow-sm">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-1.5">
+                  <span className="material-symbols-outlined text-primary text-[20px]">location_on</span>
+                  <span className="text-xs text-on-surface-variant font-medium">કાર્યક્ષેત્ર · Working Cluster</span>
+                </div>
+                <span className="px-2 py-0.5 rounded-full bg-surface-container-highest text-primary text-xs font-semibold">કચ્છ પશ્ચિમ</span>
+              </div>
+              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1">
+                <button
+                  onClick={() => setSelectedCluster('all')}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium shrink-0 flex items-center gap-1 shadow-sm transition-transform ${
+                    selectedCluster === 'all' ? 'bg-primary text-on-primary' : 'bg-surface-container-highest text-on-surface-variant'
+                  }`}
+                >
+                  <span>બધા (All Clusters)</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-primary-fixed-dim"></span>
+                </button>
+                <button
+                  onClick={() => setSelectedCluster('mundra')}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium shrink-0 flex items-center gap-1 ${
+                    selectedCluster === 'mundra' ? 'bg-primary text-on-primary' : 'bg-surface-container-highest text-on-surface-variant'
+                  }`}
+                >
+                  <span>મુંદ્રા · Mundra</span>
+                  <span className="px-1.5 py-0.2 bg-surface-container text-primary rounded-full text-[11px] font-bold">24</span>
+                </button>
+                <button
+                  onClick={() => setSelectedCluster('anjar')}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium shrink-0 flex items-center gap-1 ${
+                    selectedCluster === 'anjar' ? 'bg-primary text-on-primary' : 'bg-surface-container-highest text-on-surface-variant'
+                  }`}
+                >
+                  <span>અંજાર · Anjar</span>
+                  <span className="px-1.5 py-0.2 bg-surface-container text-primary rounded-full text-[11px] font-bold">17</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Leader Duty Status Card */}
+            <div className="bg-surface-container-lowest p-3.5 rounded-xl shadow-sm flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="relative w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary shrink-0">
+                  <span className="material-symbols-outlined text-[24px]">assignment_ind</span>
+                  <span className={`absolute bottom-0 right-0 w-3 h-3 ${onDuty ? 'bg-emerald-600' : 'bg-outline'} rounded-full`}></span>
+                </div>
+                <div className="flex flex-col min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-sm text-on-surface font-semibold truncate">{onDuty ? 'હાજર (On Duty)' : 'રજા પર (Off Duty)'}</span>
+                    <span className={`text-[11px] font-bold px-1.5 py-0.5 rounded-full ${onDuty ? 'bg-emerald-100 text-emerald-800' : 'bg-surface-container text-on-surface-variant'}`}>
+                      {onDuty ? 'સક્રિય' : 'સ્થગિત'}
+                    </span>
+                  </div>
+                  <p className="text-xs text-on-surface-variant truncate">3 કલાક નિષ્ક્રિય રહેશો તો લીલાબેનને ફોરવર્ડ થશે</p>
+                </div>
+              </div>
+              <button
+                onClick={() => {
+                  setOnDuty(!onDuty);
+                  showToast(!onDuty ? 'તમે હાજર તરીકે નોંધાયા છો.' : 'ડ્યુટી ઓફ કરાઈ. ઓર્ડર ફોરવર્ડ થશે.');
+                }}
+                className={`w-13 h-7 rounded-full p-0.5 flex items-center transition-colors duration-200 shrink-0 ${onDuty ? 'bg-primary' : 'bg-surface-container-highest'}`}
+              >
+                <div className={`w-6 h-6 rounded-full bg-on-primary shadow-md transform transition-transform duration-200 flex items-center justify-center ${onDuty ? 'translate-x-6' : 'translate-x-0'}`}>
+                  <span className={`material-symbols-outlined text-[14px] ${onDuty ? 'text-primary' : 'text-on-surface-variant'}`}>
+                    {onDuty ? 'check' : 'close'}
+                  </span>
+                </div>
+              </button>
+            </div>
+
+            {/* Audio Daily Summary Card */}
+            <div className="relative overflow-hidden bg-gradient-to-r from-tertiary-container/15 via-tertiary-container/10 to-surface-container-high p-4 rounded-xl shadow-sm">
+              <div className="flex items-start gap-3">
+                <button
+                  onClick={handleAudioToggle}
+                  className={`w-12 h-12 rounded-full bg-tertiary-container text-on-tertiary flex items-center justify-center shrink-0 shadow-md active:scale-90 transition-transform ${isPlayingAudio ? 'ring-4 ring-tertiary-container/30 animate-pulse' : ''}`}
+                >
+                  <span className="material-symbols-outlined text-[26px]">
+                    {isPlayingAudio ? 'pause' : 'volume_up'}
+                  </span>
+                </button>
+                <div className="flex flex-col">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-sm text-tertiary font-bold">આજનો અહેવાલ સાંભળો</span>
+                    <span className="px-1.5 py-0.2 rounded bg-tertiary/10 text-tertiary text-xs font-semibold">1:20 મિનિટ</span>
+                  </div>
+                  <p className="text-xs text-on-surface-variant mt-0.5 leading-snug">દક્ષાબેનની અરજી અને ભરતકામ ઓર્ડર #SH-9281 બાબતે મહત્વનો સંદેશ</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-1 mt-2.5 pl-14">
+                <div className="w-1 h-3 rounded-full bg-tertiary-container animate-pulse"></div>
+                <div className="w-1 h-6 rounded-full bg-tertiary-container animate-pulse delay-75"></div>
+                <div className="w-1 h-4 rounded-full bg-tertiary-container animate-pulse delay-150"></div>
+                <div className="w-1 h-7 rounded-full bg-tertiary-container animate-pulse delay-100"></div>
+                <span className="text-[11px] text-tertiary font-medium ml-2">Audio Briefing: Gujarati & Hindi</span>
+              </div>
+            </div>
+
+            {/* Vital Metrics Grid */}
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between px-1">
+                <span className="text-sm text-on-surface font-bold">મહત્વની સ્થિતિ (Vital Metrics)</span>
+                <span className="text-xs text-on-surface-variant">રીઅલ-ટાઇમ અપડેટ</span>
+              </div>
+              <div className="grid grid-cols-2 gap-2.5">
+                <div onClick={() => navigate('/approvals')} className="bg-surface-container-lowest p-3.5 rounded-xl shadow-sm flex flex-col justify-between active:scale-[0.98] cursor-pointer">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="material-symbols-outlined text-primary text-[24px]">verified_user</span>
+                    <span className="px-2 py-0.5 bg-error-container text-on-error-container text-[11px] font-bold rounded-full animate-pulse">1 મુદત વીતી</span>
+                  </div>
+                  <div className="my-1">
+                    <span className="text-2xl text-primary font-bold">5</span>
+                    <span className="text-xs text-on-surface-variant font-medium ml-1">અરજીઓ</span>
+                  </div>
+                  <span className="text-xs font-semibold text-on-surface leading-tight">મંજૂરી બાકી</span>
+                  <span className="text-[11px] text-error font-medium">36 કલાકથી વિલંબિત</span>
+                </div>
+
+                <div onClick={() => navigate('/requests')} className="bg-surface-container-lowest p-3.5 rounded-xl shadow-sm flex flex-col justify-between active:scale-[0.98] cursor-pointer">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="material-symbols-outlined text-secondary text-[24px]">palette</span>
+                    <span className="px-2 py-0.5 bg-secondary-fixed text-on-secondary-fixed text-[11px] font-semibold rounded-full">6 સક્રિય</span>
+                  </div>
+                  <div className="my-1 flex items-baseline gap-1">
+                    <span className="text-2xl text-on-surface font-bold">6</span>
+                    <span className="text-xs text-error font-semibold">2 વણસોંપેલ</span>
+                  </div>
+                  <span className="text-xs font-semibold text-on-surface leading-tight">કસ્ટમ ઓર્ડર</span>
+                  <span className="text-[11px] text-on-surface-variant">3 ધીમા · 1 તકરાર</span>
+                </div>
+
+                <div onClick={() => navigate('/escalations')} className="bg-surface-container-lowest p-3.5 rounded-xl shadow-sm flex flex-col justify-between active:scale-[0.98] cursor-pointer">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="material-symbols-outlined text-error text-[24px]">report_problem</span>
+                    <span className="px-2 py-0.5 bg-error-container text-on-error-container text-[11px] font-bold rounded-full">ધ્યાન આપો</span>
+                  </div>
+                  <div className="my-1">
+                    <span className="text-2xl text-error font-bold">2</span>
+                    <span className="text-xs text-on-surface-variant font-medium ml-1">વિવાદો</span>
+                  </div>
+                  <span className="text-xs font-semibold text-on-surface leading-tight">તકરાર નિવારણ</span>
+                  <span className="text-[11px] text-on-surface-variant">ગ્રાહક ફોન કોલ વિનંતી</span>
+                </div>
+
+                <div onClick={() => navigate('/sellers')} className="bg-surface-container-lowest p-3.5 rounded-xl shadow-sm flex flex-col justify-between active:scale-[0.98] cursor-pointer">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="material-symbols-outlined text-tertiary-container text-[24px]">groups</span>
+                    <span className="px-2 py-0.5 bg-surface-container text-primary text-[11px] font-bold rounded-full">+3 આ અઠવાડિયે</span>
+                  </div>
+                  <div className="my-1">
+                    <span className="text-2xl text-on-surface font-bold">41</span>
+                    <span className="text-xs text-on-surface-variant font-medium ml-1">કારીગરો</span>
+                  </div>
+                  <span className="text-xs font-semibold text-on-surface leading-tight">સક્રિય બહેનો</span>
+                  <span className="text-[11px] text-emerald-700 font-medium">નિયમિત કામગીરી</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Urgent Action Alerts */}
+            <div className="flex flex-col gap-2.5">
+              <div className="flex items-center justify-between px-1">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-error animate-ping"></span>
+                  <span className="text-sm font-bold text-on-surface">તાત્કાલિક પગલાં (Urgent Tasks)</span>
+                </div>
+                <span className="text-xs text-error font-semibold">2 ચેતવણી</span>
+              </div>
+
+              {/* Alert 1 */}
+              <div className="bg-surface-container-lowest rounded-xl p-3.5 shadow-md flex flex-col gap-2.5 border-l-4 border-error">
+                <div className="flex items-start gap-3">
+                  <img
+                    className="w-12 h-12 rounded-full object-cover shadow-inner shrink-0"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX84DXXmafU1TkTxGRojAIB_N-p9ynFZlNuLI8BSIAxRF0pwi7Ev3shDugdgbEx-SnHtrxsOwGxnxdhIeeQoNLu6qwg6aZL3trpKLzLyecs8Gy6mY7cCqWxPCVJthu9zWhxgwFHV-GBsYdx_mavcHUlGIGCe24wSTBxGTQVpsERT3U8zm7By7DU-_asqo45oVWrOi6v8Iuywqpm_LNSwuiqt_6YLzCau0JMB-eyF8JU8-i2EPdD-mr"
+                    alt="Dakshaben"
+                  />
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-bold text-on-surface truncate">દક્ષાબેન રાઠોડ</span>
+                      <span className="px-2 py-0.5 bg-error-container text-on-error-container rounded text-xs font-bold">38 કલાક મોડું</span>
+                    </div>
+                    <p className="text-xs text-on-surface-variant truncate">નવી કારીગર નોંધણી ચકાસણી · મુંદ્રા ક્લસ્ટર</p>
+                    <div className="flex items-center gap-2 mt-1">
+                      <span className="text-[11px] text-primary font-semibold bg-primary-fixed px-1.5 py-0.2 rounded">#APP-8492</span>
+                      <span className="text-[11px] text-on-surface-variant">સીવણ & કટિંગ ટેસ્ટ</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 pt-1">
+                  <button
+                    onClick={() => navigate('/approval-detail')}
+                    className="flex-1 min-h-[44px] px-3 bg-primary text-on-primary rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm active:scale-95"
+                  >
+                    <span className="material-symbols-outlined text-[18px]">fact_check</span>
+                    <span>અત્યારે ચકાસો (Review)</span>
+                  </button>
+                  <a href="tel:9800003210" aria-label="Audio call artisan" className="min-h-[44px] min-w-[44px] bg-surface-container-highest text-primary rounded-lg flex items-center justify-center active:scale-95">
+                    <span className="material-symbols-outlined text-[20px]">phone</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Alert 2 */}
+              <div className="bg-surface-container-lowest rounded-xl p-3.5 shadow-md flex flex-col gap-2.5 border-l-4 border-secondary">
+                <div className="flex items-start gap-3">
+                  <div className="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed shrink-0">
+                    <span className="material-symbols-outlined text-[24px]">assignment_late</span>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-bold text-on-surface truncate">ઓર્ડર #SH-9281 વિલંબ</span>
+                      <span className="px-2 py-0.5 bg-secondary-container text-on-secondary-container rounded text-xs font-bold">2 દિવસ મોડું</span>
+                    </div>
+                    <p className="text-xs text-on-surface-variant">આહીર ભરતકામ કુર્તી · ₹3,450</p>
+                    <div className="flex items-center gap-1 mt-1 text-error text-xs font-medium">
+                      <span className="material-symbols-outlined text-[15px]">ring_volume</span>
+                      <span className="truncate">અમદાવાદના ગ્રાહકે તાત્કાલિક કોલ માંગ્યો છે</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 pt-1">
+                  <button onClick={() => navigate('/batch-details')} className="flex-1 min-h-[44px] px-3 bg-surface-container-highest text-primary rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-95">
+                    <span className="material-symbols-outlined text-[18px]">support_agent</span>
+                    <span>વિગતો જુઓ</span>
+                  </button>
+                  <a href="tel:9876543210" className="min-h-[44px] px-3 bg-primary text-on-primary rounded-lg text-xs font-semibold flex items-center justify-center gap-1 active:scale-95">
+                    <span className="material-symbols-outlined text-[18px]">call</span>
+                    <span>કોલ કરો</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Quick Actions List */}
+            <div className="flex flex-col gap-2 pt-1">
+              <span className="text-sm font-bold text-on-surface px-1">ઝડપી કામગીરી (Quick Actions)</span>
+              <button onClick={() => navigate('/sub-leaders')} className="w-full min-h-[48px] px-3 py-2.5 rounded-xl bg-surface-container-lowest text-on-surface shadow-sm flex items-center justify-between active:scale-[0.99]">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+                    <span className="material-symbols-outlined text-[18px]">groups</span>
+                  </div>
+                  <div className="flex flex-col text-left">
+                    <span className="text-xs font-bold text-primary">જૂથ મુખી ડિરેક્ટરી (Sub-leaders)</span>
+                    <span className="text-[11px] text-on-surface-variant">કુલ 11 કોઓર્ડિનેટર · કવરેજ મેનેજ કરો</span>
+                  </div>
+                </div>
+                <span className="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+              </button>
+
+              <button onClick={() => navigate('/coverage')} className="w-full min-h-[48px] px-3 py-2.5 rounded-xl bg-surface-container-lowest text-on-surface shadow-sm flex items-center justify-between active:scale-[0.99]">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                    <span className="material-symbols-outlined text-[18px]">map</span>
+                  </div>
+                  <div className="flex flex-col text-left">
+                    <span className="text-xs font-bold text-on-surface">ક્લસ્ટર કવરેજ અને માંગ (Coverage)</span>
+                    <span className="text-[11px] text-on-surface-variant">માંડવી અને અંજારમાં કારીગરોની ઘટ</span>
+                  </div>
+                </div>
+                <span className="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+              </button>
+
+              <button onClick={() => navigate('/ledger')} className="w-full min-h-[48px] px-3 py-2.5 rounded-xl bg-surface-container-lowest text-on-surface shadow-sm flex items-center justify-between active:scale-[0.99]">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-full bg-tertiary-container text-on-tertiary flex items-center justify-center shrink-0">
+                    <span className="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+                  </div>
+                  <div className="flex flex-col text-left">
+                    <span className="text-xs font-bold text-on-surface">રોકડ મેળ અને ડિપોઝિટ (Ledger)</span>
+                    <span className="text-[11px] text-on-surface-variant">₹11,200 જમા · 2 એજન્ટ બાકી</span>
+                  </div>
+                </div>
+                <span className="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+              </button>
+            </div>
+          </main>
+          <AppNav />
+        </div>
+      );
+    }
+
+    // SCREEN 2: Approvals Queue
+    function ApprovalsScreen() {
+      const navigate = useNavigate();
+      const { showToast, playVoice } = React.useContext(GlobalContext);
+      const [filter, setFilter] = useState('artisan');
+
+      return (
+        <div className="flex flex-col min-h-screen bg-surface">
+          <AppHeader title="ચકાસણી કતાર Approvals" />
+          <main className="flex-1 w-full px-4 pt-32 pb-24 space-y-4 max-w-lg mx-auto">
+            {/* Header info */}
+            <div className="flex items-center justify-between">
+              <div>
+                <h1 className="text-lg font-bold text-on-surface flex items-center gap-1.5">
+                  <span>ચકાસણી કતાર</span>
+                  <span className="text-xs font-medium text-on-surface-variant">(5 બાકી)</span>
+                </h1>
+                <p className="text-xs text-on-surface-variant">મુંદ્રા અને અંજાર જૂથ કાર્યભાર</p>
+              </div>
+              <button
+                onClick={() => playVoice('ચકાસણી કતારમાં કુલ ૫ અરજીઓ છે. ૧ અરજી મુદત વટાવી ચૂકી છે.')}
+                className="flex items-center gap-1 px-3 py-1.5 bg-tertiary-container/10 text-tertiary-container rounded-full active:scale-95"
+              >
+                <span className="material-symbols-outlined text-[18px]">campaign</span>
+                <span className="text-xs font-semibold">સંક્ષેપ</span>
+              </button>
+            </div>
+
+            {/* Filter Pills */}
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+              <button
+                onClick={() => setFilter('artisan')}
+                className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 shadow-sm ${
+                  filter === 'artisan' ? 'bg-primary-container text-on-primary' : 'bg-surface-container-high text-on-surface-variant'
+                }`}
+              >
+                <span>કારીગર અરજીઓ (3)</span>
+              </button>
+              <button
+                onClick={() => setFilter('products')}
+                className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 ${
+                  filter === 'products' ? 'bg-primary-container text-on-primary' : 'bg-surface-container-high text-on-surface-variant'
+                }`}
+              >
+                <span>નવી પ્રોડક્ટ્સ (2)</span>
+              </button>
+              <button onClick={() => navigate('/consignment-verify')} className="shrink-0 px-3.5 py-1.5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-xs font-semibold">
+                <span>કન્સાઇનમેન્ટ ટેસ્ટ</span>
+              </button>
+            </div>
+
+            {/* SLA Breach Alert */}
+            <div className="rounded-xl bg-error-container text-on-error-container p-3 flex items-start gap-3 shadow-sm border border-error/20">
+              <span className="material-symbols-outlined text-error text-[20px] shrink-0 mt-0.5">warning</span>
+              <div className="text-xs leading-snug">
+                <span className="font-bold text-on-error-container block">SLA સમયમર્યાદા સમાપ્ત!</span>
+                દક્ષાબેનની વિગત ૪૮ કલાકની મર્યાદા વટાવી ચૂકી છે. તાત્કાલિક પૂર્ણ કરો.
+              </div>
+            </div>
+
+            {/* Cards List */}
+            <div className="space-y-3">
+              {/* Card 1 */}
+              <div className="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm border-l-4 border-error space-y-2">
+                <div className="flex items-start justify-between">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-10 h-10 rounded-full bg-error-container text-error flex items-center justify-center font-bold text-base">દ</div>
+                    <div>
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-sm font-bold text-on-surface">દક્ષાબેન રાઠોડ</span>
+                        <span className="text-[11px] text-on-surface-variant">#APP-8492</span>
+                      </div>
+                      <p className="text-xs text-on-surface-variant">મુંદ્રા ગ્રામ્ય (બારોઈ રોડ)</p>
+                    </div>
+                  </div>
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-error-container text-error">૨ કલાક વિલંબિત</span>
+                </div>
+                <div className="flex gap-2.5 pt-1">
+                  <img
+                    className="w-16 h-16 rounded-lg object-cover shrink-0"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuClBg9OHdbFST1raVq4Y2Rv2Qe3_pdM00KEoCzDwDzcCBoD0BM3tZG86gtqFk41uq_-NFXfrv2Cu1wx9GmFI5M2IYQ1oCXxE4IWENf572wFQFkp6v4tWMTYaNakB5CiqTCJbdz_FisgGtJ5o4O9brvAAYBBwuE9j__T8wxTkbSr83BWHr42jlwj98kMXf0zPx5xaugplkIP3jY_UnXHQTh7NXpWJrkjZHLG8-6t2SGy8-8BjIbkdSkg"
+                    alt="Embroidery"
+                  />
+                  <div className="text-xs flex-1">
+                    <span className="text-primary font-semibold">પરંપરાગત રબારી અને આહીર ભરતકામ</span>
+                    <p className="text-on-surface-variant mt-0.5">ચોળી અને બ્લાઉઝ કટીંગ સ્પેશિયાલિસ્ટ · ક્ષમતા: ૩-૪ નંગ/દિવસ</p>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between pt-2 border-t border-surface-container">
+                  <span className="text-xs text-emerald-800 font-medium">✓ ગીતાબેન દ્વારા પૂર્વ-તપાસિત</span>
+                  <button
+                    onClick={() => navigate('/consignment-verify')}
+                    className="h-10 px-4 bg-primary text-on-primary rounded-xl text-xs font-semibold flex items-center gap-1 shadow-sm"
+                  >
+                    <span>અરજી ચકાસો</span>
+                    <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Card 2 */}
+              <div className="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm border-l-4 border-secondary space-y-2">
+                <div className="flex items-start justify-between">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-10 h-10 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-bold text-base">ક</div>
+                    <div>
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-sm font-bold text-on-surface">કવિતાબેન સોલંકી</span>
+                        <span className="text-[11px] text-on-surface-variant">#APP-8501</span>
+                      </div>
+                      <p className="text-xs text-on-surface-variant">અંજાર જૂનું શહેર (દેવળિયા નાકા)</p>
+                    </div>
+                  </div>
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed">૩૪ કલાક બાકી</span>
+                </div>
+                <div className="flex gap-2.5 pt-1">
+                  <img
+                    className="w-16 h-16 rounded-lg object-cover shrink-0"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxIvyhRaOyTJVWOMapw-hwTX6zDYXUD0mjFFiYM3gZVD5o0F4UNWNvHx-FGfnXNwRDb2WL3ChmTSns3i1JA0fhkV8PNNZ9piVVdC4ZnDWg9pWQe1Btp6eo3PcnCCR49uU9rbua9MnAV7loXAABEocoKVe7xs98LmVuLia9M7iuPFD13JbKhYkJ9F0-_vlkXSZjrO8aIE01kUuvt-fktRRzHDeLSI_6U8Ww2oxcU5f3T_PModTOLlKS"
+                    alt="Sewing"
+                  />
+                  <div className="text-xs flex-1">
+                    <span className="text-primary font-semibold">મશીન સિલાઈ & સ્કૂલ યુનિફોર્મ</span>
+                    <p className="text-on-surface-variant mt-0.5">૨ ઇલેક્ટ્રિક જુકી મશીન ઉપલબ્ધ · અનુભવ: ૪ વર્ષ</p>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between pt-2 border-t border-surface-container">
+                  <span className="text-xs text-secondary font-medium">જૂનો નંબર મળ્યો (Kavita S. 2023)</span>
+                  <button onClick={() => navigate('/consignment-verify')} className="h-10 px-4 bg-primary text-on-primary rounded-xl text-xs font-semibold flex items-center gap-1 shadow-sm">
+                    <span>ચકાસો</span>
+                    <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </main>
+          <AppNav />
+        </div>
+      );
+    }
+
+    // SCREEN 3: Consignment Verification
+    function ConsignmentVerifyScreen() {
+      const navigate = useNavigate();
+      const { showToast, playVoice } = React.useContext(GlobalContext);
+      const [checks, setChecks] = useState([true, true, true, true, true]);
+      const [showRejectModal, setShowRejectModal] = useState(false);
+
+      const toggleCheck = (idx) => {
+        const next = [...checks];
+        next[idx] = !next[idx];
+        setChecks(next);
+      };
+
+      const handleApprove = () => {
+        showToast('ભલામણ સફળતાપૂર્વક અદાણી ફાઉન્ડેશનને મોકલાઈ!');
+        setTimeout(() => navigate('/approvals'), 1200);
+      };
+
+      return (
+        <div className="flex flex-col min-h-screen bg-surface">
+          <AppHeader title="કારીગર ચકાસણી" backPath="/approvals" isCompact />
+          <main className="flex-1 w-full px-4 pt-20 pb-safe space-y-4 max-w-lg mx-auto">
+            {/* Audio Banner */}
+            <div className="p-3 bg-tertiary-container/10 rounded-xl flex items-center justify-between gap-3 shadow-sm">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="material-symbols-outlined text-tertiary-container text-[24px]">volume_up</span>
+                <div className="truncate">
+                  <p className="text-xs font-bold text-tertiary-container truncate">સાંભળો / Listen to Guide</p>
+                  <p className="text-[11px] text-on-surface-variant truncate">Application #APP-8492 Verification</p>
+                </div>
+              </div>
+              <button
+                onClick={() => playVoice('દક્ષાબેન રાઠોડ, બારોઈ ગામ. પરંપરાગત ભરતકામમાં ૧૨ વર્ષનો અનુભવ ધરાવે છે.')}
+                className="h-8 px-3 bg-tertiary text-on-tertiary rounded-full text-xs font-semibold flex items-center gap-1 shrink-0"
+              >
+                <span>ચાલુ કરો</span>
+              </button>
+            </div>
+
+            {/* Profile Card */}
+            <div className="bg-surface-container-lowest rounded-xl p-4 shadow-sm space-y-3">
+              <div className="flex items-start gap-3">
+                <img
+                  className="w-14 h-14 rounded-full object-cover shrink-0"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuALLqbbieAo6uan6gY_g38h3dKwrgyZyps348c2wZCZJzrWwTI5dmGjPMK8pBHybiwXwV5s4DWClbwiUL1ZEtWkvERzTI28sR38yZ3JTYazFPjYBtLM_BjHNlmHRfarbcBX73xbsDPGkDIoeai_Qd2w2cpzNM0BrBdhg5_y41oKUqjv7PjinhDicC0xOE0irVrDWx9L1TFUT9FQo-E0z4QqBkkJpZyq6tBa0oZa7vx_L1OI75wfe7XB"
+                  alt="Dakshaben"
+                />
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between">
+                    <h2 className="text-sm font-bold text-on-surface truncate">Dakshaben Rathod</h2>
+                    <span className="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[11px] font-semibold">SHG #4</span>
+                  </div>
+                  <p className="text-xs text-on-surface-variant">Baroi Village, Mundra Taluka, Kutch</p>
+                  <div className="flex gap-2 text-xs mt-1">
+                    <span className="text-primary font-semibold">12 Years Master</span>
+                    <span>·</span>
+                    <span className="text-emerald-700 font-semibold">Duplicate Check Clear</span>
+                  </div>
+                </div>
+              </div>
+              <a href="tel:9800003210" className="w-full h-11 rounded-xl bg-primary-container text-on-primary flex items-center justify-center gap-2 text-xs font-semibold active:scale-98">
+                <span className="material-symbols-outlined text-[18px]">call</span>
+                <span>Call Masked (98••••3210) · કોલ કરો</span>
+              </a>
+            </div>
+
+            {/* Craft Samples */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between px-1">
+                <span className="text-xs font-bold text-on-surface">Handicraft Samples (3 Photos)</span>
+                <span className="text-xs text-primary font-medium">Tap to inspect</span>
+              </div>
+              <div className="flex gap-3 overflow-x-auto no-scrollbar pb-1">
+                <div className="w-48 shrink-0 bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+                  <img
+                    className="h-32 w-full object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAc46MBTeR1uD_Q6oBzmR1s7_WonZ2GKnvyNacDhNeTUssWNREXD9jEG9O6vHtvSzWhPxp1gcqIjn8qNOqE70p4OGo35zCuYt8efuBcrhNaj5edsJ7d7tkfezru6mcJ9dpqC6QHMPEosWrZfHX8yfAaorxNe4aFvCYw8Atuk8UjdNoYiViw3P0U1O-Zij7H5sh9kUYCKw4nhW0Qkw7m7sCloVO2PMDC5COqY_o4s5HBLDgrMezLUBPA"
+                    alt="Sample 1"
+                  />
+                  <div className="p-2 text-xs font-semibold truncate">Mirror-Work Blouse (Ahir)</div>
+                </div>
+                <div className="w-48 shrink-0 bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+                  <img
+                    className="h-32 w-full object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuFw7iToqSI2VgogBr_Nw4OrxEY8Mhtm0_OQ2my7Jzha1-41J3fANIMCAVT4ijTfo1Kb2s21rl0Ew6HZxLHgDQ69ZF1tWOLVTD94cKA8kLp0rDCtXgaM0dImm0iaFle4RYzGpGUeIPdExJOx_CLCu6ERgxrBcaQs4gbSMzNW2D_nlC0t-oEOUMuVrd4xR3w-SuEepm5VH_pCKJRATjyLj-bA5aDE-_YzncwKtmdondlDyv_gijcf1k"
+                    alt="Sample 2"
+                  />
+                  <div className="p-2 text-xs font-semibold truncate">Kurti Double Lock Seam</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Checklist */}
+            <div className="bg-surface-container-lowest rounded-xl p-4 shadow-sm space-y-2.5">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-on-surface">ચકાસણી યાદી · Ground Checklist</span>
+                <span className="text-xs text-primary font-bold">{checks.filter(Boolean).length} / 5 Done</span>
+              </div>
+              {[
+                'Identity verified via direct call & Sakhi Mandal register',
+                'Inspected samples: Genuine handmade Kutchi craft',
+                'Address confirmed in Mundra operational zone',
+                'Has operational sewing machine & artisan tools',
+                'Bank account & UPI validated for direct DBT transfers'
+              ].map((label, i) => (
+                <label key={i} onClick={() => toggleCheck(i)} className="flex items-start gap-2.5 p-2 rounded-lg bg-surface-container-low cursor-pointer">
+                  <input type="checkbox" checked={checks[i]} readOnly className="mt-0.5 w-4 h-4 accent-primary shrink-0" />
+                  <span className="text-xs text-on-surface">{label}</span>
+                </label>
+              ))}
+            </div>
+
+            {/* Buttons */}
+            <div className="space-y-2 pt-2 pb-8">
+              <button
+                onClick={handleApprove}
+                className="w-full min-h-[50px] rounded-xl bg-primary text-on-primary font-bold text-sm shadow-md active:scale-98 flex items-center justify-center gap-2"
+              >
+                <span className="material-symbols-outlined text-[20px]">thumb_up</span>
+                <span>મંજૂરી ભલામણ કરો · Recommend Approve</span>
+              </button>
+              <div className="grid grid-cols-2 gap-2">
+                <button onClick={() => showToast('વિગતો માટે પૂછપરછ મોકલી.')} className="h-11 rounded-xl bg-surface-container-high text-xs font-semibold">
+                  Needs Info
+                </button>
+                <button onClick={() => setShowRejectModal(true)} className="h-11 rounded-xl bg-error-container text-on-error-container text-xs font-semibold">
+                  Recommend Reject
+                </button>
+              </div>
+            </div>
+
+            {/* Rejection Modal */}
+            {showRejectModal && (
+              <div className="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-sm flex flex-col justify-end p-4">
+                <div className="bg-surface-container-lowest rounded-2xl p-4 space-y-3 shadow-2xl">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-bold text-error">Reject Recommendation</span>
+                    <button onClick={() => setShowRejectModal(false)}><span className="material-symbols-outlined">close</span></button>
+                  </div>
+                  <p className="text-xs text-on-surface-variant">Specify reason for rejecting Application #APP-8492:</p>
+                  <select className="w-full h-11 px-3 rounded-xl bg-surface-container-low text-xs">
+                    <option>Outside serviceable village cluster</option>
+                    <option>Sample quality does not meet baseline</option>
+                    <option>Unable to reach over phone</option>
+                  </select>
+                  <button
+                    onClick={() => {
+                      setShowRejectModal(false);
+                      showToast('Rejection note recorded for cluster lead.', 'cancel');
+                      navigate('/approvals');
+                    }}
+                    className="w-full h-11 rounded-xl bg-error text-on-error text-xs font-bold"
+                  >
+                    Confirm Rejection Note
+                  </button>
+                </div>
+              </div>
+            )}
+          </main>
+        </div>
+      );
+    }
+
+    // SCREEN 4: Requests Screen
+    function RequestsScreen() {
+      const navigate = useNavigate();
+      const { showToast } = React.useContext(GlobalContext);
+
+      return (
+        <div className="flex flex-col min-h-screen bg-surface">
+          <AppHeader title="ઓર્ડર વિનંતીઓ Requests" />
+          <main className="flex-1 w-full px-4 pt-32 pb-24 space-y-4 max-w-lg mx-auto">
+            {/* Search Box */}
+            <div className="flex items-center gap-2 bg-surface-container-lowest p-2 rounded-xl shadow-sm">
+              <span className="material-symbols-outlined text-outline text-[22px]">search</span>
+              <input
+                type="text"
+                placeholder="Search requests, cloth type, or buyer..."
+                className="w-full bg-transparent text-xs text-on-surface focus:outline-none"
+              />
+              <button className="text-primary"><span className="material-symbols-outlined text-[20px]">mic</span></button>
+            </div>
+
+            {/* Peak Demand Card */}
+            <div className="rounded-xl bg-secondary-container text-on-secondary-container p-3.5 shadow-sm flex items-start gap-3">
+              <div className="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-[20px]">local_fire_department</span>
+              </div>
+              <div className="flex-1 min-w-0">
+                <span className="text-[10px] uppercase font-bold bg-secondary/15 px-2 py-0.5 rounded-full">Peak Inflow</span>
+                <h2 className="text-sm font-bold text-on-secondary-container mt-1">14 Custom Requests Today</h2>
+                <p className="text-xs text-on-secondary-container/90 mt-0.5">4 pending assignment to artisan sisters before SLA expiration.</p>
+              </div>
+            </div>
+
+            {/* Feed Cards */}
+            <div className="space-y-3">
+              {/* Item 1 */}
+              <div className="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm space-y-2.5 border-l-4 border-error">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <span className="text-[11px] text-on-surface-variant font-semibold">#REQ-8842 · Silk Stitching</span>
+                    <h3 className="text-sm font-bold text-on-surface">Custom Silk Blouse with Handwork</h3>
+                  </div>
+                  <span className="px-2 py-0.5 rounded-full bg-error-container text-error text-[11px] font-bold animate-pulse">15m left</span>
+                </div>
+                <div className="flex items-center justify-between p-2 bg-surface-container-low rounded-lg text-xs">
+                  <div>
+                    <span className="font-bold block">Kavita Rathod</span>
+                    <span className="text-on-surface-variant">Mundra GIDC · 1.8 km</span>
+                  </div>
+                  <span className="text-sm font-bold text-primary">₹1,450</span>
+                </div>
+                <div className="flex gap-2">
+                  <button onClick={() => navigate('/batch-details')} className="flex-1 h-10 rounded-xl bg-primary text-on-primary text-xs font-semibold flex items-center justify-center gap-1">
+                    <span className="material-symbols-outlined text-[18px]">person_add</span>
+                    <span>Assign Seller (3 Ready)</span>
+                  </button>
+                  <a href="tel:9876543210" className="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-primary">
+                    <span className="material-symbols-outlined text-[18px]">phone</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Item 2 */}
+              <div className="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm space-y-2.5 border-l-4 border-secondary">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <span className="text-[11px] text-on-surface-variant font-semibold">#REQ-8819 · Alteration</span>
+                    <h3 className="text-sm font-bold text-on-surface">Wedding Chaniya Choli (4 Pcs)</h3>
+                  </div>
+                  <span className="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[11px] font-bold">2h left</span>
+                </div>
+                <div className="flex items-center justify-between p-2 bg-surface-container-low rounded-lg text-xs">
+                  <div>
+                    <span className="font-bold block">Meena Solanki</span>
+                    <span className="text-on-surface-variant">Anjar Market · 4.2 km</span>
+                  </div>
+                  <span className="text-sm font-bold text-primary">₹2,800</span>
+                </div>
+                <button onClick={() => navigate('/approval-detail')} className="w-full h-10 rounded-xl bg-surface-container-high text-primary text-xs font-semibold">
+                  Inspect & Assign
+                </button>
+              </div>
+            </div>
+          </main>
+          <AppNav />
+        </div>
+      );
+    }
+
+    // SCREEN 5: Batch Details / Match Candidate
+    function BatchDetailsScreen() {
+      const navigate = useNavigate();
+      const { showToast, playVoice } = React.useContext(GlobalContext);
+      const [selectedCandidate, setSelectedCandidate] = useState('Radhika');
+
+      const handleAssign = () => {
+        showToast(`Dispatched to ${selectedCandidate} Ben! SMS Sent.`, 'task_alt');
+        setTimeout(() => navigate('/requests'), 1000);
+      };
+
+      return (
+        <div className="flex flex-col min-h-screen bg-surface">
+          <AppHeader title="Request #REQ-8842" backPath="/requests" isCompact />
+          <main className="flex-1 w-full px-4 pt-20 pb-safe space-y-4 max-w-lg mx-auto">
+            {/* Buyer Summary */}
+            <div className="bg-surface-container-lowest rounded-xl p-4 shadow-sm space-y-3">
+              <div className="flex items-start justify-between">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center font-bold text-primary">KR</div>
+                  <div>
+                    <h2 className="text-sm font-bold text-on-surface">Kavita Rathod</h2>
+                    <p className="text-xs text-on-surface-variant">Near Jain Temple, Mundra (1.8 km)</p>
+                  </div>
+                </div>
+                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-error-container text-error">15m left</span>
+              </div>
+              <div className="p-2.5 bg-surface-container-low rounded-lg text-xs flex justify-between">
+                <div>
+                  <span className="text-on-surface-variant block">Due Date</span>
+                  <span className="font-bold">18 Oct 2024</span>
+                </div>
+                <div className="text-right">
+                  <span className="text-on-surface-variant block">Budget (Escrow)</span>
+                  <span className="font-bold text-primary text-sm">₹1,450</span>
+                </div>
+              </div>
+              <button
+                onClick={() => playVoice('ખાસ માંગણી: લાલ સિલ્ક પર જરી દોરાનું ભરતકામ અને બોટ નેક કટિંગ જોઈએ છે.')}
+                className="w-full h-10 rounded-lg bg-surface-container-high flex items-center justify-center gap-2 text-xs font-semibold text-primary"
+              >
+                <span className="material-symbols-outlined text-[18px]">volume_up</span>
+                <span>Play Buyer Voice Note (Gujarati)</span>
+              </button>
+            </div>
+
+            {/* Candidates */}
+            <div className="space-y-2">
+              <span className="text-xs font-bold text-on-surface">Recommended Artisans</span>
+              {[
+                { id: 'Radhika', name: 'Radhika Ben Vankar', dist: '1.2 km', rate: '96%', active: '1 Active', tag: 'Best Match' },
+                { id: 'Hansa', name: 'Hansa Jadeja', dist: '2.1 km', rate: '89%', active: '0 Active (Free)', tag: 'Fast' },
+                { id: 'Leela', name: 'Leela Solanki', dist: '3.4 km', rate: '75%', active: '3 Active (Busy)', tag: 'High Load' },
+              ].map((c) => (
+                <div
+                  key={c.id}
+                  onClick={() => setSelectedCandidate(c.id)}
+                  className={`p-3.5 rounded-xl bg-surface-container-lowest shadow-sm cursor-pointer transition-all border-2 ${
+                    selectedCandidate === c.id ? 'border-primary' : 'border-transparent'
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <input type="radio" checked={selectedCandidate === c.id} readOnly className="accent-primary" />
+                      <span className="text-xs font-bold text-on-surface">{c.name}</span>
+                    </div>
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-surface-container text-primary">{c.tag}</span>
+                  </div>
+                  <div className="flex gap-3 text-[11px] text-on-surface-variant mt-1.5 pl-6">
+                    <span>{c.dist} away</span>
+                    <span>·</span>
+                    <span>{c.rate} Acceptance</span>
+                    <span>·</span>
+                    <span className="text-secondary font-semibold">{c.active}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Bottom button */}
+            <div className="pt-2 pb-8">
+              <button
+                onClick={handleAssign}
+                className="w-full min-h-[50px] rounded-xl bg-primary text-on-primary font-bold text-sm shadow-md active:scale-98 flex items-center justify-center gap-2"
+              >
+                <span className="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+                <span>Assign to {selectedCandidate} Ben</span>
+              </button>
+            </div>
+          </main>
+        </div>
+      );
+    }
+
+    // SCREEN 6: Escalations & Emergency SOS
+    function EscalationsScreen() {
+      const navigate = useNavigate();
+      const { showToast } = React.useContext(GlobalContext);
+      const [handled, setHandled] = useState(false);
+
+      return (
+        <div className="flex flex-col min-h-screen bg-surface">
+          <AppHeader title="કટોકટી અને વિવાદો Escalations" backPath="/" isCompact />
+          <main className="flex-1 w-full px-4 pt-20 pb-safe space-y-4 max-w-lg mx-auto">
+            {/* SOS Hero Card */}
+            <div className="rounded-xl bg-error-container/40 p-4 shadow-lg border-2 border-error/30 space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="w-9 h-9 rounded-full bg-error text-on-error flex items-center justify-center animate-pulse">
+                    <span className="material-symbols-outlined text-[20px]">emergency</span>
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-bold text-error uppercase">Active Emergency SOS</span>
+                    <h2 className="text-sm font-bold text-on-surface">Ramesh Solanki (Delivery Van)</h2>
+                  </div>
+                </div>
+                <span className="text-xs text-on-error-container font-bold">2m ago</span>
+              </div>
+              <div className="p-2.5 rounded-lg bg-surface-container-lowest text-xs">
+                <span className="font-bold text-error block">Reported:</span>
+                “Vehicle breakdown with ₹8,500 cash in hand near Mundra Bypass.”
+              </div>
+              <div className="flex gap-2">
+                <a href="tel:9876541100" className="flex-1 h-10 rounded-lg bg-surface-container-lowest text-error text-xs font-bold flex items-center justify-center gap-1 shadow-sm">
+                  <span className="material-symbols-outlined text-[16px]">call</span>
+                  <span>Call Family</span>
+                </a>
+                <button
+                  onClick={() => {
+                    setHandled(true);
+                    showToast('You are registered as the active responder.', 'verified_user');
+                  }}
+                  className={`flex-1 h-10 rounded-lg text-xs font-bold text-on-error flex items-center justify-center gap-1 shadow-sm ${
+                    handled ? 'bg-tertiary-container' : 'bg-error'
+                  }`}
+                >
+                  <span className="material-symbols-outlined text-[16px]">{handled ? 'check' : 'shield'}</span>
+                  <span>{handled ? 'Handling' : 'I am Handling'}</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Dispute Cards */}
+            <div className="space-y-3">
+              <span className="text-xs font-bold text-on-surface px-1">Active Customer Disputes</span>
+              <div className="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm space-y-2 border-l-4 border-secondary">
+                <div className="flex justify-between items-start">
+                  <div>
+                    <span className="text-xs font-bold text-secondary uppercase">Dispute #DIS-309</span>
+                    <h3 className="text-sm font-bold text-on-surface">Fitting Mismatch on Chaniya Choli</h3>
+                  </div>
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-error-container text-error">4h Overdue</span>
+                </div>
+                <p className="text-xs text-on-surface-variant">
+                  Buyer Priya Shah reports blouse length is 3 inches shorter than ordered. ₹1,250 escrow locked.
+                </p>
+                <div className="flex gap-2 pt-1">
+                  <button onClick={() => showToast('Dispute mediation call scheduled.')} className="flex-1 h-10 rounded-lg bg-primary text-on-primary text-xs font-semibold">
+                    Mediate Dispute
+                  </button>
+                  <a href="tel:9876543210" className="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+                    <span className="material-symbols-outlined text-[18px]">phone</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+      );
+    }
+
+    // SCREEN 7: Sellers Directory & High Risk
+    function SellersScreen() {
+      const navigate = useNavigate();
+      const { showToast } = React.useContext(GlobalContext);
+
+      return (
+        <div className="flex flex-col min-h-screen bg-surface">
+          <AppHeader title="કારીગરો Sellers (41)" />
+          <main className="flex-1 w-full px-4 pt-32 pb-24 space-y-4 max-w-lg mx-auto">
+            {/* Summary strip */}
+            <div className="grid grid-cols-3 gap-2">
+              <div className="bg-surface-container-lowest p-2.5 rounded-xl shadow-sm text-center">
+                <span className="text-xs text-on-surface-variant block">Active</span>
+                <span className="text-lg font-bold text-primary">41</span>
+              </div>
+              <div className="bg-surface-container-lowest p-2.5 rounded-xl shadow-sm text-center">
+                <span className="text-xs text-on-surface-variant block">Avg SLA</span>
+                <span className="text-lg font-bold text-tertiary">92%</span>
+              </div>
+              <div className="bg-secondary-fixed p-2.5 rounded-xl shadow-sm text-center text-on-secondary-fixed">
+                <span className="text-xs font-semibold block">Needs Help</span>
+                <span className="text-lg font-bold">3</span>
+              </div>
+            </div>
+
+            {/* High Risk Focus */}
+            <div className="bg-surface-container-lowest rounded-xl p-4 shadow-sm border-t-4 border-error space-y-3">
+              <div className="flex items-start justify-between">
+                <div className="flex items-center gap-2.5">
+                  <img
+                    className="w-12 h-12 rounded-full object-cover shadow-sm"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3yV7kZR_bibKe4v-yUtG-Z3UVpwOit67SOq98bI0bWrrolXR4zIQbnJK3gDRq2hUWHwfaiIxgtdNzrhuT2137FVRwaDoux22uJDM4Qz25ulQR5Tcd7Xn7tPO_7X9zAt87emOPWSRmxfyAIW3-0nQhQOgs0HNBPsHkc3s8pF5HrUjPD-K9TagT8wW_XKLQvZdCxEGUY7Hdod-FcB6n9GioqlMw6r-We7zJ3dFVcSdY23DHY8_iLjUv"
+                    alt="Jyoti"
+                  />
+                  <div>
+                    <h2 className="text-sm font-bold text-on-surface">Jyoti Rathod</h2>
+                    <p className="text-xs text-on-surface-variant">Mundra Ward 2 · #SEL-1092</p>
+                  </div>
+                </div>
+                <span className="px-2 py-0.5 rounded-full bg-error-container text-error text-xs font-bold">High Risk</span>
+              </div>
+
+              <div className="p-2 rounded-lg bg-error-container/40 text-xs text-on-error-container">
+                ⚠️ 2 Penalty Points · Repeated late deliveries & buyer complaints.
+              </div>
+
+              <div className="grid grid-cols-3 gap-2 text-center text-xs">
+                <div className="bg-surface-container-low p-2 rounded-lg">
+                  <span className="text-on-surface-variant block">Acceptance</span>
+                  <span className="text-sm font-bold text-error">58%</span>
+                </div>
+                <div className="bg-surface-container-low p-2 rounded-lg">
+                  <span className="text-on-surface-variant block">Rating</span>
+                  <span className="text-sm font-bold text-error">3.4⭐</span>
+                </div>
+                <div className="bg-surface-container-low p-2 rounded-lg">
+                  <span className="text-on-surface-variant block">Complaints</span>
+                  <span className="text-sm font-bold text-error">4 Open</span>
+                </div>
+              </div>
+
+              <div className="flex gap-2 pt-1">
+                <button onClick={() => showToast('Mentorship session assigned to Jyotiben.')} className="flex-1 h-10 rounded-xl bg-surface-container-high text-primary text-xs font-semibold">
+                  Assign Mentor
+                </button>
+                <button onClick={() => showToast('Suspension recommendation logged to Admin.', 'warning')} className="flex-1 h-10 rounded-xl bg-error text-on-error text-xs font-semibold">
+                  Recommend Hold
+                </button>
+              </div>
+            </div>
+
+            {/* Other Artisans */}
+            <div className="space-y-2">
+              <span className="text-xs font-bold text-on-surface">Exemplary Performers</span>
+              <div className="p-3 bg-surface-container-lowest rounded-xl flex items-center justify-between shadow-sm">
+                <div className="flex items-center gap-2">
+                  <div className="w-9 h-9 rounded-full bg-tertiary-fixed text-tertiary flex items-center justify-center font-bold text-xs">SP</div>
+                  <div>
+                    <span className="text-xs font-bold block">Sunita Patel</span>
+                    <span className="text-[11px] text-on-surface-variant">Mundra · 100% on-time · 4.9⭐</span>
+                  </div>
+                </div>
+                <span className="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">Top Seller</span>
+              </div>
+            </div>
+          </main>
+          <AppNav />
+        </div>
+      );
+    }
+
+    // SCREEN 8: Sub-Leaders Directory
+    function SubLeadersScreen() {
+      const navigate = useNavigate();
+      const { showToast } = React.useContext(GlobalContext);
+
+      return (
+        <div className="flex flex-col min-h-screen bg-surface">
+          <AppHeader title="જૂથ મુખી ડિરેક્ટરી" backPath="/" isCompact />
+          <main className="flex-1 w-full px-4 pt-20 pb-safe space-y-4 max-w-lg mx-auto">
+            <div className="bg-surface-container-low p-3.5 rounded-xl shadow-sm space-y-2">
+              <div className="flex justify-between items-center">
+                <span className="text-xs font-bold text-primary uppercase">Leadership Governance</span>
+                <span className="text-xs font-bold bg-primary text-on-primary px-2 py-0.5 rounded-full">6 Clusters</span>
+              </div>
+              <p className="text-xs text-on-surface-variant">Primary & Backup coordinators managing 41 artisan sisters across Mundra, Anjar, and Mandvi.</p>
+            </div>
+
+            {/* List */}
+            <div className="space-y-3">
+              {/* Cluster A */}
+              <div className="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm space-y-2.5">
+                <div className="flex justify-between items-center">
+                  <h3 className="text-sm font-bold text-on-surface">Mundra Area (Cluster A)</h3>
+                  <span className="text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">Full Coverage</span>
+                </div>
+                <div className="p-2.5 bg-surface-container-low rounded-lg text-xs space-y-1">
+                  <div className="flex justify-between">
+                    <span className="font-bold">Primary: Savitaben Patel</span>
+                    <span className="text-primary font-semibold">98% SLA</span>
+                  </div>
+                  <span className="text-on-surface-variant block">42 Artisans assigned · Active</span>
+                </div>
+              </div>
+
+              {/* Cluster B */}
+              <div className="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm space-y-2.5 border-l-4 border-error">
+                <div className="flex justify-between items-center">
+                  <h3 className="text-sm font-bold text-on-surface">Anjar Craft Hub</h3>
+                  <span className="text-[11px] font-bold text-error bg-error-container px-2 py-0.5 rounded-full">Coverage Risk</span>
+                </div>
+                <p className="text-xs text-on-surface-variant">Primary Lilaben Vankar is active, but backup coordinator position is vacant.</p>
+                <button
+                  onClick={() => navigate('/nominate-subleader')}
+                  className="w-full h-10 rounded-xl bg-secondary text-on-secondary text-xs font-semibold flex items-center justify-center gap-1 shadow-sm"
+                >
+                  <span className="material-symbols-outlined text-[16px]">person_add</span>
+                  <span>Nominate Backup for Anjar</span>
+                </button>
+              </div>
+            </div>
+          </main>
+        </div>
+      );
+    }
+
+    // SCREEN 9: Nominate Sub-Leader
+    function NominateSubLeaderScreen() {
+      const navigate = useNavigate();
+      const { showToast } = React.useContext(GlobalContext);
+
+      const handleNominate = (e) => {
+        e.preventDefault();
+        showToast('Nomination invitation dispatched via SMS & App notification.');
+        navigate('/sub-leaders');
+      };
+
+      return (
+        <div className="flex flex-col min-h-screen bg-surface">
+          <AppHeader title="Nominate Sub-leader" backPath="/sub-leaders" isCompact />
+          <main className="flex-1 w-full px-4 pt-20 pb-safe space-y-4 max-w-lg mx-auto">
+            <form onSubmit={handleNominate} className="space-y-4">
+              <div className="bg-surface-container-lowest p-4 rounded-xl shadow-sm space-y-3">
+                <h2 className="text-sm font-bold text-on-surface">Select Artisan for Leadership</h2>
+                <div>
+                  <label className="text-xs text-on-surface-variant block mb-1">Search Candidate</label>
+                  <input
+                    type="text"
+                    defaultValue="Kavitaben Maheshwari (#SAH-8821)"
+                    className="w-full h-11 px-3 bg-surface-container-low rounded-xl text-xs text-on-surface"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs text-on-surface-variant block mb-1">Target Operational Area</label>
+                  <select className="w-full h-11 px-3 bg-surface-container-low rounded-xl text-xs text-on-surface">
+                    <option>Anjar Craft Hub (Coverage Risk)</option>
+                    <option>Mundra Craft Cluster</option>
+                    <option>Mandvi Coastal Artisans</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="text-xs text-on-surface-variant block mb-1">Recommendation Note</label>
+                  <textarea
+                    rows="3"
+                    defaultValue="Demonstrated exceptional peer guidance during the festival rush; highly respected by all artisans."
+                    className="w-full p-2.5 bg-surface-container-low rounded-xl text-xs text-on-surface"
+                  ></textarea>
+                </div>
+              </div>
+              <button
+                type="submit"
+                className="w-full h-12 rounded-xl bg-primary text-on-primary text-sm font-bold shadow-md flex items-center justify-center gap-2"
+              >
+                <span className="material-symbols-outlined text-[20px]">send</span>
+                <span>Send Nomination Invitation</span>
+              </button>
+            </form>
+          </main>
+        </div>
+      );
+    }
+
+    // SCREEN 10: Regional Coverage & Demand
+    function CoverageScreen() {
+      const navigate = useNavigate();
+      const { showToast } = React.useContext(GlobalContext);
+
+      return (
+        <div className="flex flex-col min-h-screen bg-surface">
+          <AppHeader title="ક્લસ્ટર કવરેજ Coverage" backPath="/" isCompact />
+          <main className="flex-1 w-full px-4 pt-20 pb-safe space-y-4 max-w-lg mx-auto">
+            <div className="bg-surface-container-low p-3.5 rounded-xl shadow-sm flex items-center justify-between">
+              <div>
+                <span className="text-xs text-on-surface-variant block">Critical Cluster Need</span>
+                <span className="text-base font-bold text-on-surface">2 Hubs Under 60%</span>
+              </div>
+              <span className="px-2 py-0.5 rounded-full bg-error-container text-error text-xs font-bold">₹74,200 At Risk</span>
+            </div>
+
+            {/* Matrix */}
+            <div className="bg-surface-container-lowest p-3.5 rounded-xl shadow-sm space-y-2">
+              <span className="text-xs font-bold text-on-surface">Cluster Fulfillment Matrix</span>
+              <div className="grid grid-cols-4 gap-1.5 text-center text-xs">
+                <div className="p-2 bg-emerald-100 text-emerald-900 rounded-lg font-bold">
+                  <span>Mundra</span>
+                  <span className="block text-[10px]">92%</span>
+                </div>
+                <div className="p-2 bg-red-100 text-red-900 rounded-lg font-bold animate-pulse">
+                  <span>Anjar</span>
+                  <span className="block text-[10px]">42%</span>
+                </div>
+                <div className="p-2 bg-red-100 text-red-900 rounded-lg font-bold">
+                  <span>Mandvi</span>
+                  <span className="block text-[10px]">31%</span>
+                </div>
+                <div className="p-2 bg-emerald-100 text-emerald-900 rounded-lg font-bold">
+                  <span>Bhuj</span>
+                  <span className="block text-[10px]">110%</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Gap Action Card */}
+            <div className="bg-surface-container-lowest p-3.5 rounded-xl shadow-sm space-y-2 border-l-4 border-error">
+              <div className="flex justify-between">
+                <span className="text-xs font-bold text-error">Anjar Handloom Stitching Shortage</span>
+                <span className="text-xs font-semibold">142 Lost Searches</span>
+              </div>
+              <p className="text-xs text-on-surface-variant">Requires ~8 additional tailors to fulfill current festive kurtis requests.</p>
+              <button
+                onClick={() => showToast('Artisan recruitment notification sent to Anjar community radio.')}
+                className="w-full h-10 rounded-xl bg-primary text-on-primary text-xs font-bold"
+              >
+                Broadcast "Invite Sellers" to Anjar
+              </button>
+            </div>
+          </main>
+        </div>
+      );
+    }
+
+    // SCREEN 11: Moderation & Trust
+    function ModerationScreen() {
+      const navigate = useNavigate();
+      const { showToast } = React.useContext(GlobalContext);
+
+      return (
+        <div className="flex flex-col min-h-screen bg-surface">
+          <AppHeader title="વિશ્વાસ અને મોડરેશન" backPath="/" isCompact />
+          <main className="flex-1 w-full px-4 pt-20 pb-safe space-y-4 max-w-lg mx-auto">
+            {/* Conflict of Interest Rule */}
+            <div className="bg-secondary-fixed text-on-secondary-fixed p-3 rounded-xl shadow-sm flex items-start gap-2.5 text-xs">
+              <span className="material-symbols-outlined text-[20px] shrink-0">shield</span>
+              <p>Reports regarding your own household workshop are locked and routed to Admin Kavita Rao to ensure impartiality.</p>
+            </div>
+
+            {/* Case 1 */}
+            <div className="bg-surface-container-lowest p-3.5 rounded-xl shadow-sm space-y-2.5">
+              <div className="flex justify-between items-center">
+                <span className="text-xs font-bold px-2 py-0.5 rounded bg-error-container text-error">Slander Review</span>
+                <span className="text-[11px] text-on-surface-variant">25m ago</span>
+              </div>
+              <p className="text-xs text-on-surface italic bg-surface-container-low p-2 rounded">
+                “Fabric quality is fake and cheap plastic! Complete cheat.”
+              </p>
+              <div className="flex items-center justify-between text-xs text-on-surface-variant">
+                <span>Shantaben Patel's Dupatta</span>
+                <span className="text-emerald-700 font-semibold">Handloom Certified #402</span>
+              </div>
+              <div className="grid grid-cols-2 gap-2 pt-1">
+                <button onClick={() => showToast('Review retained publicly.')} className="h-10 rounded-lg bg-surface-container text-xs font-semibold">
+                  Keep Review
+                </button>
+                <button onClick={() => showToast('Review hidden for material audit.', 'visibility_off')} className="h-10 rounded-lg bg-secondary-container text-on-secondary-container text-xs font-semibold">
+                  Hide with Reason
+                </button>
+              </div>
+            </div>
+
+            {/* Case 2 */}
+            <div className="bg-surface-container-lowest p-3.5 rounded-xl shadow-sm space-y-2.5">
+              <div className="flex justify-between items-center">
+                <span className="text-xs font-bold px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container">Counterfeit Mill Print</span>
+                <span className="text-[11px] text-on-surface-variant">1h ago</span>
+              </div>
+              <p className="text-xs text-on-surface">Listing claims hand embroidery for ₹250 (Industry baseline is ₹850+).</p>
+              <button onClick={() => showToast('Takedown recommendation submitted to central desk.')} className="w-full h-10 rounded-lg bg-primary text-on-primary text-xs font-bold">
+                Recommend Immediate Takedown
+              </button>
+            </div>
+          </main>
+        </div>
+      );
+    }
+
+    // SCREEN 12: Cash Ledger & Reconciliation
+    function LedgerScreen() {
+      const navigate = useNavigate();
+      const { showToast } = React.useContext(GlobalContext);
+      const [deposited, setDeposited] = useState(false);
+
+      return (
+        <div className="flex flex-col min-h-screen bg-surface">
+          <AppHeader title="રોકડ મેળ Cash Ledger" backPath="/" isCompact />
+          <main className="flex-1 w-full px-4 pt-20 pb-safe space-y-4 max-w-lg mx-auto">
+            {/* Balance Card */}
+            <div className="bg-surface-container-lowest p-4 rounded-xl shadow-sm space-y-3">
+              <div className="flex justify-between items-start">
+                <div>
+                  <span className="text-xs text-on-surface-variant">Vault Cash in Custody</span>
+                  <p className="text-2xl font-bold text-primary">₹11,200</p>
+                </div>
+                <span className="text-xs font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">RBI Rule Safe</span>
+              </div>
+              <div className="grid grid-cols-2 gap-2 text-xs">
+                <div className="p-2 bg-surface-container-low rounded-lg">
+                  <span className="text-on-surface-variant block">Total COD</span>
+                  <span className="font-bold">₹18,450 (14 pcs)</span>
+                </div>
+                <div className="p-2 bg-surface-container-low rounded-lg">
+                  <span className="text-on-surface-variant block">Pending On Road</span>
+                  <span className="font-bold text-secondary">₹7,250 (2 agents)</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Agent Handshake List */}
+            <div className="space-y-2.5">
+              <span className="text-xs font-bold text-on-surface px-1">Agent Field Handshakes</span>
+              
+              <div className="p-3 bg-surface-container-lowest rounded-xl shadow-sm flex items-center justify-between">
+                <div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-bold text-on-surface">Meena Patel (D-02)</span>
+                    <span className="text-[10px] bg-secondary-fixed text-on-secondary-fixed px-1.5 py-0.2 rounded font-bold">At Desk</span>
+                  </div>
+                  <span className="text-xs font-bold text-primary mt-0.5 block">₹6,350 to handover</span>
+                </div>
+                <button
+                  onClick={() => {
+                    setDeposited(true);
+                    showToast('₹6,350 accepted and added to safe ledger.');
+                  }}
+                  className="h-9 px-3 rounded-lg bg-primary text-on-primary text-xs font-bold"
+                >
+                  Accept Cash
+                </button>
+              </div>
+
+              <div className="p-3 bg-surface-container-lowest rounded-xl shadow-sm flex items-center justify-between">
+                <div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-bold text-on-surface">Radha Ben (D-04)</span>
+                    <span className="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.2 rounded font-bold">Handed Over</span>
+                  </div>
+                  <span className="text-xs text-on-surface-variant mt-0.5 block">₹4,850 · Slip #SL-9941</span>
+                </div>
+                <span className="material-symbols-outlined text-emerald-600">check_circle</span>
+              </div>
+            </div>
+
+            {/* Bank Deposit Action */}
+            <div className="p-4 bg-surface-container-high rounded-xl space-y-2">
+              <div className="flex justify-between items-center text-xs">
+                <span className="font-bold text-on-surface">State Bank of India · Mundra</span>
+                <span className="text-primary font-bold">Ready: ₹11,200</span>
+              </div>
+              <button
+                onClick={() => showToast('Camera activated for SBI challan scan...')}
+                className="w-full h-11 rounded-xl bg-secondary text-on-secondary text-xs font-bold flex items-center justify-center gap-1 shadow-sm"
+              >
+                <span className="material-symbols-outlined text-[18px]">photo_camera</span>
+                <span>Upload SBI Deposit Slip</span>
+              </button>
+            </div>
+          </main>
+        </div>
+      );
+    }
+
+    // SCREEN 13: More & Settings Hub
+    function MoreScreen() {
+      const navigate = useNavigate();
+      const { onDuty, setOnDuty, showToast, lang, setLang } = React.useContext(GlobalContext);
+
+      return (
+        <div className="flex flex-col min-h-screen bg-surface">
+          <AppHeader title="પ્રોફાઇલ & સેટિંગ્સ More" />
+          <main className="flex-1 w-full px-4 pt-32 pb-24 space-y-4 max-w-lg mx-auto">
+            {/* Profile Card */}
+            <div className="bg-surface-container-lowest rounded-xl p-4 shadow-sm flex items-center gap-3">
+              <img
+                className="w-14 h-14 rounded-full object-cover shrink-0"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuACatSg3wF-PqoVePhKTpiWmmeYIN5sRdUolElboWZdOeCxREWkru1j4gD_gbsNWI8qRuvP9D_pTt1VKiD3rojommlZBhDV4bRB71QqIgC89oAxadsuulkOYMvEpmZVc9mkX8HjsI3189oYO3f_dq-F8kY9kbC2Ur-JNrx-MxeOACqf_dJ17oSrnR7Pl5kFzQifzI055LBL7hpatqXeGSwEqcdPjq13fsp2xfNEbRevOU4JMFO4HVj9"
+                alt="Kasturbaben"
+              />
+              <div className="flex-1 min-w-0">
+                <h2 className="text-sm font-bold text-on-surface">Kasturba Ben</h2>
+                <p className="text-xs text-on-surface-variant">Master Leader · Mundra, Anjar</p>
+                <span className="text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full inline-block mt-1">Trust Score: 99.4%</span>
+              </div>
+            </div>
+
+            {/* Quick Links Menu */}
+            <div className="bg-surface-container-lowest rounded-xl shadow-sm divide-y divide-surface-container overflow-hidden text-xs">
+              <button onClick={() => navigate('/sub-leaders')} className="w-full p-3.5 flex items-center justify-between text-left active:bg-surface-container">
+                <div className="flex items-center gap-2.5">
+                  <span className="material-symbols-outlined text-primary text-[20px]">groups</span>
+                  <span className="font-semibold text-on-surface">Sub-leader Directory (જૂથ મુખીઓ)</span>
+                </div>
+                <span className="material-symbols-outlined text-on-surface-variant text-[18px]">chevron_right</span>
+              </button>
+              <button onClick={() => navigate('/coverage')} className="w-full p-3.5 flex items-center justify-between text-left active:bg-surface-container">
+                <div className="flex items-center gap-2.5">
+                  <span className="material-symbols-outlined text-secondary text-[20px]">map</span>
+                  <span className="font-semibold text-on-surface">Regional Coverage & Deficits</span>
+                </div>
+                <span className="material-symbols-outlined text-on-surface-variant text-[18px]">chevron_right</span>
+              </button>
+              <button onClick={() => navigate('/moderation')} className="w-full p-3.5 flex items-center justify-between text-left active:bg-surface-container">
+                <div className="flex items-center gap-2.5">
+                  <span className="material-symbols-outlined text-tertiary-container text-[20px]">fact_check</span>
+                  <span className="font-semibold text-on-surface">Moderation & Slander Cases</span>
+                </div>
+                <span className="material-symbols-outlined text-on-surface-variant text-[18px]">chevron_right</span>
+              </button>
+              <button onClick={() => navigate('/ledger')} className="w-full p-3.5 flex items-center justify-between text-left active:bg-surface-container">
+                <div className="flex items-center gap-2.5">
+                  <span className="material-symbols-outlined text-primary text-[20px]">account_balance_wallet</span>
+                  <span className="font-semibold text-on-surface">Cash Reconciliation Ledger</span>
+                </div>
+                <span className="material-symbols-outlined text-on-surface-variant text-[18px]">chevron_right</span>
+              </button>
+              <button onClick={() => navigate('/escalations')} className="w-full p-3.5 flex items-center justify-between text-left active:bg-surface-container">
+                <div className="flex items-center gap-2.5">
+                  <span className="material-symbols-outlined text-error text-[20px]">emergency</span>
+                  <span className="font-semibold text-error">Emergency SOS & Disputes</span>
+                </div>
+                <span className="material-symbols-outlined text-on-surface-variant text-[18px]">chevron_right</span>
+              </button>
+              <a href={`${MARKET_INSIGHTS_HTML}?route=/insights`} className="w-full p-3.5 flex items-center justify-between text-left active:bg-surface-container">
+                <div className="flex items-center gap-2.5">
+                  <span className="material-symbols-outlined text-secondary text-[20px]">insights</span>
+                  <span className="font-semibold text-on-surface">Market Demand Insights</span>
+                </div>
+                <span className="material-symbols-outlined text-on-surface-variant text-[18px]">chevron_right</span>
+              </a>
+              <a href={`${ECOSYSTEM_HTML}?route=/workspace-switch`} className="w-full p-3.5 flex items-center justify-between text-left active:bg-surface-container">
+                <div className="flex items-center gap-2.5">
+                  <span className="material-symbols-outlined text-tertiary text-[20px]">swap_horiz</span>
+                  <span className="font-semibold text-on-surface">Switch Workspace (Seller / Delivery / Leader)</span>
+                </div>
+                <span className="material-symbols-outlined text-on-surface-variant text-[18px]">chevron_right</span>
+              </a>
+            </div>
+
+            {/* Helpline Card */}
+            <div className="p-3.5 rounded-xl bg-primary-container text-on-primary flex items-center justify-between">
+              <div>
+                <span className="text-xs block opacity-80">24/7 Co-op Helpline</span>
+                <span className="text-sm font-bold">1800-202-SAHELI</span>
+              </div>
+              <a href="tel:1800202724354" className="h-9 px-3 rounded-lg bg-surface-container-lowest text-primary text-xs font-bold flex items-center gap-1 shadow-sm">
+                <span className="material-symbols-outlined text-[16px]">call</span>
+                <span>Call</span>
+              </a>
+            </div>
+
+            <button
+              onClick={() => showToast('સુરક્ષિત રીતે લૉગઆઉટ કરાયું.')}
+              className="w-full h-11 rounded-xl bg-error-container text-on-error-container text-xs font-bold flex items-center justify-center gap-1"
+            >
+              <span className="material-symbols-outlined text-[18px]">logout</span>
+              <span>Log Out of Leader Device</span>
+            </button>
+          </main>
+          <AppNav />
+        </div>
+      );
+    }
+
+    // MAIN ROUTER CONTAINER
+    function App() {
+      return (
+        <MemoryRouter initialEntries={[getInitialRoute('/')]}>
+          <GlobalProvider>
+            <div className="w-full min-h-screen flex flex-col bg-surface text-on-surface">
+              <Routes>
+                <Route path="/" element={<HomeScreen />} />
+                <Route path="/approvals" element={<ApprovalsScreen />} />
+                <Route path="/consignment-verify" element={<ConsignmentVerifyScreen />} />
+                <Route path="/requests" element={<RequestsScreen />} />
+                <Route path="/batch-details" element={<BatchDetailsScreen />} />
+                <Route path="/approval-detail" element={<BatchDetailsScreen />} />
+                <Route path="/escalations" element={<EscalationsScreen />} />
+                <Route path="/sellers" element={<SellersScreen />} />
+                <Route path="/sub-leaders" element={<SubLeadersScreen />} />
+                <Route path="/nominate-subleader" element={<NominateSubLeaderScreen />} />
+                <Route path="/coverage" element={<CoverageScreen />} />
+                <Route path="/moderation" element={<ModerationScreen />} />
+                <Route path="/ledger" element={<LedgerScreen />} />
+                <Route path="/more" element={<MoreScreen />} />
+                {/* Fallback */}
+                <Route path="*" element={<HomeScreen />} />
+              </Routes>
+            </div>
+          </GlobalProvider>
+        </MemoryRouter>
+      );
+    }
+
+    // Mount to Root
+    const container = document.getElementById('root');
+    const root = createRoot(container);
+    root.render(<App />);
+  </script>
+</body>
+</html>

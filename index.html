@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Saheli UI Prototype Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f1ea;
+      --ink: #2b2230;
+      --muted: #5c5263;
+      --accent: #710d52;
+      --accent-soft: #ffd8ea;
+      --panel: rgba(255, 252, 248, 0.88);
+      --line: rgba(43, 34, 48, 0.1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, #ffd8ea 0%, transparent 55%),
+        radial-gradient(900px 500px at 100% 0%, #fdb24455 0%, transparent 45%),
+        linear-gradient(160deg, #f7f1ea 0%, #efe6dc 55%, #e8ddd2 100%);
+    }
+    main {
+      width: min(980px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 3.5rem 0 4rem;
+    }
+    .hero h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.1;
+      margin: 0 0 0.75rem;
+      color: var(--accent);
+    }
+    .hero p {
+      margin: 0;
+      max-width: 42rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 2.25rem;
+    }
+    section {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      padding: 1.15rem 1.2rem 1.25rem;
+      backdrop-filter: blur(8px);
+    }
+    section h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1.15rem;
+      font-family: Fraunces, Georgia, serif;
+    }
+    .type {
+      margin: 0 0 0.9rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.45rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.35;
+    }
+    a:hover { text-decoration: underline; }
+    footer {
+      margin-top: 2rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="hero">
+      <div class="badge">Naari Shakti · Adani Foundation</div>
+      <h1>Saheli</h1>
+      <p>
+        Free hosted UI prototype hub for all four platforms.
+        Open a screen set below — navigation stays within mobile apps or web panels.
+      </p>
+    </div>
+
+    <div class="grid">
+      <section>
+        <h2>1. Buyer Platform</h2>
+        <p class="type">Web · Buyer marketplace &amp; account</p>
+        <ul>
+          <li><a href="./1.%20Shaheli%20Buyer%20Platform/0saheli_naari_shakti_platform.html">Marketplace (browse, cart, checkout)</a></li>
+          <li><a href="./1.%20Shaheli%20Buyer%20Platform/1saheli_rural_women_artisan_marketplace_collective.html">Account (orders, support, profile)</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>2. Common Seller App</h2>
+        <p class="type">Mobile · Seller / multi-role shell</p>
+        <ul>
+          <li><a href="./2%20Saheli%20Mobile%20App.%20CommonSeller/0saheli_rural_artisan_cooperative_ecosystem.html">Cooperative ecosystem &amp; workspace switch</a></li>
+          <li><a href="./2%20Saheli%20Mobile%20App.%20CommonSeller/1saheli_artisan_desk.html">Artisan desk (orders &amp; listings)</a></li>
+          <li><a href="./2%20Saheli%20Mobile%20App.%20CommonSeller/2sakhi_artisan_portal.html">Sakhi portal (earnings &amp; settings)</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. Delivery &amp; Leader</h2>
+        <p class="type">Mobile · Delivery, leader, marketplace</p>
+        <ul>
+          <li><a href="./3.%20Saheli%20Delivery%20Leader%201-26/0%20Saheli%20Delivery%20Partner%20Portal.html">Delivery Partner Portal</a></li>
+          <li><a href="./3.%20Saheli%20Delivery%20Leader%201-26/1%20Saheli%20Leader%20-%20Rural%20Women%27s%20Artisan%20Collective%20Platform.html">Leader Collective Platform</a></li>
+          <li><a href="./3.%20Saheli%20Delivery%20Leader%201-26/2%20Saheli%20-%20Kutch%20Artisan%20Cooperative%20%26%20Marketplace.html">Kutch Cooperative Marketplace</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Admin Panel</h2>
+        <p class="type">Web · Operations cockpit</p>
+        <ul>
+          <li><a href="./4.%20Saheli%20Admin%201-54/0%20Saheli%20Admin%20-%20Kutch%20Artisan%20Operations%20Portal.html">IAM, approvals &amp; users</a></li>
+          <li><a href="./4.%20Saheli%20Admin%201-54/1%20Saheli%20Admin%20-%20Kutch%20Artisan%20Operations%20Portal.html">Catalogue &amp; orders ops</a></li>
+          <li><a href="./4.%20Saheli%20Admin%201-54/2%20Saheli%20Admin%20%26%20Operations%20Cockpit%20-%20Naari%20Shakti%20%3A%20Adani%20Foundation.html">Finance &amp; dispatch cockpit</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <footer>
+      Static GitHub Pages host · prototype only · no backend
+    </footer>
+  </main>
+</body>
+</html>

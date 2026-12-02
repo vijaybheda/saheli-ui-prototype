@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="gu" class="">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+  <title>Saheli - Kutch Artisan Cooperative & Marketplace</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'on-secondary': '#ffffff',
+            'primary-fixed-dim': '#ffaed9',
+            'secondary-fixed-dim': '#ffb956',
+            'on-tertiary': '#ffffff',
+            'tertiary-container': '#005c59',
+            'on-primary-container': '#ffadd9',
+            'on-tertiary-fixed-variant': '#00504d',
+            'surface-tint': '#9d3778',
+            'tertiary-fixed': '#91f3ee',
+            'on-secondary-fixed': '#2a1800',
+            'inverse-primary': '#ffaed9',
+            'on-secondary-fixed-variant': '#633f00',
+            'surface-variant': '#edddf1',
+            'on-primary-fixed': '#3c002a',
+            'error-container': '#ffdad6',
+            'on-primary-fixed-variant': '#7f1d5f',
+            'inverse-surface': '#362d3b',
+            'secondary-fixed': '#ffddb5',
+            'outline': '#86727b',
+            'primary': '#8e2a6b',
+            'outline-variant': '#d8c0ca',
+            'surface-container': '#f9e9fc',
+            'background': '#fff7fc',
+            'on-surface': '#211826',
+            'primary-fixed': '#ffd8ea',
+            'surface-container-high': '#f3e3f7',
+            'secondary-container': '#fdb244',
+            'on-secondary-container': '#6e4600',
+            'on-tertiary-container': '#73d5d0',
+            'on-error': '#ffffff',
+            'primary-container': '#8e2a6b',
+            'tertiary-fixed-dim': '#75d6d2',
+            'surface-container-low': '#fdefff',
+            'surface-bright': '#fff7fc',
+            'surface-container-lowest': '#ffffff',
+            'surface': '#fff7fc',
+            'surface-container-highest': '#edddf1',
+            'on-background': '#211826',
+            'on-tertiary-fixed': '#00201f',
+            'tertiary': '#004340',
+            'on-error-container': '#93000a',
+            'inverse-on-surface': '#fbecff',
+            'surface-dim': '#e4d5e8',
+            'on-primary': '#ffffff',
+            'secondary': '#835400',
+            'on-surface-variant': '#53424a',
+            'error': '#ba1a1a'
+          },
+          fontFamily: {
+            sans: ['Noto Sans', 'sans-serif'],
+            body: ['Noto Sans', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @layer base {
+      html, body {
+        width: 100vw;
+        margin: 0;
+        padding: 0;
+        background-color: #fff7fc;
+        font-family: 'Noto Sans', sans-serif;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+
+  <!-- React 18 & Router v6.3.0 dependencies -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/history@5/umd/history.development.js"></script>
+  <script src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js"></script>
+  <script src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js"></script>
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-sans text-on-surface flex flex-col min-h-screen">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+    const { createRoot } = ReactDOM;
+    const { MemoryRouter, Routes, Route, Link, useNavigate, useLocation } = ReactRouterDOM;
+
+    // Mobile-only sibling apps (never link to web panels)
+    const LEADER_APP_HTML = "1 Saheli Leader - Rural Women's Artisan Collective Platform.html";
+    const ECOSYSTEM_HTML = "../2 Saheli Mobile App. CommonSeller/0saheli_rural_artisan_cooperative_ecosystem.html";
+    const getInitialRoute = (fallback = "/") => {
+      try {
+        const route = new URLSearchParams(window.location.search).get("route");
+        return route && route.startsWith("/") ? route : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    };
+
+    // Toast Notification component
+    function GlobalToast({ message, icon = 'info', visible }) {
+      if (!visible) return null;
+      return (
+        <div className="fixed top-20 left-4 right-4 z-50 flex items-center gap-3 p-3.5 rounded-xl bg-inverse-surface text-inverse-on-surface shadow-2xl transition-all duration-300">
+          <span className="material-symbols-outlined text-secondary-fixed text-[24px]">{icon}</span>
+          <span className="text-sm font-medium flex-1">{message}</span>
+        </div>
+      );
+    }
+
+    // Top Navigation Header
+    function Header({ title, showBack = false, roleSubtitle = "", showSearch = false, onToggleRole }) {
+      const navigate = useNavigate();
+      const [lang, setLang] = useState('GU');
+      const [isAudioActive, setIsAudioActive] = useState(false);
+
+      return (
+        <header className="fixed top-0 inset-x-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_2px_8px_rgba(43,34,48,0.06)] pt-safe">
+          <div className="h-16 px-4 flex items-center justify-between gap-2 max-w-lg mx-auto">
+            <div className="flex items-center gap-2 min-w-0 flex-1">
+              {showBack ? (
+                <button
+                  aria-label="Go Back"
+                  onClick={() => navigate(-1)}
+                  className="w-10 h-10 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-variant/40 active:scale-95 transition-transform shrink-0"
+                >
+                  <span className="material-symbols-outlined text-[24px]">arrow_back</span>
+                </button>
+              ) : (
+                <Link to="/" className="w-9 h-9 rounded-full bg-primary-container/10 flex items-center justify-center text-primary shrink-0">
+                  <span className="material-symbols-outlined text-[22px]">spa</span>
+                </Link>
+              )}
+              <div className="flex flex-col truncate">
+                <span className="text-lg font-bold text-primary truncate leading-tight">
+                  {title || "Saheli"}
+                </span>
+                <span className="text-[11px] text-on-surface-variant truncate leading-none">
+                  {roleSubtitle || "ખરીદી · Buy & Craft Co-op"}
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-1 shrink-0">
+              <div className="flex items-center bg-surface-container rounded-full p-0.5 shadow-inner">
+                {['EN', 'HI', 'GU'].map((l) => (
+                  <button
+                    key={l}
+                    onClick={() => setLang(l)}
+                    className={`px-2 py-0.5 rounded-full text-[11px] font-semibold transition-colors ${
+                      lang === l ? 'bg-primary text-on-primary shadow-xs' : 'text-on-surface-variant'
+                    }`}
+                  >
+                    {l === 'GU' ? 'ગુ' : l === 'HI' ? 'हिं' : 'EN'}
+                  </button>
+                ))}
+              </div>
+
+              <button
+                onClick={() => setIsAudioActive(!isAudioActive)}
+                aria-label="Spoken Audio Help"
+                className={`w-10 h-10 flex items-center justify-center rounded-full transition-transform active:scale-95 ${
+                  isAudioActive ? 'bg-secondary text-on-secondary animate-pulse' : 'text-secondary hover:bg-secondary-container/20'
+                }`}
+              >
+                <span className="material-symbols-outlined text-[22px]">{isAudioActive ? 'graphic_eq' : 'volume_up'}</span>
+              </button>
+
+              <Link to="/settings" className="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-0.5 shadow-sm text-on-primary">
+                <span className="material-symbols-outlined text-[18px]">person</span>
+              </Link>
+            </div>
+          </div>
+        </header>
+      );
+    }
+
+    // Bottom Navigation Bar
+    function BottomNav({ activeTab = "shop" }) {
+      const navigate = useNavigate();
+
+      return (
+        <nav className="fixed bottom-0 inset-x-0 z-40 pb-safe bg-surface/95 backdrop-blur-xl border-t border-outline-variant/30 shadow-[0_-2px_12px_rgba(43,34,48,0.08)]">
+          <div className="flex justify-around items-center h-16 max-w-lg mx-auto px-2">
+            <button
+              onClick={() => navigate('/')}
+              className={`flex flex-col items-center justify-center w-14 h-14 transition-colors ${
+                activeTab === 'shop' ? 'text-primary font-bold' : 'text-on-surface-variant hover:text-primary'
+              }`}
+            >
+              <span className="material-symbols-outlined text-[24px]">storefront</span>
+              <span className="text-[11px] mt-0.5 truncate">ખરીદી</span>
+            </button>
+
+            <button
+              onClick={() => navigate('/orders')}
+              className={`flex flex-col items-center justify-center w-14 h-14 transition-colors ${
+                activeTab === 'orders' ? 'text-primary font-bold' : 'text-on-surface-variant hover:text-primary'
+              }`}
+            >
+              <span className="material-symbols-outlined text-[24px]">local_shipping</span>
+              <span className="text-[11px] mt-0.5 truncate">ઓર્ડર</span>
+            </button>
+
+            <button
+              onClick={() => navigate('/cart')}
+              className={`relative flex flex-col items-center justify-center w-14 h-14 transition-colors ${
+                activeTab === 'cart' ? 'text-primary font-bold' : 'text-on-surface-variant hover:text-primary'
+              }`}
+            >
+              <span className="material-symbols-outlined text-[24px]">shopping_bag</span>
+              <span className="text-[11px] mt-0.5 truncate">કાર્ટ</span>
+              <span className="absolute top-1 right-2 min-w-[16px] h-[16px] px-1 bg-secondary text-on-secondary text-[9px] font-bold rounded-full flex items-center justify-center">
+                2
+              </span>
+            </button>
+
+            <button
+              onClick={() => navigate('/ledger')}
+              className={`flex flex-col items-center justify-center w-14 h-14 transition-colors ${
+                activeTab === 'ledger' ? 'text-primary font-bold' : 'text-on-surface-variant hover:text-primary'
+              }`}
+            >
+              <span className="material-symbols-outlined text-[24px]">account_balance_wallet</span>
+              <span className="text-[11px] mt-0.5 truncate">રોકડ મેળ</span>
+            </button>
+
+            <button
+              onClick={() => navigate('/settings')}
+              className={`flex flex-col items-center justify-center w-14 h-14 transition-colors ${
+                activeTab === 'settings' ? 'text-primary font-bold' : 'text-on-surface-variant hover:text-primary'
+              }`}
+            >
+              <span className="material-symbols-outlined text-[24px]">menu</span>
+              <span className="text-[11px] mt-0.5 truncate">વધુ (More)</span>
+            </button>
+          </div>
+        </nav>
+      );
+    }
+
+    // SCREEN 1: Home / Buyer Mode
+    function HomeScreen() {
+      const navigate = useNavigate();
+      const [searchQuery, setSearchQuery] = useState("");
+      const [activeCategory, setActiveCategory] = useState("All");
+      const [isRecording, setIsRecording] = useState(false);
+      const [audioStoryPlaying, setAudioStoryPlaying] = useState(false);
+
+      const categories = [
+        { id: "All", label: "All Handicrafts", icon: "verified" },
+        { id: "Apparel", label: "Chaniya Choli & Blouses", icon: "apparel" },
+        { id: "Bandhani", label: "Bandhani Dupattas", icon: "style" },
+        { id: "Ajrakh", label: "Ajrakh Stoles", icon: "texture" },
+        { id: "Cotton", label: "Kala Cotton Fabric", icon: "eco" },
+        { id: "Rogan", label: "Rogan Art & Decor", icon: "palette" },
+      ];
+
+      const products = [
+        {
+          id: 1,
+          title: "Handcrafted Ahir Mirror Work Blouse Piece (Pure Cotton)",
+          artisan: "Hansaben Vankar",
+          cluster: "Mundra Cluster · 1.4 km",
+          rating: 4.9,
+          tag: "GI Tagged Handloom",
+          price: "1,450",
+          originalPrice: "1,650",
+          discount: "12% OFF",
+          image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBsNSocBMkJUs2od3IApwO1CP6pD2TF0eEKBm1uSStkHYWJtrxeohDlq73tTsrVfaKScsO5pwwTEfYP1JvcuOfTAk7_s5cl8E3w2SH4fgEqJJAMB3fXBtj9DfJG46jsMPL4P5rA7oWy29xM_ek20F7FbSntvQ11tLXS0vIl6hCzf6dUkf_ISyNqhvnd_ixJVonyrhbKakkYsx4d0OOE0gSHpfhbG7iwig-aK8QN2dPB1uRQhh2ZhQ07"
+        },
+        {
+          id: 2,
+          title: "Authentic Kutch Bandhani Georgette Dupatta",
+          artisan: "Savitaben Patel",
+          cluster: "Anjar Hub · Direct Guild",
+          rating: 4.8,
+          tag: "Traditional Bandhej",
+          price: "890",
+          originalPrice: "1,050",
+          discount: "Special Mela",
+          image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBijNiYAJtOJS2K3sgbD5arhDpOa1i-wQo674gd5-QdipANG3XoP4grjgi8NaFIHjxOeKH5qofniu9X9pGzz1o_CiGxkUsPKNRmVqq7NSX8URm0FjjZEfC9VuVZ_YYaN4LaQhzOZI_qsCdoSrqQ159VKZ8sqdqq64NaXNtKNbnL_hDI2h4fxnnuc7CThJr6uvJcNsYTFH6KiIZEDCF5dhTbpVtWgOJW1Hm0t2NHPyAJw2K0Wsyf6z_4"
+        },
+        {
+          id: 3,
+          title: "Ajrakh Hand-block Printed Kurta Material",
+          artisan: "Rukhsana Khatri",
+          cluster: "Dhamadka Cluster · Master Artisan",
+          rating: 5.0,
+          tag: "Natural Indigo & Madder",
+          price: "1,200",
+          originalPrice: "1,400",
+          discount: "Direct Payout",
+          image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBkVJFSypwEoH-fWxIFajXl83Zo57hSu_S0WUNsLmNtCgJBM6O7DEOQkSyqxd6oknV6QJ7LfwPPn9upzxbxD-MU8TVHblmEOZGNoPn8SbZuYg_e92F1AUx_6Ec-3Wxaj4zMYhJp1qID4SHcTm4PJvX_0iDnKUUlBWCPiKl3RbM9y3sa4gl-IBOZbi4K-hIDGQU93uYRU4wz6eWaqYOjZ6zG0hlaWyTPZWnov_XMfX3YoY36w4XUJgvH"
+        },
+        {
+          id: 4,
+          title: "Traditional Rogan Wall Hanging Art (Tree of Life)",
+          artisan: "Jabbar Khatri",
+          cluster: "Nirona Village Heritage Guild",
+          rating: 4.9,
+          tag: "Heritage Wall Art",
+          price: "2,400",
+          originalPrice: "2,800",
+          discount: "Collector's Craft",
+          image: "https://lh3.googleusercontent.com/aida-public/AB6AXuB4ALhDScVHpKJDGqr1FYqh6ULEiEKPiHlkdmoF4vCAmBR3C5c-YHMKRyc42wWFaQnawG7GoRI6RNiJZk-a5F7J5A6TN9PylqE_PV-abQkbtnS3uaq9V8nR9Lw8HGLGnqm6ER7ihVax68hCzWxmn-tgEfq89NrwHAAnOByq19psJMJ_9SNvYrDuBXx_zn69vcX1rIwuR_b44uiIlV-n6UfdLiU984eybNpmHwxo9faBA2x17nB7dPai"
+        }
+      ];
+
+      return (
+        <div className="flex flex-col w-full pb-24 max-w-lg mx-auto">
+          <Header title="Saheli" roleSubtitle="ખરીદી · Buy Mode" />
+
+          <main className="pt-16">
+            {/* Location & Mode Bar */}
+            <section className="px-4 pt-3 pb-2 flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 bg-surface-container-high px-3 py-1.5 rounded-full shadow-xs">
+                  <span className="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+                  <span className="text-xs font-semibold text-primary">Shopping · ખરીદી મોડ</span>
+                </div>
+                <button
+                  onClick={() => navigate('/insights')}
+                  className="flex items-center gap-1 text-[11px] font-semibold bg-surface-variant text-on-surface-variant hover:text-primary px-3 py-1.5 rounded-full shadow-xs"
+                >
+                  <span className="material-symbols-outlined text-[15px]">swap_horiz</span>
+                  <span>Artisan / Leader Mode</span>
+                </button>
+              </div>
+
+              <div className="flex items-center gap-1.5 self-start bg-surface-container text-on-surface px-3 py-1.5 rounded-full text-xs shadow-xs">
+                <span className="material-symbols-outlined text-[18px] text-primary">location_on</span>
+                <span>Deliver to: <strong className="text-primary">Mundra Bazaar, 370421</strong></span>
+                <span className="material-symbols-outlined text-[16px] text-on-surface-variant">keyboard_arrow_down</span>
+              </div>
+            </section>
+
+            {/* Search Input with Voice */}
+            <section className="px-4 py-1">
+              <div className="relative flex items-center bg-surface-container-lowest rounded-xl shadow-sm p-1 border border-outline-variant/30">
+                <span className="material-symbols-outlined text-[22px] pl-3 text-on-surface-variant">search</span>
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search Ahir embroidery, Bandhani sarees, Ajrakh..."
+                  className="w-full bg-transparent px-2.5 py-2 text-sm text-on-surface placeholder:text-outline focus:outline-none"
+                />
+                <button
+                  onClick={() => setIsRecording(!isRecording)}
+                  className={`flex items-center justify-center w-10 h-10 rounded-lg shadow-sm transition-all shrink-0 ${
+                    isRecording ? 'bg-error text-white animate-pulse' : 'bg-secondary text-on-secondary'
+                  }`}
+                >
+                  <span className="material-symbols-outlined text-[20px]">mic</span>
+                </button>
+              </div>
+            </section>
+
+            {/* Category Filter Pills */}
+            <section className="py-2">
+              <div className="flex gap-2 px-4 overflow-x-auto no-scrollbar py-1">
+                {categories.map((cat) => (
+                  <button
+                    key={cat.id}
+                    onClick={() => setActiveCategory(cat.id)}
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 transition-transform active:scale-95 ${
+                      activeCategory === cat.id
+                        ? 'bg-primary text-on-primary shadow-xs'
+                        : 'bg-surface-container-high text-on-surface hover:bg-surface-variant'
+                    }`}
+                  >
+                    <span className="material-symbols-outlined text-[16px]">{cat.icon}</span>
+                    <span>{cat.label}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            {/* Campaign Banner */}
+            <section className="px-4 py-1">
+              <div className="relative overflow-hidden bg-secondary-container text-on-secondary-container rounded-xl p-4 shadow-sm">
+                <div className="inline-flex items-center gap-1.5 bg-secondary text-on-secondary px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider mb-2">
+                  <span className="material-symbols-outlined text-[14px]">celebration</span>
+                  <span>Navratri Artisan Mela</span>
+                </div>
+                <h2 className="text-lg font-bold leading-snug">
+                  Flat 15% Co-op Subsidy on Direct Artisan Payouts
+                </h2>
+                <p className="text-xs opacity-90 mt-1">
+                  Direct purchase supports rural women makers in Mundra, Bhuj & Mandvi talukas.
+                </p>
+                <div className="mt-2.5 pt-2 border-t border-on-secondary-container/20 flex items-center gap-1.5">
+                  <span className="material-symbols-outlined text-[16px] text-tertiary">verified_user</span>
+                  <span className="text-[11px] font-semibold">100% Handcrafted · Adani Foundation & Craft Guild Verified</span>
+                </div>
+              </div>
+            </section>
+
+            {/* Section Header */}
+            <section className="px-4 pt-4 pb-2 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <div className="w-2.5 h-6 rounded-full bg-primary"></div>
+                <div>
+                  <h3 className="text-base font-bold text-on-surface">તમારી નજીક · Near You</h3>
+                  <span className="text-xs text-on-surface-variant">Mundra & Anjar Hub Fast Dispatch</span>
+                </div>
+              </div>
+              <div className="flex items-center gap-1 bg-surface-container px-2.5 py-1 rounded-full text-primary text-xs font-semibold">
+                <span className="material-symbols-outlined text-[15px]">distance</span>
+                <span>&lt; 15 km</span>
+              </div>
+            </section>
+
+            {/* Product Cards Feed */}
+            <section className="px-4 py-2 flex flex-col gap-4">
+              {products.map((item) => (
+                <article
+                  key={item.id}
+                  onClick={() => navigate('/detail')}
+                  className="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 overflow-hidden cursor-pointer hover:shadow-md transition-shadow"
+                >
+                  <div className="relative w-full h-52 bg-surface-container">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute top-2.5 left-2.5 bg-tertiary text-on-tertiary text-[11px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1 shadow-sm">
+                      <span className="material-symbols-outlined text-[13px]">bolt</span>
+                      <span>Same Day Dispatch</span>
+                    </div>
+
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setAudioStoryPlaying(!audioStoryPlaying);
+                      }}
+                      className="absolute bottom-2.5 right-2.5 w-9 h-9 rounded-full bg-surface-container-lowest/90 backdrop-blur text-primary shadow flex items-center justify-center"
+                    >
+                      <span className="material-symbols-outlined text-[18px]">
+                        {audioStoryPlaying ? 'graphic_eq' : 'volume_up'}
+                      </span>
+                    </button>
+                  </div>
+
+                  <div className="p-4 flex flex-col gap-2">
+                    <div className="flex items-center justify-between bg-surface-container-low px-3 py-1.5 rounded-lg text-xs">
+                      <div className="flex items-center gap-2">
+                        <div className="w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-[11px]">
+                          {item.artisan.split(' ')[0][0]}
+                        </div>
+                        <div>
+                          <p className="font-semibold text-on-surface">{item.artisan}</p>
+                          <p className="text-[10px] text-on-surface-variant">{item.cluster}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-0.5 text-secondary font-bold">
+                        <span className="material-symbols-outlined text-[15px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                        <span>{item.rating}</span>
+                      </div>
+                    </div>
+
+                    <div>
+                      <span className="text-[11px] font-bold text-tertiary tracking-wide uppercase">{item.tag}</span>
+                      <h4 className="text-sm font-bold text-on-surface leading-snug mt-0.5">{item.title}</h4>
+                    </div>
+
+                    <div className="flex items-baseline gap-2 pt-0.5">
+                      <span className="text-xl font-bold text-primary">₹{item.price}</span>
+                      <span className="text-xs text-outline line-through">₹{item.originalPrice}</span>
+                      <span className="text-[10px] font-bold text-tertiary bg-tertiary-fixed-dim/20 px-1.5 py-0.5 rounded">{item.discount}</span>
+                    </div>
+
+                    <div className="pt-2 flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                      <button
+                        onClick={() => navigate('/cart')}
+                        className="flex-1 h-11 bg-primary text-on-primary rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-xs active:scale-98"
+                      >
+                        <span className="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+                        <span>Add to Cart</span>
+                      </button>
+                      <button
+                        onClick={() => navigate('/detail')}
+                        className="w-11 h-11 rounded-xl bg-surface-container flex items-center justify-center text-secondary active:scale-95"
+                      >
+                        <span className="material-symbols-outlined text-[20px]">chevron_right</span>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </section>
+          </main>
+
+          <BottomNav activeTab="shop" />
+        </div>
+      );
+    }
+
+    // SCREEN 2: Product Listing Detail
+    function DetailScreen() {
+      const navigate = useNavigate();
+      const [quantity, setQuantity] = useState(1);
+      const [stitchAddon, setStitchAddon] = useState(0);
+      const [selectedColor, setSelectedColor] = useState("Maroon Red (મરૂન)");
+      const [isFav, setIsFav] = useState(false);
+      const [audioPlaying, setAudioPlaying] = useState(false);
+
+      const basePrice = quantity >= 6 ? 1250 : quantity >= 3 ? 1350 : 1450;
+      const finalTotal = (basePrice + stitchAddon) * quantity;
+
+      return (
+        <div className="flex flex-col w-full pb-28 max-w-lg mx-auto">
+          <Header title="Craft Detail" showBack={true} roleSubtitle="હસ્તકલા વિગત" />
+
+          <main className="pt-16">
+            {/* Quick Action Top Bar */}
+            <div className="flex items-center justify-between px-4 py-2 bg-surface-container-lowest border-b border-outline-variant/30">
+              <span className="text-xs font-semibold text-tertiary flex items-center gap-1">
+                <span className="material-symbols-outlined text-[16px]">verified</span>
+                <span>GI Tagged · Mundra Artisans</span>
+              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setIsFav(!isFav)}
+                  className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors ${
+                    isFav ? 'text-primary' : 'text-on-surface-variant hover:text-primary'
+                  }`}
+                >
+                  <span className="material-symbols-outlined text-[22px]" style={{ fontVariationSettings: isFav ? "'FILL' 1" : "'FILL' 0" }}>
+                    {isFav ? 'favorite' : 'favorite_border'}
+                  </span>
+                </button>
+                <Link to="/cart" className="relative w-9 h-9 rounded-full flex items-center justify-center text-on-surface">
+                  <span className="material-symbols-outlined text-[22px]">shopping_bag</span>
+                  <span className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-secondary text-on-secondary text-[10px] font-bold flex items-center justify-center">2</span>
+                </Link>
+              </div>
+            </div>
+
+            {/* Product Image Carousel */}
+            <div className="relative w-full aspect-square bg-surface-container-high overflow-hidden">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuByQyuxjKWwEQl8H62c-kwlX9Kotb2E-zmxXDsRfmMAI90qdmnakHaPzua7kYGLDY2AceN6-W3Tg7zs4Hg1tID4pLGzm0XGejikXekWiFO8dzY0a21n0SfJBvPHNLpvmQTfuKQ9pCug7RRNHNp5tKiP1wLP2ub0qCwDyz4mhJxus61Wnb4yDTKri4swnoUW_5V3lJ4FpnGEAGYXgXbCzqjqivOhnN8vBat_Zp36hR8MyhVC5WhaMesR"
+                alt="Ahir Mirror Work Blouse Piece"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/60 to-transparent pointer-events-none"></div>
+
+              {/* Spoken audio story button */}
+              <button
+                onClick={() => setAudioPlaying(!audioPlaying)}
+                className="absolute bottom-3 left-3 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest/95 backdrop-blur text-primary text-xs font-semibold shadow-md active:scale-95"
+              >
+                <span className="material-symbols-outlined text-[18px]">
+                  {audioPlaying ? 'pause_circle' : 'volume_up'}
+                </span>
+                <span>{audioPlaying ? 'વાર્તા ચાલુ છે...' : 'કારીગર વાર્તા સાંભળો'}</span>
+              </button>
+
+              <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur text-white text-[11px] font-medium">
+                1 of 5 Photos
+              </div>
+            </div>
+
+            {/* Title & Reviews */}
+            <div className="p-4 flex flex-col gap-2">
+              <div className="flex items-center gap-2">
+                <span className="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-xs font-bold flex items-center gap-1">
+                  <span className="material-symbols-outlined text-[14px]">local_fire_department</span>
+                  Best Seller in Mundra
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-surface-container-high text-xs text-on-surface-variant font-medium">
+                  100% Cotton
+                </span>
+              </div>
+
+              <h2 className="text-lg font-bold text-on-surface leading-snug">
+                Handcrafted Kutch Ahir Mirror-Work Blouse Piece (Unstitched)
+              </h2>
+              <p className="text-xs text-on-surface-variant -mt-1">
+                કચ્છી આહીર ભરતકામ ચોળી કાપડ · Pure Desi Cotton & Madder Dye
+              </p>
+
+              <div className="flex items-center gap-2 pt-1">
+                <span className="flex items-center gap-1 bg-surface-container-high px-2 py-0.5 rounded text-xs font-bold text-on-surface">
+                  <span className="material-symbols-outlined text-[15px] text-secondary" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                  4.9
+                </span>
+                <span className="text-xs text-primary underline">128 Verified Reviews</span>
+                <span className="text-xs text-tertiary font-semibold flex items-center gap-1 ml-auto">
+                  <span className="material-symbols-outlined text-[15px]">eco</span>
+                  Direct Artisan Price
+                </span>
+              </div>
+            </div>
+
+            {/* Wholesale Price Slab */}
+            <div className="px-4 py-1">
+              <div className="bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/30 shadow-xs flex flex-col gap-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-on-surface flex items-center gap-1">
+                    <span className="material-symbols-outlined text-[18px] text-secondary">group_add</span>
+                    Wedding & Wholesale Slabs
+                  </span>
+                  <span className="text-[11px] font-bold text-primary">બલ્ક સહકારી ભાવ</span>
+                </div>
+                <div className="grid grid-cols-3 gap-2 text-center text-xs">
+                  <div className={`p-2 rounded-lg border ${quantity < 3 ? 'bg-primary-fixed/40 border-primary' : 'bg-surface-container border-transparent'}`}>
+                    <span className="block text-[11px] text-on-surface-variant">1-2 pcs</span>
+                    <strong className="block text-sm text-primary">₹1,450</strong>
+                    <span className="text-[10px] text-on-surface-variant">Standard</span>
+                  </div>
+                  <div className={`p-2 rounded-lg border ${quantity >= 3 && quantity < 6 ? 'bg-primary-fixed/40 border-primary' : 'bg-surface-container border-transparent'}`}>
+                    <span className="block text-[11px] text-on-surface-variant">3-5 pcs</span>
+                    <strong className="block text-sm text-on-surface">₹1,350</strong>
+                    <span className="text-[10px] text-secondary font-bold">Save ₹100</span>
+                  </div>
+                  <div className={`p-2 rounded-lg border ${quantity >= 6 ? 'bg-primary-fixed/40 border-primary' : 'bg-surface-container border-transparent'}`}>
+                    <span className="block text-[11px] text-on-surface-variant">6+ pcs</span>
+                    <strong className="block text-sm text-on-surface">₹1,250</strong>
+                    <span className="text-[10px] text-secondary font-bold">Save ₹200</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Color Selection */}
+            <div className="px-4 py-3 flex flex-col gap-2">
+              <span className="text-xs font-semibold text-on-surface">
+                Fabric Color: <strong className="text-primary">{selectedColor}</strong>
+              </span>
+              <div className="flex items-center gap-3">
+                {[
+                  { name: 'Maroon Red (મરૂન)', bg: '#80132A' },
+                  { name: 'Royal Indigo Blue (ગળી)', bg: '#1A385C' },
+                  { name: 'Mustard Yellow (પીળો)', bg: '#C98A17' },
+                  { name: 'Forest Green (લીલો)', bg: '#1C4E38' }
+                ].map((c) => (
+                  <button
+                    key={c.name}
+                    onClick={() => setSelectedColor(c.name)}
+                    style={{ backgroundColor: c.bg }}
+                    className={`w-9 h-9 rounded-full flex items-center justify-center shadow-xs transition-transform ${
+                      selectedColor === c.name ? 'ring-2 ring-offset-2 ring-primary scale-110' : ''
+                    }`}
+                  >
+                    {selectedColor === c.name && (
+                      <span className="material-symbols-outlined text-[16px] text-white">check</span>
+                    )}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Stitching Option */}
+            <div className="px-4 py-2 flex flex-col gap-2">
+              <span className="text-xs font-semibold text-on-surface">Stitching Choice:</span>
+              <div className="flex flex-col gap-2">
+                <label className="flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/30 cursor-pointer">
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="radio"
+                      name="stitch"
+                      checked={stitchAddon === 0}
+                      onChange={() => setStitchAddon(0)}
+                      className="accent-primary"
+                    />
+                    <div className="text-xs">
+                      <p className="font-semibold text-on-surface">Standard 1.0m Unstitched Piece</p>
+                      <p className="text-[11px] text-on-surface-variant">For custom tailoring at home</p>
+                    </div>
+                  </div>
+                  <span className="text-xs font-semibold">Included</span>
+                </label>
+
+                <label className="flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/30 cursor-pointer">
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="radio"
+                      name="stitch"
+                      checked={stitchAddon === 350}
+                      onChange={() => setStitchAddon(350)}
+                      className="accent-primary"
+                    />
+                    <div className="text-xs">
+                      <p className="font-semibold text-on-surface">Tailored Custom Stitching</p>
+                      <p className="text-[11px] text-tertiary">Mundra Hub tailor · 48h turnaround</p>
+                    </div>
+                  </div>
+                  <span className="text-xs font-bold text-primary">+₹350</span>
+                </label>
+              </div>
+            </div>
+
+            {/* Quantity Stepper */}
+            <div className="px-4 py-2 flex items-center justify-between bg-surface-container-lowest border-y border-outline-variant/30 my-2">
+              <div>
+                <span className="text-xs font-semibold text-on-surface block">Quantity (જથ્થો)</span>
+                <span className="text-[11px] text-error font-medium">Only 4 left in Mundra Hub</span>
+              </div>
+              <div className="flex items-center gap-2 bg-surface-container-high rounded-full p-1">
+                <button
+                  onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                  className="w-9 h-9 rounded-full bg-surface-container-lowest text-on-surface flex items-center justify-center font-bold active:scale-90"
+                >
+                  -
+                </button>
+                <span className="w-6 text-center font-bold text-sm">{quantity}</span>
+                <button
+                  onClick={() => setQuantity(Math.min(10, quantity + 1))}
+                  className="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold active:scale-90"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            {/* Artisan Profile Box */}
+            <div className="px-4 py-3">
+              <div className="bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/30 shadow-xs flex flex-col gap-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold text-on-surface-variant uppercase tracking-wider">Artisan Maker</span>
+                  <span className="text-[11px] font-semibold text-tertiary flex items-center gap-0.5">
+                    <span className="material-symbols-outlined text-[14px]">verified_user</span>
+                    Verified Maker
+                  </span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <img
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgvnJgVcCUq_95sb5I99-dHiTtofbvqjIJLkbB9BDef5k2ncX0N7_gZ2xey-074GsnBzjoMQNiH07Po-hEqqbx8_N-7StyuWiIQ3feS8-G2flw6RDh03TsHR4y7wOgM7PQ_Q94lgk9GnpC6vFDXq5_VeieRs_5v0Z2TXRtZMD0PduwkVV_vMxPG0657bYe9WzvBXG7UW5eA9TRT3RszFh7UrCoyKkryR_-95ctahWW0rwPkSfWmWMm"
+                    alt="Hansaben Vankar"
+                    className="w-14 h-14 rounded-full object-cover shadow-sm shrink-0"
+                  />
+                  <div>
+                    <h3 className="text-sm font-bold text-on-surface">Hansaben Vankar</h3>
+                    <p className="text-xs text-primary font-semibold">Master Artisan · 14 Years</p>
+                    <p className="text-[11px] text-on-surface-variant">Mundra Women's Collective #12</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </main>
+
+          {/* Sticky Bottom Bar */}
+          <div className="fixed bottom-0 inset-x-0 bg-surface-container-lowest/95 backdrop-blur-xl border-t border-outline-variant/30 p-3 z-40 max-w-lg mx-auto">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <span className="text-[11px] text-on-surface-variant block leading-none">કુલ રકમ (Total)</span>
+                <span className="text-xl font-bold text-primary">₹{finalTotal.toLocaleString('en-IN')}</span>
+              </div>
+              <div className="flex items-center gap-2 flex-1">
+                <button
+                  onClick={() => navigate('/cart')}
+                  className="flex-1 h-12 rounded-xl bg-surface-container-highest text-primary text-xs font-bold flex items-center justify-center gap-1 active:scale-95"
+                >
+                  <span className="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+                  <span>Add to Bag</span>
+                </button>
+                <button
+                  onClick={() => navigate('/payment')}
+                  className="flex-1 h-12 rounded-xl bg-primary text-on-primary text-xs font-bold flex items-center justify-center gap-1 shadow-md active:scale-95"
+                >
+                  <span className="material-symbols-outlined text-[18px]">bolt</span>
+                  <span>હમણાં ખરીદો</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // SCREEN 3: Cart & Checkout
+    function CartScreen() {
+      const navigate = useNavigate();
+      const [qty1, setQty1] = useState(1);
+      const [qty2, setQty2] = useState(1);
+      const [deliveryChoice, setDeliveryChoice] = useState("delivery");
+
+      const itemTotal = (1450 * qty1) + (890 * qty2);
+      const deliveryFee = deliveryChoice === "delivery" ? 90 : 0;
+      const discount = 234;
+      const finalAmount = itemTotal + deliveryFee - discount;
+
+      return (
+        <div className="flex flex-col w-full pb-28 max-w-lg mx-auto">
+          <Header title="Your Shopping Bag" showBack={true} roleSubtitle="કાર્ટ અને ચેકઆઉટ" />
+
+          <main className="pt-16 px-4 space-y-4">
+            {/* Audio helper notice */}
+            <div className="p-3 bg-secondary-container/30 text-on-secondary-container rounded-xl flex items-start gap-2.5 text-xs">
+              <span className="material-symbols-outlined text-[20px] text-secondary shrink-0">campaign</span>
+              <div>
+                <p className="font-bold">તહેવાર નિમિત્તે સહકારી છૂટથી ₹100 ભાવ ઘટ્યો.</p>
+                <p className="opacity-90">Direct artisan checkout active. 100% fair payout guaranteed.</p>
+              </div>
+            </div>
+
+            {/* Cluster 1: Mundra */}
+            <div className="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/30 shadow-xs space-y-3">
+              <div className="flex items-center justify-between pb-2 border-b border-outline-variant/20">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">
+                    HV
+                  </div>
+                  <div>
+                    <h3 className="text-xs font-bold text-on-surface">હંસાબેન વણકર (Mundra Cluster)</h3>
+                    <p className="text-[11px] text-on-surface-variant">Mundra Craft Artisan Co-operative</p>
+                  </div>
+                </div>
+                <span className="text-[10px] bg-tertiary-fixed text-on-tertiary-fixed px-2 py-0.5 rounded-full font-semibold">Local Hub</span>
+              </div>
+
+              <div className="flex gap-3">
+                <img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0kzJ4_6nE9Z7B4KtqxqJsz7DmEDycmGHVsDGwgLS9CKsGfV0WPsh0m5k7u3Ula2F2OsLwjOAcOq2psobfEc5i_FGYooxFDoKfJK3siR-JURKIhd6W9ctPE_3zrvbqs4h3RWhhPN3ai6n5-oBZDXDH46ijfcYeyQsO2nsQKiVD5VYR8nu3nPRAfFBbefUCJAsGxyXuSR6UgvkP8vCf1dXsmy5ShA09LmYWnxbA7k8QXWlTw_Au57uu"
+                  alt="Ahir blouse piece"
+                  className="w-16 h-16 rounded-lg object-cover shrink-0"
+                />
+                <div className="flex-1 min-w-0">
+                  <h4 className="text-xs font-semibold text-on-surface truncate">હાથથી વણેલ આહીર દર્પણ વર્ક બ્લાઉઝ</h4>
+                  <p className="text-[11px] text-on-surface-variant">મરૂન · ૧ મીટર (1m)</p>
+                  <div className="flex items-center justify-between mt-2">
+                    <span className="text-sm font-bold text-primary">₹1,450</span>
+                    <div className="flex items-center bg-surface-container rounded-lg p-0.5">
+                      <button onClick={() => setQty1(Math.max(1, qty1 - 1))} className="w-6 h-6 rounded flex items-center justify-center font-bold text-xs">-</button>
+                      <span className="w-5 text-center text-xs font-semibold">{qty1}</span>
+                      <button onClick={() => setQty1(qty1 + 1)} className="w-6 h-6 rounded flex items-center justify-center font-bold text-xs">+</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Cluster 2: Anjar */}
+            <div className="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/30 shadow-xs space-y-3">
+              <div className="flex items-center justify-between pb-2 border-b border-outline-variant/20">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-xs">
+                    SP
+                  </div>
+                  <div>
+                    <h3 className="text-xs font-bold text-on-surface">સવિતાબેન પટેલ (Anjar Hub)</h3>
+                    <p className="text-[11px] text-on-surface-variant">Anjar Traditional Weavers</p>
+                  </div>
+                </div>
+                <span className="text-[10px] bg-secondary-fixed text-on-secondary-fixed px-2 py-0.5 rounded-full font-semibold">Guild Direct</span>
+              </div>
+
+              <div className="flex gap-3">
+                <img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmJNmhjmwD9X0XxwsO86LREkyRGejYkMR6aWqtwY8h_oOdz3bMNPe8P5hP9JvWoQRYwtZpopf0EfMacE7cVNSgLsnxR_E7OewblL79FQYGoJSqVfaNh93DVn5YbPz7B4ZBXcCS18Y92DaGxJ5j9u-ShfjOjKS73YEc0OE20E9PWAVFeiJxynC9edQ27zHR6cBT4zhzJ6G47hlBWp2JbBcHMwmoH-N3iRDT4xjAPFt3WEtZFeTsEtw6"
+                  alt="Bandhani dupatta"
+                  className="w-16 h-16 rounded-lg object-cover shrink-0"
+                />
+                <div className="flex-1 min-w-0">
+                  <h4 className="text-xs font-semibold text-on-surface truncate">કચ્છ બાંધણી પ્યોર જ્યોર્જેટ દુપટ્ટો</h4>
+                  <p className="text-[11px] text-on-surface-variant">લાલ અને પીળો</p>
+                  <div className="flex items-center justify-between mt-2">
+                    <span className="text-sm font-bold text-primary">₹890</span>
+                    <div className="flex items-center bg-surface-container rounded-lg p-0.5">
+                      <button onClick={() => setQty2(Math.max(1, qty2 - 1))} className="w-6 h-6 rounded flex items-center justify-center font-bold text-xs">-</button>
+                      <span className="w-5 text-center text-xs font-semibold">{qty2}</span>
+                      <button onClick={() => setQty2(qty2 + 1)} className="w-6 h-6 rounded flex items-center justify-center font-bold text-xs">+</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Delivery Location */}
+            <div className="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/30 shadow-xs flex flex-col gap-2">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-on-surface flex items-center gap-1.5">
+                  <span className="material-symbols-outlined text-primary text-[18px]">location_on</span>
+                  Delivery Address
+                </span>
+                <button className="text-xs text-primary font-bold">Change</button>
+              </div>
+              <div className="p-2.5 rounded-lg bg-surface-container-low text-xs">
+                <div className="flex justify-between font-semibold text-on-surface">
+                  <span>લીલાબેન રાઠોડ</span>
+                  <span className="text-on-surface-variant">+91 98250 •••••</span>
+                </div>
+                <p className="text-on-surface mt-0.5">ઘર નં. ૧૪, જૈન મંદિર પાસે, મુન્દ્રા બજાર - ૩૭૦૪૨૧</p>
+              </div>
+            </div>
+
+            {/* Bill Summary */}
+            <div className="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/30 shadow-xs space-y-2 text-xs">
+              <div className="flex justify-between font-bold text-sm text-on-surface pb-1 border-b border-outline-variant/20">
+                <span>બિલ વિગતો (Bill Summary)</span>
+                <span>2 Items</span>
+              </div>
+              <div className="flex justify-between text-on-surface-variant">
+                <span>Items Total</span>
+                <span>₹{itemTotal.toLocaleString('en-IN')}</span>
+              </div>
+              <div className="flex justify-between text-on-surface-variant">
+                <span>Delivery (2 clusters)</span>
+                <span>₹{deliveryFee}</span>
+              </div>
+              <div className="flex justify-between text-tertiary font-semibold">
+                <span>Navratri Co-op Subsidy</span>
+                <span>-₹{discount}</span>
+              </div>
+              <div className="flex justify-between items-baseline pt-2 text-base font-bold text-on-surface border-t border-outline-variant/20">
+                <span>Final Payable</span>
+                <span className="text-primary text-xl">₹{finalAmount.toLocaleString('en-IN')}</span>
+              </div>
+              <div className="p-2.5 rounded-lg bg-primary-fixed/30 text-[11px] text-on-primary-fixed-variant leading-tight flex items-center gap-2">
+                <span className="material-symbols-outlined text-primary text-[18px]">favorite</span>
+                <span>તમારા ઓર્ડરમાંથી ₹1,980 સીધા કચ્છની મહિલા કારીગરોના ખાતામાં જશે.</span>
+              </div>
+            </div>
+          </main>
+
+          {/* Sticky Checkout Bar */}
+          <div className="fixed bottom-0 inset-x-0 bg-surface-container-lowest/95 backdrop-blur-xl border-t border-outline-variant/30 p-3 z-40 max-w-lg mx-auto">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <span className="text-[11px] text-on-surface-variant block">Total</span>
+                <span className="text-xl font-bold text-primary">₹{finalAmount.toLocaleString('en-IN')}</span>
+              </div>
+              <button
+                onClick={() => navigate('/payment')}
+                className="flex-1 h-12 bg-primary text-on-primary rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-md active:scale-98"
+              >
+                <span className="material-symbols-outlined text-[18px]">lock</span>
+                <span>Proceed to UPI Payment</span>
+                <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // SCREEN 4: UPI Payment
+    function PaymentScreen() {
+      const navigate = useNavigate();
+      const [vpa, setVpa] = useState("");
+      const [toastMsg, setToastMsg] = useState("");
+      const [timeLeft, setTimeLeft] = useState(288);
+
+      useEffect(() => {
+        const timer = setInterval(() => {
+          setTimeLeft((prev) => (prev > 0 ? prev - 1 : 0));
+        }, 1000);
+        return () => clearInterval(timer);
+      }, []);
+
+      const formatTime = (secs) => {
+        const m = Math.floor(secs / 60);
+        const s = secs % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      };
+
+      const handleSimulatePay = (provider) => {
+        setToastMsg(`Opening ${provider}... Redirecting to confirmation`);
+        setTimeout(() => {
+          navigate('/orders');
+        }, 1200);
+      };
+
+      return (
+        <div className="flex flex-col w-full pb-20 max-w-lg mx-auto">
+          <Header title="Secure Payment" showBack={true} roleSubtitle="સુરક્ષિત UPI ચુકવણી" />
+
+          {toastMsg && (
+            <div className="fixed top-20 left-4 right-4 z-50 p-3 bg-inverse-surface text-inverse-on-surface rounded-xl shadow-xl text-center text-xs font-semibold animate-bounce">
+              {toastMsg}
+            </div>
+          )}
+
+          <main className="pt-16 px-4 space-y-4">
+            {/* Amount Header Bento */}
+            <div className="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/30 shadow-xs flex flex-col gap-2">
+              <div className="flex items-center justify-between text-xs text-on-surface-variant">
+                <span>Total Payable / કુલ રકમ</span>
+                <span className="font-semibold text-primary">#ORD-9842</span>
+              </div>
+              <div className="flex items-baseline gap-1">
+                <span className="text-xl font-bold text-primary">₹</span>
+                <span className="text-3xl font-bold text-on-surface">2,196</span>
+                <span className="text-xs text-on-surface-variant">.00</span>
+              </div>
+              <div className="p-2.5 bg-surface-container-low rounded-lg text-xs flex items-center gap-2">
+                <span className="material-symbols-outlined text-primary text-[18px]">storefront</span>
+                <div>
+                  <p className="font-semibold text-on-surface">2 Handicraft Items</p>
+                  <p className="text-[11px] text-on-surface-variant">Artisans: Hansaben & Savitaben · Kutch Co-op</p>
+                </div>
+              </div>
+              <div className="flex items-center justify-between bg-surface-container px-3 py-1.5 rounded-lg text-xs mt-1">
+                <span className="text-on-surface-variant flex items-center gap-1">
+                  <span className="material-symbols-outlined text-[16px] text-secondary">timer</span>
+                  Session Expires in:
+                </span>
+                <span className="font-mono font-bold text-error">{formatTime(timeLeft)}</span>
+              </div>
+            </div>
+
+            {/* Fast 1-Tap UPI Apps */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xs font-bold text-on-surface uppercase tracking-wider">A. Instant 1-Tap Pay</h3>
+                <span className="text-[11px] text-tertiary font-semibold">Fastest</span>
+              </div>
+              <div className="grid grid-cols-2 gap-2.5">
+                {[
+                  { name: 'Google Pay', label: 'GPay', icon: 'payments' },
+                  { name: 'PhonePe', label: 'PhonePe', icon: 'account_balance_wallet' },
+                  { name: 'Paytm UPI', label: 'Paytm', icon: 'qr_code' },
+                  { name: 'BHIM NPCI', label: 'BHIM', icon: 'account_balance' },
+                ].map((app) => (
+                  <button
+                    key={app.name}
+                    onClick={() => handleSimulatePay(app.name)}
+                    className="flex items-center justify-between p-3 bg-surface-container-lowest rounded-xl border border-outline-variant/30 shadow-xs active:scale-95"
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className="material-symbols-outlined text-primary text-[20px]">{app.icon}</span>
+                      <span className="text-xs font-bold text-on-surface">{app.label}</span>
+                    </div>
+                    <span className="material-symbols-outlined text-[16px] text-outline-variant">chevron_right</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Manual VPA Entry */}
+            <div className="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/30 shadow-xs space-y-2">
+              <h3 className="text-xs font-bold text-on-surface uppercase tracking-wider">B. Enter Any UPI ID / VPA</h3>
+              <p className="text-[11px] text-on-surface-variant">તમારું UPI ID દાખલ કરો (દા.ત. mobile@okhdfcbank)</p>
+              <div className="flex items-center gap-2">
+                <input
+                  type="text"
+                  placeholder="mobile@okhdfcbank or name@upi"
+                  value={vpa}
+                  onChange={(e) => setVpa(e.target.value)}
+                  className="flex-1 h-11 px-3 bg-surface-container-low rounded-lg text-xs outline-none focus:ring-1 focus:ring-primary"
+                />
+                <button
+                  onClick={() => handleSimulatePay(vpa || 'Custom UPI')}
+                  className="h-11 px-4 rounded-lg bg-primary text-on-primary text-xs font-bold active:scale-95"
+                >
+                  Verify & Pay
+                </button>
+              </div>
+            </div>
+
+            {/* Dynamic QR Display */}
+            <div className="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/30 shadow-xs flex flex-col items-center gap-2 text-center">
+              <h3 className="text-xs font-bold text-on-surface uppercase tracking-wider self-start">C. Scan Dynamic QR Code</h3>
+              <div className="w-40 h-40 bg-white p-2 rounded-xl shadow-inner border border-outline-variant/30 flex items-center justify-center">
+                <svg className="w-full h-full text-gray-800" fill="currentColor" viewBox="0 0 160 160">
+                  <rect x="10" y="10" width="40" height="40" rx="4"></rect>
+                  <rect x="18" y="18" width="24" height="24" fill="#FFFFFF"></rect>
+                  <rect x="24" y="24" width="12" height="12"></rect>
+                  <rect x="110" y="10" width="40" height="40" rx="4"></rect>
+                  <rect x="118" y="18" width="24" height="24" fill="#FFFFFF"></rect>
+                  <rect x="124" y="24" width="12" height="12"></rect>
+                  <rect x="10" y="110" width="40" height="40" rx="4"></rect>
+                  <rect x="18" y="118" width="24" height="24" fill="#FFFFFF"></rect>
+                  <rect x="24" y="124" width="12" height="12"></rect>
+                  <circle cx="80" cy="80" r="16" fill="#8e2a6b"></circle>
+                </svg>
+              </div>
+              <p className="text-[11px] text-on-surface-variant max-w-[240px]">
+                Saheli Co-op Escrow: <strong>saheli.kutch@axisbank</strong>
+              </p>
+              <button
+                onClick={() => handleSimulatePay("QR Payment")}
+                className="mt-1 text-xs text-primary font-bold underline"
+              >
+                Simulate QR Successful Scan
+              </button>
+            </div>
+          </main>
+        </div>
+      );
+    }
+
+    // SCREEN 5: Order Status & Live Tracking
+    function OrdersScreen() {
+      const navigate = useNavigate();
+
+      return (
+        <div className="flex flex-col w-full pb-24 max-w-lg mx-auto">
+          <Header title="Order #ORD-9842" showBack={true} roleSubtitle="ઓર્ડર પ્રગતિ અને લાઇવ ટ્રેકિંગ" />
+
+          <main className="pt-16 px-4 space-y-4">
+            {/* Status Card */}
+            <div className="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/30 shadow-xs space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 bg-tertiary-container text-on-tertiary px-3 py-1 rounded-full text-xs font-semibold">
+                  <span className="w-2 h-2 rounded-full bg-tertiary-fixed animate-ping"></span>
+                  Out for Delivery (ડિલિવરી માટે રવાના)
+                </span>
+                <span className="text-xs font-bold text-secondary">~25 mins left</span>
+              </div>
+              <div className="flex items-baseline justify-between pt-1">
+                <div>
+                  <p className="text-xs text-on-surface-variant">અંદાજિત પહોંચ (Estimated)</p>
+                  <h3 className="text-lg font-bold text-on-surface">Today by 04:30 PM</h3>
+                </div>
+                <div className="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+                  <span className="material-symbols-outlined text-[22px]">electric_moped</span>
+                </div>
+              </div>
+            </div>
+
+            {/* OTP Banner */}
+            <div className="bg-gradient-to-br from-primary-container to-primary text-on-primary rounded-xl p-4 shadow-sm space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold tracking-wide flex items-center gap-1.5">
+                  <span className="material-symbols-outlined text-secondary-fixed text-[18px]">verified_user</span>
+                  Delivery OTP (વેરિફિકેશન કોડ)
+                </span>
+                <span className="text-[11px] bg-white/20 px-2 py-0.5 rounded">Confidential</span>
+              </div>
+              <div className="bg-white/10 rounded-lg py-2 flex justify-around items-center text-2xl font-bold font-mono text-secondary-fixed">
+                <span>4</span>
+                <span>8</span>
+                <span>2</span>
+                <span>9</span>
+              </div>
+              <p className="text-[11px] text-primary-fixed leading-tight">
+                Share this OTP with rider Ramesh Solanki only after inspecting your handloom parcel.
+              </p>
+            </div>
+
+            {/* Delivery Partner */}
+            <div className="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/30 shadow-xs flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPqAdaptk0y6E6jvPZGghG8v29vjUbS0MaWZRSa7zhhOrwc32vKv0BpJk6Xhtfr89-r7RGdQffE8I0TUzMEWeWuv1OTAQC4e77E6J_3zN7zJiy05gQ38Cydwi0RMRIhNQClDRqRxsunXyEVL_NezbjwKIvMvbAuUZTxFUloZ-OrnPJNemPnyOI5Pargq0q27OaycD6PFbfws2VP_hI10mnVBv-tUWzgAumi4aZPsJDhCgGjvr9JLk4"
+                  alt="Rider"
+                  className="w-12 h-12 rounded-full object-cover shadow-sm"
+                />
+                <div>
+                  <h4 className="text-xs font-bold text-on-surface">Ramesh Solanki</h4>
+                  <p className="text-[11px] text-on-surface-variant">Saheli Express Partner · 340+ Drops</p>
+                  <p className="text-[10px] text-primary font-semibold">GJ-12-AE-4421 (EV Moped)</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <a href="tel:+919800001100" className="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-primary">
+                  <span className="material-symbols-outlined text-[18px]">call</span>
+                </a>
+                <a href="https://wa.me/919800001100" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                  <span className="material-symbols-outlined text-[18px]">chat</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Journey Timeline */}
+            <div className="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/30 shadow-xs space-y-3">
+              <h4 className="text-xs font-bold text-on-surface uppercase tracking-wider">Order Journey (ઓર્ડર પ્રગતિ)</h4>
+              <div className="relative pl-5 space-y-4 border-l-2 border-primary/30 ml-2">
+                <div className="relative">
+                  <span className="absolute -left-[27px] top-0 w-4 h-4 rounded-full bg-primary flex items-center justify-center text-white text-[10px]">✓</span>
+                  <p className="text-xs font-bold text-on-surface leading-none">Order Placed & Confirmed</p>
+                  <p className="text-[10px] text-on-surface-variant">10:15 AM · Payment verified</p>
+                </div>
+                <div className="relative">
+                  <span className="absolute -left-[27px] top-0 w-4 h-4 rounded-full bg-primary flex items-center justify-center text-white text-[10px]">✓</span>
+                  <p className="text-xs font-bold text-on-surface leading-none">Artisan Packed at Mundra Hub</p>
+                  <p className="text-[10px] text-on-surface-variant">11:40 AM · Hansaben inspection</p>
+                </div>
+                <div className="relative">
+                  <span className="absolute -left-[27px] top-0 w-4 h-4 rounded-full bg-tertiary-container animate-pulse flex items-center justify-center text-white text-[10px]">●</span>
+                  <p className="text-xs font-bold text-tertiary-container leading-none">Out for Delivery</p>
+                  <p className="text-[10px] text-on-surface-variant">En route via Mundra Coastal Highway</p>
+                </div>
+                <div className="relative opacity-60">
+                  <span className="absolute -left-[27px] top-0 w-4 h-4 rounded-full bg-surface-container flex items-center justify-center text-[10px]">○</span>
+                  <p className="text-xs font-semibold text-on-surface leading-none">Delivered & Funds Released</p>
+                  <p className="text-[10px] text-on-surface-variant">Direct transfer upon OTP confirmation</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Quick Actions */}
+            <div className="space-y-2 pt-2">
+              <button
+                onClick={() => navigate('/')}
+                className="w-full h-11 rounded-xl bg-primary text-on-primary text-xs font-bold flex items-center justify-center gap-2 active:scale-98"
+              >
+                <span className="material-symbols-outlined text-[18px]">shopping_bag</span>
+                <span>Continue Shopping (વધુ ખરીદી કરો)</span>
+              </button>
+            </div>
+          </main>
+
+          <BottomNav activeTab="orders" />
+        </div>
+      );
+    }
+
+    // SCREEN 6: Insights & Aggregate Demand Ledger (Screen 5 in Prompt)
+    function InsightsScreen() {
+      const navigate = useNavigate();
+
+      return (
+        <div className="flex flex-col w-full pb-24 max-w-lg mx-auto">
+          <Header title="Insights Ledger" showBack={false} roleSubtitle="Leader · Stitching · Mundra, Anjar" />
+
+          <main className="pt-16 px-4 space-y-4">
+            {/* Aggregate Forecasting Top */}
+            <div className="flex items-center justify-between pt-2">
+              <div className="flex items-center gap-1.5">
+                <span className="material-symbols-outlined text-primary text-[20px]">insights</span>
+                <span className="text-xs font-bold text-primary uppercase">Aggregate Forecasting</span>
+              </div>
+              <span className="text-[11px] bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full font-bold">
+                Navratri Surge
+              </span>
+            </div>
+
+            {/* Period Pills */}
+            <div className="flex p-1 bg-surface-container-high rounded-full justify-between items-center text-xs">
+              <button className="flex-1 py-1 rounded-full text-on-surface-variant font-medium">This Week</button>
+              <button className="flex-1 py-1 rounded-full bg-primary text-on-primary font-bold shadow-xs">This Month</button>
+              <button className="flex-1 py-1 rounded-full text-on-surface-variant font-medium">Quarterly</button>
+            </div>
+
+            {/* Quick Action Trigger to New Material Request */}
+            <div className="p-3 bg-primary-container text-on-primary rounded-xl flex items-center justify-between shadow-xs">
+              <div>
+                <p className="text-xs font-bold">Catalog Taxonomy Proposal</p>
+                <p className="text-[11px] opacity-90">Suggest new crafts, yarn specs, or GI categories</p>
+              </div>
+              <button
+                onClick={() => navigate('/request-material')}
+                className="px-3 py-1.5 rounded-lg bg-secondary-container text-on-secondary-container font-bold text-xs active:scale-95 shrink-0"
+              >
+                + Suggest
+              </button>
+            </div>
+
+            {/* Bento Grid Metrics */}
+            <div className="grid grid-cols-2 gap-2.5">
+              <div className="bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/30 shadow-xs">
+                <span className="text-[11px] text-on-surface-variant font-medium">Raw Material Demand</span>
+                <h3 className="text-xl font-bold text-on-surface mt-1">1,420 m</h3>
+                <span className="text-[10px] text-tertiary font-bold flex items-center gap-0.5 mt-1">
+                  <span className="material-symbols-outlined text-[14px]">trending_up</span> +18% vs last mo.
+                </span>
+              </div>
+              <div className="bg-surface-container-lowest rounded-xl p-3 border border-outline-variant/30 shadow-xs">
+                <span className="text-[11px] text-on-surface-variant font-medium">Bulk Pool Value</span>
+                <h3 className="text-xl font-bold text-primary mt-1">₹2,84,500</h3>
+                <span className="text-[10px] text-on-surface-variant">41 Artisans joined</span>
+              </div>
+            </div>
+
+            {/* Material Allocation Progress */}
+            <div className="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/30 shadow-xs space-y-3">
+              <div className="flex items-center justify-between">
+                <h4 className="text-xs font-bold text-on-surface uppercase tracking-wider">Critical Materials</h4>
+                <span className="text-[11px] text-primary font-bold">5 Items</span>
+              </div>
+
+              {[
+                { name: 'Organic Kala Cotton (30s)', supplier: 'Kutch Weavers Guild', amount: '620 m', pct: 60, status: 'Critical Shortage in Mundra', alert: true },
+                { name: 'Ahir Silk Floss (5 Shades)', supplier: 'Anjar Dye House', amount: '180 bndl', pct: 35, status: 'Adequate Stock' },
+                { name: 'Convex Shisha Mirrors', supplier: 'Bhuj Mirror Craft Hub', amount: '45 kg', pct: 20, status: 'Low in Anjar' },
+              ].map((m) => (
+                <div key={m.name} className="space-y-1 text-xs">
+                  <div className="flex justify-between font-semibold">
+                    <span className="text-on-surface">{m.name}</span>
+                    <span className="text-primary font-bold">{m.amount}</span>
+                  </div>
+                  <div className="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+                    <div
+                      className={`h-full rounded-full ${m.alert ? 'bg-error' : 'bg-tertiary'}`}
+                      style={{ width: `${m.pct}%` }}
+                    ></div>
+                  </div>
+                  <div className="flex justify-between text-[10px] text-on-surface-variant">
+                    <span>{m.supplier}</span>
+                    <span className={m.alert ? 'text-error font-bold' : 'text-tertiary'}>{m.status}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Demanding Clusters */}
+            <div className="space-y-2">
+              <h4 className="text-xs font-bold text-on-surface uppercase tracking-wider">Active Leader Clusters</h4>
+              {[
+                { name: 'Mundra Port Cluster', count: 18, leader: 'Hansaben Vankar', need: 'Kala Cotton 400m' },
+                { name: 'Anjar Craft Cluster', count: 14, leader: 'Shantaben Solanki', need: 'Silk floss & Shisha' },
+              ].map((c) => (
+                <div key={c.name} className="p-3 bg-surface-container-lowest rounded-xl border border-outline-variant/30 flex items-center justify-between text-xs">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold">
+                      {c.count}
+                    </div>
+                    <div>
+                      <p className="font-bold text-on-surface">{c.name}</p>
+                      <p className="text-[11px] text-on-surface-variant">{c.need} · {c.leader}</p>
+                    </div>
+                  </div>
+                  <button className="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-primary">
+                    <span className="material-symbols-outlined text-[16px]">call</span>
+                  </button>
+                </div>
+              ))}
+            </div>
+          </main>
+
+          <BottomNav activeTab="ledger" />
+        </div>
+      );
+    }
+
+    // SCREEN 7: Cash Register Handshake Ledger (Screen 8 in Prompt)
+    function CashRegisterScreen() {
+      const navigate = useNavigate();
+      const [toastMsg, setToastMsg] = useState("");
+      const [showModal, setShowModal] = useState(false);
+      const [acceptedMeena, setAcceptedMeena] = useState(false);
+
+      const triggerToast = (msg) => {
+        setToastMsg(msg);
+        setTimeout(() => setToastMsg(""), 3000);
+      };
+
+      return (
+        <div className="flex flex-col w-full pb-24 max-w-lg mx-auto">
+          <Header title="Daily Cash Register" showBack={false} roleSubtitle="રોકડ મેળ · 4 Agents Active" />
+
+          {toastMsg && (
+            <div className="fixed top-20 left-4 right-4 z-50 p-3 bg-inverse-surface text-inverse-on-surface rounded-xl shadow-xl text-center text-xs font-semibold animate-fade-in">
+              {toastMsg}
+            </div>
+          )}
+
+          <main className="pt-16 px-4 space-y-4">
+            {/* Reconciliation Status Card */}
+            <div className="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/30 shadow-xs space-y-3">
+              <div className="flex items-start justify-between">
+                <div>
+                  <span className="text-[11px] text-on-surface-variant">Reconciliation Status</span>
+                  <div className="flex items-center gap-1.5 mt-0.5">
+                    <span className="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+                    <strong className="text-xs text-primary">{acceptedMeena ? '3 of 4 Settled' : '2 of 4 Handed Over'}</strong>
+                  </div>
+                </div>
+                <div className="text-right">
+                  <span className="text-[11px] text-on-surface-variant">Verified In-Hand</span>
+                  <h3 className="text-xl font-bold text-primary">{acceptedMeena ? '₹17,550' : '₹11,200'}</h3>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2 text-center text-xs">
+                <div className="p-2 bg-surface-container-low rounded-lg">
+                  <span className="text-[10px] text-on-surface-variant block">Total COD</span>
+                  <strong className="block text-on-surface mt-0.5">₹18,450</strong>
+                </div>
+                <div className="p-2 bg-tertiary-container/10 rounded-lg">
+                  <span className="text-[10px] text-tertiary-container block">Vault Limit</span>
+                  <strong className="block text-tertiary mt-0.5">₹25,000</strong>
+                </div>
+                <div className="p-2 bg-surface-container-high rounded-lg">
+                  <span className="text-[10px] text-secondary block">Pending Route</span>
+                  <strong className="block text-secondary mt-0.5">{acceptedMeena ? '₹900' : '₹7,250'}</strong>
+                </div>
+              </div>
+            </div>
+
+            {/* Quick Handshake Bar */}
+            <div className="bg-primary-container text-on-primary rounded-xl p-3.5 shadow-sm flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <span className="material-symbols-outlined text-[24px]">qr_code_scanner</span>
+                <div>
+                  <h4 className="text-xs font-bold leading-tight">Fast Cash Handshake</h4>
+                  <p className="text-[10px] opacity-80">Scan Rider QR or Input 4-Digit OTP</p>
+                </div>
+              </div>
+              <button
+                onClick={() => setShowModal(true)}
+                className="px-3 py-1.5 rounded-lg bg-secondary-container text-on-secondary-container font-bold text-xs active:scale-95"
+              >
+                Verify
+              </button>
+            </div>
+
+            {/* Field Roster */}
+            <div className="space-y-3">
+              <h4 className="text-xs font-bold text-on-surface uppercase tracking-wider">Cluster Field Roster</h4>
+
+              {/* Agent 1: Meena Patel */}
+              <div className="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/30 shadow-xs space-y-2">
+                <div className="flex items-start justify-between">
+                  <div className="flex items-center gap-2">
+                    <div className="w-9 h-9 rounded-full bg-secondary-container/40 text-secondary flex items-center justify-center font-bold text-xs">
+                      MP
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-on-surface">Meena Patel (D-02)</p>
+                      <p className="text-[10px] text-on-surface-variant">Anjar Central · 5 deliveries</p>
+                    </div>
+                  </div>
+                  <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                    acceptedMeena ? 'bg-tertiary-container text-on-tertiary' : 'bg-secondary-container text-on-secondary-container'
+                  }`}>
+                    {acceptedMeena ? '✓ Handed Over' : 'Awaiting You'}
+                  </span>
+                </div>
+
+                <div className="p-2 bg-surface-container-low rounded-lg flex justify-between items-center text-xs">
+                  <span>Cash for Handover:</span>
+                  <strong className="text-primary text-sm">₹6,350</strong>
+                </div>
+
+                {!acceptedMeena ? (
+                  <div className="grid grid-cols-2 gap-2 pt-1">
+                    <button
+                      onClick={() => triggerToast('Flagged mismatch for Meena Patel. Admin alerted.')}
+                      className="h-10 rounded-lg bg-surface-container text-xs font-semibold"
+                    >
+                      Flag Mismatch
+                    </button>
+                    <button
+                      onClick={() => {
+                        setAcceptedMeena(true);
+                        triggerToast('Accepted ₹6,350 from Meena Patel.');
+                      }}
+                      className="h-10 rounded-lg bg-primary text-on-primary text-xs font-bold active:scale-95"
+                    >
+                      Accept ₹6,350
+                    </button>
+                  </div>
+                ) : (
+                  <div className="text-[11px] text-tertiary font-semibold flex items-center gap-1">
+                    <span className="material-symbols-outlined text-[16px]">verified</span>
+                    <span>Deposit verified & added to Sub-leader Vault</span>
+                  </div>
+                )}
+              </div>
+
+              {/* Agent 2: Radha Ben (Verified) */}
+              <div className="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/30 shadow-xs flex items-center justify-between text-xs">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-full bg-tertiary/10 text-tertiary flex items-center justify-center font-bold">
+                    RB
+                  </div>
+                  <div>
+                    <p className="font-bold text-on-surface">Radha Ben (D-04)</p>
+                    <p className="text-[10px] text-on-surface-variant">Mundra South Route · ₹4,850 Settled</p>
+                  </div>
+                </div>
+                <span className="text-[10px] text-tertiary font-semibold bg-tertiary/10 px-2 py-0.5 rounded-full">
+                  Handed Over
+                </span>
+              </div>
+            </div>
+
+            {/* Bank Deposit Handover */}
+            <div className="p-4 bg-surface-container-lowest rounded-xl border border-outline-variant/30 shadow-xs space-y-2">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-bold text-on-surface">SBI Mundra Bank Deposit</span>
+                <span className="text-primary font-bold text-sm">{acceptedMeena ? '₹17,550' : '₹11,200'}</span>
+              </div>
+              <button
+                onClick={() => triggerToast('Camera opened. Scanned SBI Deposit slip.')}
+                className="w-full h-11 rounded-lg bg-secondary text-on-secondary text-xs font-bold flex items-center justify-center gap-1 active:scale-98"
+              >
+                <span className="material-symbols-outlined text-[18px]">photo_camera</span>
+                <span>Upload SBI Deposit Slip / ચલણ સ્કેન</span>
+              </button>
+            </div>
+          </main>
+
+          {/* Quick OTP Modal */}
+          {showModal && (
+            <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-end justify-center p-4">
+              <div className="w-full max-w-sm bg-surface-container-lowest rounded-2xl p-4 space-y-3 shadow-2xl animate-fade-in">
+                <div className="flex justify-between items-center">
+                  <h3 className="text-xs font-bold uppercase tracking-wider">Confirm Agent OTP</h3>
+                  <button onClick={() => setShowModal(false)} className="text-on-surface-variant text-sm">✕</button>
+                </div>
+                <p className="text-xs text-on-surface-variant">Enter Meena Patel's 4-digit code: 5821</p>
+                <div className="flex justify-center gap-2 py-2">
+                  {['5', '8', '2', '1'].map((n, i) => (
+                    <span key={i} className="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center font-bold text-lg text-primary">
+                      {n}
+                    </span>
+                  ))}
+                </div>
+                <button
+                  onClick={() => {
+                    setShowModal(false);
+                    setAcceptedMeena(true);
+                    triggerToast('Accepted ₹6,350 from Meena Patel.');
+                  }}
+                  className="w-full h-11 bg-primary text-on-primary rounded-xl text-xs font-bold"
+                >
+                  Accept ₹6,350 Physical Cash
+                </button>
+              </div>
+            </div>
+          )}
+
+          <BottomNav activeTab="ledger" />
+        </div>
+      );
+    }
+
+    // SCREEN 8: Settings & More (Leader Profile Screen 6 in Prompt)
+    function SettingsScreen() {
+      const navigate = useNavigate();
+      const [liveAvailable, setLiveAvailable] = useState(true);
+      const [voiceBriefings, setVoiceBriefings] = useState(true);
+
+      return (
+        <div className="flex flex-col w-full pb-24 max-w-lg mx-auto">
+          <Header title="Settings & Account" showBack={false} roleSubtitle="Leader · Stitching & Operations" />
+
+          <main className="pt-16 px-4 space-y-4">
+            {/* Profile Bento */}
+            <div className="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/30 shadow-xs space-y-3">
+              <div className="flex items-center gap-3">
+                <img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuACatSg3wF-PqoVePhKTpiWmmeYIN5sRdUolElboWZdOeCxREWkru1j4gD_gbsNWI8qRuvP9D_pTt1VKiD3rojommlZBhDV4bRB71QqIgC89oAxadsuulkOYMvEpmZVc9mkX8HjsI3189oYO3f_dq-F8kY9kbC2Ur-JNrx-MxeOACqf_dJ17oSrnR7Pl5kFzQifzI055LBL7hpatqXeGSwEqcdPjq13fsp2xfNEbRevOU4JMFO4HVj9"
+                  alt="Kasturba Ben"
+                  className="w-14 h-14 rounded-full object-cover shadow-sm ring-2 ring-primary/20 shrink-0"
+                />
+                <div>
+                  <div className="flex items-center gap-1.5">
+                    <h3 className="text-sm font-bold text-on-surface">Kasturba Ben</h3>
+                    <span className="text-[10px] bg-secondary-fixed text-on-secondary-fixed px-1.5 py-0.5 rounded font-bold">Master Leader</span>
+                  </div>
+                  <p className="text-xs text-on-surface-variant">Stitching & Embroidery Guild Master</p>
+                  <p className="text-[11px] font-semibold text-primary">ID: SAH-LEAD-008</p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 bg-surface-container-low p-2 rounded-lg text-xs">
+                <div>
+                  <span className="text-[10px] text-on-surface-variant block">Cluster Scope</span>
+                  <span className="font-semibold text-on-surface">Mundra, Anjar, Bhuj</span>
+                </div>
+                <div>
+                  <span className="text-[10px] text-on-surface-variant block">Trust Score</span>
+                  <span className="font-bold text-tertiary">99.4% (Tier 1)</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Live Escalations Toggle */}
+            <div className="bg-surface-container-lowest rounded-xl p-3.5 border border-outline-variant/30 shadow-xs flex items-center justify-between">
+              <div>
+                <p className="text-xs font-bold text-on-surface">Available for Live Field Escalations</p>
+                <p className="text-[11px] text-on-surface-variant">Receive critical SOS alerts & route disputes</p>
+              </div>
+              <button
+                onClick={() => setLiveAvailable(!liveAvailable)}
+                className={`w-12 h-6 rounded-full p-0.5 transition-colors flex items-center ${
+                  liveAvailable ? 'bg-primary justify-end' : 'bg-surface-container-highest justify-start'
+                }`}
+              >
+                <span className="w-5 h-5 rounded-full bg-white shadow-sm"></span>
+              </button>
+            </div>
+
+            {/* Quick Menu Links */}
+            <div className="bg-surface-container-lowest rounded-xl border border-outline-variant/30 divide-y divide-outline-variant/20 shadow-xs">
+              <button
+                onClick={() => navigate('/request-material')}
+                className="w-full p-3.5 flex items-center justify-between text-left text-xs font-semibold hover:bg-surface-container-low"
+              >
+                <div className="flex items-center gap-2 text-primary">
+                  <span className="material-symbols-outlined text-[20px]">add_circle</span>
+                  <span>Propose New Taxonomy / Craft Material</span>
+                </div>
+                <span className="material-symbols-outlined text-[16px] text-on-surface-variant">chevron_right</span>
+              </button>
+
+              <button
+                onClick={() => navigate('/insights')}
+                className="w-full p-3.5 flex items-center justify-between text-left text-xs font-semibold hover:bg-surface-container-low"
+              >
+                <div className="flex items-center gap-2 text-on-surface">
+                  <span className="material-symbols-outlined text-[20px] text-secondary">insights</span>
+                  <span>Bulk Demand Forecasting</span>
+                </div>
+                <span className="material-symbols-outlined text-[16px] text-on-surface-variant">chevron_right</span>
+              </button>
+
+              <button
+                onClick={() => navigate('/')}
+                className="w-full p-3.5 flex items-center justify-between text-left text-xs font-semibold hover:bg-surface-container-low"
+              >
+                <div className="flex items-center gap-2 text-on-surface">
+                  <span className="material-symbols-outlined text-[20px] text-tertiary">swap_horiz</span>
+                  <span>Switch to Buyer Shopping Mode</span>
+                </div>
+                <span className="material-symbols-outlined text-[16px] text-on-surface-variant">chevron_right</span>
+              </button>
+
+              <a
+                href={LEADER_APP_HTML}
+                className="w-full p-3.5 flex items-center justify-between text-left text-xs font-semibold hover:bg-surface-container-low"
+              >
+                <div className="flex items-center gap-2 text-on-surface">
+                  <span className="material-symbols-outlined text-[20px] text-primary">groups</span>
+                  <span>Open Full Leader Operations Desk</span>
+                </div>
+                <span className="material-symbols-outlined text-[16px] text-on-surface-variant">chevron_right</span>
+              </a>
+
+              <a
+                href={`${ECOSYSTEM_HTML}?route=/workspace-switch`}
+                className="w-full p-3.5 flex items-center justify-between text-left text-xs font-semibold hover:bg-surface-container-low"
+              >
+                <div className="flex items-center gap-2 text-on-surface">
+                  <span className="material-symbols-outlined text-[20px] text-secondary">apps</span>
+                  <span>Switch Workspace (Seller / Delivery / Leader)</span>
+                </div>
+                <span className="material-symbols-outlined text-[16px] text-on-surface-variant">chevron_right</span>
+              </a>
+            </div>
+
+            {/* Emergency Helpline Box */}
+            <div className="p-3 bg-primary-container text-on-primary rounded-xl flex items-center justify-between shadow-xs">
+              <div>
+                <p className="text-xs font-bold">Saheli Central Office (Bhuj)</p>
+                <p className="text-base font-extrabold tracking-tight">1800-202-SAHELI</p>
+                <p className="text-[10px] opacity-80">24/7 Co-op Dispatch Helpline</p>
+              </div>
+              <a href="tel:1800202724354" className="px-3.5 py-2 rounded-lg bg-white text-primary text-xs font-bold shadow active:scale-95">
+                Call
+              </a>
+            </div>
+          </main>
+
+          <BottomNav activeTab="settings" />
+        </div>
+      );
+    }
+
+    // SCREEN 9: New Material & Taxonomy Request (Screen 9 in Prompt)
+    function NewMaterialRequestScreen() {
+      const navigate = useNavigate();
+      const [proposalName, setProposalName] = useState("Kutch Rogan Painted Wall Hanging");
+      const [localName, setLocalName] = useState("કચ્છ રોગન પેઇન્ટિંગ / रोगन कला");
+      const [submitted, setSubmitted] = useState(false);
+
+      return (
+        <div className="flex flex-col w-full pb-20 max-w-lg mx-auto">
+          <Header title="New Craft Taxonomy" showBack={true} roleSubtitle="લીડર દરખાસ્ત ડેસ્ક" />
+
+          <main className="pt-16 px-4 space-y-4">
+            {submitted && (
+              <div className="p-4 bg-tertiary-container text-on-tertiary rounded-xl text-center text-xs space-y-1">
+                <p className="font-bold text-sm">✅ Proposal Submitted to Cooperative Guild!</p>
+                <p>Tracking ID: #TAX-8921. Committee reviews within 48 hours.</p>
+              </div>
+            )}
+
+            {/* Guidance banner */}
+            <div className="p-3 bg-secondary-fixed text-on-secondary-fixed rounded-xl flex items-center justify-between">
+              <div>
+                <p className="text-xs font-bold">Suggest Craft Additions</p>
+                <p className="text-[11px] opacity-90">Expands catalog taxonomy for Kutch GI crafts</p>
+              </div>
+              <span className="material-symbols-outlined text-[20px] text-secondary">volume_up</span>
+            </div>
+
+            {/* Proposal Type */}
+            <div className="space-y-2">
+              <h3 className="text-xs font-bold text-on-surface uppercase tracking-wider">1. Proposal Type</h3>
+              <label className="flex items-start gap-2.5 p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/30">
+                <input type="radio" checked readOnly className="mt-1 accent-primary" />
+                <div className="text-xs">
+                  <p className="font-bold text-on-surface">New Craft Sub-type or GI Category</p>
+                  <p className="text-on-surface-variant mt-0.5">E.g., Rogan Art, Dhabla Weaving, Camel Hair Craft, Mashru Silk</p>
+                </div>
+              </label>
+            </div>
+
+            {/* Form Fields */}
+            <div className="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/30 shadow-xs space-y-3">
+              <h3 className="text-xs font-bold text-on-surface uppercase tracking-wider">2. Category Nomenclature</h3>
+
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-on-surface">Proposed Name (English) *</label>
+                <input
+                  type="text"
+                  value={proposalName}
+                  onChange={(e) => setProposalName(e.target.value)}
+                  className="w-full h-11 px-3 bg-surface-container-low rounded-lg text-xs outline-none focus:ring-1 focus:ring-primary"
+                />
+              </div>
+
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-on-surface">Local Name (Gujarati / Hindi) *</label>
+                <input
+                  type="text"
+                  value={localName}
+                  onChange={(e) => setLocalName(e.target.value)}
+                  className="w-full h-11 px-3 bg-surface-container-low rounded-lg text-xs outline-none focus:ring-1 focus:ring-primary"
+                />
+              </div>
+
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-on-surface">Parent Category</label>
+                <select className="w-full h-11 px-3 bg-surface-container-low rounded-lg text-xs outline-none">
+                  <option>Home Decor & Textiles (ગૃહ સજાવટ)</option>
+                  <option>Apparel & Festive Sarees (પરંપરાગત વસ્ત્રો)</option>
+                  <option>Accessories, Bags & Footwear (એક્સેસરીઝ)</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Community Justification */}
+            <div className="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/30 shadow-xs space-y-2">
+              <h3 className="text-xs font-bold text-on-surface uppercase tracking-wider">3. Artisan Justification</h3>
+              <textarea
+                rows="3"
+                defaultValue="12 master artisans in Nirona village produce authentic Rogan art currently miscategorized under generic wall hangings."
+                className="w-full p-2.5 bg-surface-container-low rounded-lg text-xs outline-none focus:ring-1 focus:ring-primary"
+              ></textarea>
+              <div className="flex items-center justify-between text-xs pt-1">
+                <span>Active Artisans Ready: <strong>14 Artisans</strong></span>
+                <span className="text-tertiary font-bold">Nirona & Khavda</span>
+              </div>
+            </div>
+
+            {/* Submission Buttons */}
+            <div className="space-y-2 pt-2">
+              <button
+                onClick={() => setSubmitted(true)}
+                className="w-full h-12 rounded-xl bg-primary text-on-primary text-xs font-bold flex items-center justify-center gap-2 active:scale-98 shadow-md"
+              >
+                <span>Submit Proposal to Admin</span>
+                <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+              </button>
+              <button
+                onClick={() => navigate(-1)}
+                className="w-full h-11 rounded-xl bg-surface-container text-on-surface text-xs font-semibold"
+              >
+                Back to Dashboard
+              </button>
+            </div>
+          </main>
+        </div>
+      );
+    }
+
+    // MAIN ROUTER WRAPPER
+    function App() {
+      return (
+        <MemoryRouter initialEntries={[getInitialRoute("/")]}>
+          <Routes>
+            <Route path="/" element={<HomeScreen />} />
+            <Route path="/detail" element={<DetailScreen />} />
+            <Route path="/cart" element={<CartScreen />} />
+            <Route path="/payment" element={<PaymentScreen />} />
+            <Route path="/orders" element={<OrdersScreen />} />
+            <Route path="/insights" element={<InsightsScreen />} />
+            <Route path="/ledger" element={<CashRegisterScreen />} />
+            <Route path="/settings" element={<SettingsScreen />} />
+            <Route path="/request-material" element={<NewMaterialRequestScreen />} />
+          </Routes>
+        </MemoryRouter>
+      );
+    }
+
+    const root = createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>

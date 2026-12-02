@@ -1,0 +1,2696 @@
+<!DOCTYPE html>
+<html class="" lang="gu">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+  <title>Saheli - સહેલી કારીગર સેલર ડેસ્ક (Artisan Desk)</title>
+  
+  <!-- Fonts & Google Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#633f00",
+            "surface": "#fff7fc",
+            "surface-variant": "#edddf1",
+            "outline": "#86727b",
+            "primary-container": "#8e2a6b",
+            "on-background": "#211826",
+            "secondary-fixed": "#ffddb5",
+            "on-tertiary-fixed-variant": "#00504d",
+            "on-primary": "#ffffff",
+            "primary-fixed-dim": "#ffaed9",
+            "surface-dim": "#e4d5e8",
+            "on-secondary-container": "#6e4600",
+            "on-surface": "#211826",
+            "on-surface-variant": "#53424a",
+            "inverse-on-surface": "#fbecff",
+            "secondary-container": "#fdb244",
+            "on-primary-fixed-variant": "#7f1d5f",
+            "on-primary-fixed": "#3c002a",
+            "inverse-surface": "#362d3b",
+            "on-tertiary-container": "#73d5d0",
+            "surface-container-high": "#f3e3f7",
+            "tertiary-fixed-dim": "#75d6d2",
+            "surface-bright": "#fff7fc",
+            "primary-fixed": "#ffd8ea",
+            "on-primary-container": "#ffadd9",
+            "tertiary-container": "#005c59",
+            "tertiary": "#004340",
+            "surface-container-low": "#fdefff",
+            "on-tertiary-fixed": "#00201f",
+            "outline-variant": "#d8c0ca",
+            "on-tertiary": "#ffffff",
+            "inverse-primary": "#ffaed9",
+            "primary": "#710d52",
+            "error-container": "#ffdad6",
+            "tertiary-fixed": "#91f3ee",
+            "on-secondary-fixed": "#2a1800",
+            "surface-tint": "#9d3778",
+            "surface-container": "#f9e9fc",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#edddf1",
+            "background": "#fff7fc",
+            "surface-container-lowest": "#ffffff",
+            "secondary": "#835400",
+            "on-error-container": "#93000a",
+            "on-error": "#ffffff",
+            "secondary-fixed-dim": "#ffb956"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "space-md": "0.75rem",
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1rem",
+            "space-xl": "1.5rem",
+            "margin-desktop": "2rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "gutter-desktop": "1.5rem"
+          },
+          fontFamily: {
+            "headline-lg": ["Noto Sans"],
+            "body-sm": ["Noto Sans"],
+            "display-lg-mobile": ["Noto Sans"],
+            "display-lg": ["Noto Sans"],
+            "headline-sm": ["Noto Sans"],
+            "body-md": ["Noto Sans"],
+            "body-lg": ["Noto Sans"],
+            "label-lg": ["Noto Sans"],
+            "headline-md": ["Noto Sans"],
+            "label-sm": ["Noto Sans"],
+            "label-md": ["Noto Sans"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @layer base {
+      html, body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+      }
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .pt-safe {
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+
+  <!-- Required CDNs for React and React Router -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/history@5/umd/history.development.js"></script>
+  <script src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js"></script>
+  <script src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js"></script>
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-md text-on-surface antialiased flex flex-col min-h-screen">
+  <div id="root" class="flex flex-col min-h-screen w-full"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+    const { createRoot } = ReactDOM;
+    const { MemoryRouter, Routes, Route, Link, useNavigate, useLocation } = ReactRouterDOM;
+
+    // Mobile-only sibling apps (never link to web panels)
+    const SAKHI_PORTAL_HTML = "2sakhi_artisan_portal.html";
+    const ECOSYSTEM_HTML = "0saheli_rural_artisan_cooperative_ecosystem.html";
+    const getInitialRoute = (fallback = "/") => {
+      try {
+        const route = new URLSearchParams(window.location.search).get("route");
+        return route && route.startsWith("/") ? route : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    };
+
+    // --- Global Speech Utterance Helper ---
+    function speakVernacular(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'gu-IN';
+        utterance.rate = 0.95;
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    // --- Common Global Top Header ---
+    function AppHeader({ title, backPath, showBack = false }) {
+      const navigate = useNavigate();
+      const [lang, setLang] = useState('GU');
+
+      return (
+        <header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+          <div class="h-16 px-space-md flex items-center justify-between gap-space-xs">
+            <div class="flex items-center gap-space-sm min-w-0">
+              {showBack ? (
+                <button 
+                  onClick={() => backPath ? navigate(backPath) : navigate(-1)} 
+                  aria-label="પાછા જાઓ"
+                  class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:scale-95 transition-all"
+                >
+                  <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+                </button>
+              ) : null}
+              
+              <Link to="/" class="flex items-center gap-1.5 shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm">
+                  <span class="material-symbols-outlined text-[20px]">spa</span>
+                </div>
+                <div class="flex flex-col leading-none">
+                  <span class="font-headline-sm text-headline-sm text-primary tracking-tight">Saheli</span>
+                  <span class="font-label-sm text-[10px] text-secondary font-semibold uppercase tracking-wider">સહેલી</span>
+                </div>
+              </Link>
+
+              {title ? (
+                <span class="font-label-md text-label-md font-semibold text-on-surface truncate ml-1">
+                  {title}
+                </span>
+              ) : (
+                <Link to="/more" class="min-h-[36px] px-2 flex items-center gap-1 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface">
+                  <span class="font-label-md text-label-md font-semibold text-primary">Seller</span>
+                  <span class="material-symbols-outlined text-[16px] text-on-surface-variant">arrow_drop_down</span>
+                </Link>
+              )}
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button 
+                onClick={() => speakVernacular(title || 'સહેલી કારીગર સહાયક')} 
+                class="min-h-[40px] px-2.5 py-1.5 flex items-center gap-1 rounded-full bg-tertiary text-on-tertiary shadow-[0_1px_4px_rgba(0,0,0,0.08)] active:scale-95 transition-transform"
+              >
+                <span class="material-symbols-outlined text-[18px]">volume_up</span>
+                <span class="font-label-sm text-label-sm font-semibold">સુણો</span>
+              </button>
+
+              <div class="flex items-center bg-surface-container rounded-full p-0.5 text-on-surface-variant font-label-sm text-label-sm">
+                <button onClick={() => setLang('EN')} class={`px-2 py-1 rounded-full ${lang === 'EN' ? 'bg-primary text-on-primary font-semibold' : ''}`}>EN</button>
+                <button onClick={() => setLang('HI')} class={`px-1.5 py-1 rounded-full ${lang === 'HI' ? 'bg-primary text-on-primary font-semibold' : ''}`}>हिं</button>
+                <button onClick={() => setLang('GU')} class={`px-1.5 py-1 rounded-full ${lang === 'GU' ? 'bg-primary text-on-primary font-semibold' : ''}`}>ગુ</button>
+              </div>
+
+              <Link to="/more" class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-0.5 flex-shrink-0">
+                <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+              </Link>
+            </div>
+          </div>
+        </header>
+      );
+    }
+
+    // --- Global Bottom Navigation ---
+    function AppNavBar() {
+      const location = useLocation();
+      const current = location.pathname;
+
+      const navItems = [
+        { path: "/", label: "Home", sub: "હોમ", icon: "storefront" },
+        { path: "/requests", label: "Requests", sub: "અનુરુદ્ધ", icon: "notifications", badge: "3" },
+        { path: "/orders", label: "Orders", sub: "ઓર્ડર", icon: "assignment" },
+        { path: "/listings", label: "Listings", sub: "હુનર", icon: "grid_view" },
+        { path: "/more", label: "More", sub: "અન્ય", icon: "more_horiz" },
+      ];
+
+      return (
+        <nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/95 backdrop-blur-xl shadow-[0_-4px_16px_rgba(43,34,48,0.08)]">
+          <div class="flex justify-around items-center h-16 px-1">
+            {navItems.map((item) => {
+              const isActive = (item.path === "/" && current === "/") || (item.path !== "/" && current.startsWith(item.path));
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  class={`relative flex flex-col items-center justify-center min-w-[56px] min-h-[48px] py-1 transition-colors ${
+                    isActive ? 'text-primary font-bold' : 'text-on-surface-variant hover:text-on-surface'
+                  }`}
+                >
+                  <div class="relative">
+                    <span class={`material-symbols-outlined text-[24px] ${isActive ? 'scale-110' : ''}`}>
+                      {item.icon}
+                    </span>
+                    {item.badge ? (
+                      <span class="absolute -top-1 -right-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[10px] font-bold flex items-center justify-center leading-none">
+                        {item.badge}
+                      </span>
+                    ) : null}
+                  </div>
+                  <span class="font-label-sm text-[11px] leading-tight mt-0.5">{item.label}</span>
+                  <span class="font-label-sm text-[9px] text-on-surface-variant leading-none">{item.sub}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 1: Seller Dashboard (Home)
+    // ==========================================
+    function ScreenDashboard() {
+      const [isAccepting, setIsAccepting] = useState(true);
+      const [isPlayingAudio, setIsPlayingAudio] = useState(false);
+      const navigate = useNavigate();
+
+      return (
+        <div class="flex flex-col min-h-screen">
+          <AppHeader />
+          <main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen">
+            <div class="flex flex-col w-full px-gutter space-y-space-md pb-6 pt-2">
+              
+              {/* Artisan Welcome & Audio Greeting Header */}
+              <div class="flex items-center justify-between pt-1">
+                <div class="flex items-center gap-space-sm">
+                  <div class="relative">
+                    <img 
+                      class="w-12 h-12 rounded-full object-cover shadow-sm bg-surface-variant" 
+                      alt="Sunita Patel"
+                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkw3OaTIUqYWZg3-ageM1Si2Q1dujMGY40YBkFFl31seVI06WCks6OFDB0bKWs-dFQ5j34qQyE2EV89dwUPhH4TOIUtl46hIVJrY8untSFmm_xzz-_vDA8VsD4axmxUMl3a0k5qyG2UWk1GQwgA0A8PkCmyJWTFOrqA9-dcX2ro5UwJ8I7ks4Q9EL1aTdqsWmdKJsfnEx2RN_ZBFfv0znJQ6CM7tNR82eCa-vWt4co5iQQHMJzlRpGSw"
+                    />
+                    <span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-tertiary-container rounded-full flex items-center justify-center shadow-sm">
+                      <span class="w-2 h-2 bg-on-tertiary-container rounded-full"></span>
+                    </span>
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-1.5">
+                      <h1 class="font-headline-sm text-headline-sm text-on-surface">સુનીતાબેન પટેલ</h1>
+                      <span class="font-label-sm text-label-sm text-on-surface-variant font-medium">(Sunita)</span>
+                    </div>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+                      <span class="material-symbols-outlined text-[15px] text-primary">location_on</span>
+                      <span>Mundra Cluster • મુન્દ્રા</span>
+                    </p>
+                  </div>
+                </div>
+                <button 
+                  onClick={() => speakVernacular("નમસ્તે સુનીતાબેન. તમારી પાસે ૩ નવા ઓર્ડર વિનંતીઓ ઉપલબ્ધ છે.")}
+                  aria-label="Help & Guidance" 
+                  class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary active:scale-95 transition-transform"
+                >
+                  <span class="material-symbols-outlined text-[22px]">help_outline</span>
+                </button>
+              </div>
+
+              {/* Availability & Voice Notification Card */}
+              <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-sm">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="relative flex h-3 w-3">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary-fixed-dim opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-3 w-3 bg-tertiary-container"></span>
+                    </span>
+                    <div>
+                      <span class="font-label-md text-label-md text-on-surface block">Accepting Orders</span>
+                      <span class="font-label-sm text-[11px] text-on-surface-variant block">નવા ઓર્ડર સ્વીકાર્ય છે</span>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setIsAccepting(!isAccepting)}
+                    class={`relative inline-flex h-7 w-12 items-center rounded-full p-0.5 transition-colors focus:outline-none ${isAccepting ? 'bg-primary-container' : 'bg-outline-variant'}`}
+                  >
+                    <span class={`inline-block h-6 w-6 transform rounded-full bg-on-primary shadow transition-transform flex items-center justify-center ${isAccepting ? 'translate-x-5' : 'translate-x-0.5'}`}>
+                      <span class={`material-symbols-outlined text-[14px] ${isAccepting ? 'text-primary' : 'text-outline'}`}>
+                        {isAccepting ? 'check' : 'close'}
+                      </span>
+                    </span>
+                  </button>
+                </div>
+
+                {/* Voice Assistant Audio Banner */}
+                <div class="bg-surface-container-high rounded-xl p-2.5 flex items-center justify-between gap-2 shadow-sm">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <button 
+                      onClick={() => {
+                        setIsPlayingAudio(!isPlayingAudio);
+                        speakVernacular("૩ નવા ગ્રાહક વિનંતીઓ રાહ જોઈ રહ્યા છે.");
+                      }}
+                      class="w-9 h-9 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center flex-shrink-0 active:scale-95 shadow-sm"
+                    >
+                      <span class="material-symbols-outlined text-[19px]">
+                        {isPlayingAudio ? 'graphic_eq' : 'volume_up'}
+                      </span>
+                    </button>
+                    <div class="min-w-0">
+                      <p class="font-label-md text-label-md text-on-surface font-semibold truncate">સુણો: 3 નવા ગ્રાહક વિનંતીઓ</p>
+                      <p class="font-label-sm text-[11px] text-on-surface-variant truncate">3 new order requests waiting</p>
+                    </div>
+                  </div>
+                  <Link to="/requests" class="font-label-sm text-[11px] font-bold px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant whitespace-nowrap">
+                    જુઓ →
+                  </Link>
+                </div>
+              </div>
+
+              {/* Key Metrics / Bento 2x2 Grid */}
+              <div class="grid grid-cols-2 gap-space-sm">
+                <div 
+                  onClick={() => navigate('/requests')}
+                  class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between active:scale-[0.98] transition-all cursor-pointer"
+                >
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <span class="font-label-sm text-label-sm text-on-surface-variant font-medium">New Requests</span>
+                      <span class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[15px]">priority_high</span>
+                      </span>
+                    </div>
+                    <span class="font-label-sm text-[11px] text-on-surface-variant">નવા ઓર્ડર</span>
+                    <div class="font-headline-lg text-headline-lg text-primary mt-1 font-bold">3</div>
+                  </div>
+                  <div class="mt-2 bg-secondary-container rounded-lg p-1.5 flex items-start gap-1">
+                    <span class="material-symbols-outlined text-on-secondary-container text-[14px] mt-0.5 flex-shrink-0">timer</span>
+                    <span class="font-label-sm text-[10px] leading-tight text-on-secondary-container font-semibold">
+                      1h 40m left<br/><span class="font-normal opacity-90">1 કલાક બાકી</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div 
+                  onClick={() => navigate('/orders')}
+                  class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between active:scale-[0.98] transition-all cursor-pointer"
+                >
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Today's Jobs</span>
+                      <span class="w-6 h-6 rounded-full bg-surface-container-highest text-primary flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[15px]">calendar_today</span>
+                      </span>
+                    </div>
+                    <span class="font-label-sm text-[11px] text-on-surface-variant">આજના કામ</span>
+                    <div class="font-headline-lg text-headline-lg text-on-surface mt-1 font-bold">2</div>
+                  </div>
+                  <div class="mt-2 bg-surface-container space-y-1 rounded-lg p-1.5 text-on-surface">
+                    <div class="flex items-center gap-1 text-[11px] font-label-sm truncate">
+                      <span class="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>
+                      <span class="font-semibold">3:30 PM:</span> Mehendi
+                    </div>
+                    <div class="flex items-center gap-1 text-[11px] font-label-sm truncate">
+                      <span class="w-1.5 h-1.5 rounded-full bg-secondary flex-shrink-0"></span>
+                      <span class="font-semibold">5:00 PM:</span> Handover
+                    </div>
+                  </div>
+                </div>
+
+                <a href={`${SAKHI_PORTAL_HTML}?route=/`} class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Earnings</span>
+                      <span class="w-6 h-6 rounded-full bg-primary-fixed text-primary flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[15px]">payments</span>
+                      </span>
+                    </div>
+                    <span class="font-label-sm text-[11px] text-on-surface-variant">કુલ કમાણી</span>
+                    <div class="font-headline-sm text-headline-sm text-primary mt-1 font-bold">₹3,200</div>
+                    <span class="font-label-sm text-[10px] text-on-surface-variant">ઉપલબ્ધ બેલેન્સ</span>
+                  </div>
+                  <div class="mt-2 pt-2 bg-surface-container-low rounded-lg p-1.5">
+                    <div class="text-[10px] font-label-sm text-on-surface-variant mb-1">
+                      Pending: <strong class="text-on-surface font-semibold">₹1,150</strong>
+                    </div>
+                    <span class="w-full h-8 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-semibold flex items-center justify-center gap-1 shadow-sm">
+                      <span>View Payouts</span>
+                      <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+                    </span>
+                  </div>
+                </a>
+
+                <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Reputation</span>
+                      <span class="w-6 h-6 rounded-full bg-secondary-fixed text-secondary flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[15px]">verified</span>
+                      </span>
+                    </div>
+                    <span class="font-label-sm text-[11px] text-on-surface-variant">રેટિંગ</span>
+                    <div class="flex items-baseline gap-1 mt-1">
+                      <span class="font-headline-sm text-headline-sm text-on-surface font-bold">★ 4.6</span>
+                      <span class="font-label-sm text-[10px] text-on-surface-variant">(142)</span>
+                    </div>
+                  </div>
+                  <div class="mt-2 bg-surface-container rounded-lg p-1.5">
+                    <div class="flex items-center gap-1 text-secondary">
+                      <span class="material-symbols-outlined text-[14px]">military_tech</span>
+                      <span class="font-label-sm text-[10px] font-bold uppercase tracking-wider">Top Artisan</span>
+                    </div>
+                    <span class="font-label-sm text-[10px] text-on-surface-variant block leading-tight mt-0.5">શ્રેષ્ઠ સખી પ્રમાણ</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Operational Alerts Section */}
+              <div class="space-y-space-sm">
+                <div class="flex items-center justify-between">
+                  <h2 class="font-headline-sm text-headline-sm text-on-surface">Alerts & Actions</h2>
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">સૂચનાઓ</span>
+                </div>
+
+                {/* Low-Stock Alert Card */}
+                <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+                  <div class="flex items-start gap-space-sm">
+                    <div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <span class="material-symbols-outlined text-[20px]">warning</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-center justify-between">
+                        <span class="font-label-md text-label-md font-semibold text-on-surface">Low Material Alert</span>
+                        <span class="font-label-sm text-[10px] px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-bold">2 days left</span>
+                      </div>
+                      <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                        Raw Jute Yarn & Golden Threads stock is low in your workshop.
+                      </p>
+                      <p class="font-label-sm text-[11px] text-on-surface-variant">કચ્છી રેશમી દોરા ખૂટી રહ્યા છે</p>
+                      <div class="mt-3 flex items-center gap-2">
+                        <Link to="/raw-materials" class="h-9 px-3 rounded-xl bg-primary text-on-primary font-label-sm text-label-sm font-semibold flex items-center gap-1.5 active:scale-95 transition-transform shadow-sm">
+                          <span class="material-symbols-outlined text-[16px]">inventory_2</span>
+                          <span>Manage Raw Material</span>
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Listings Pending Approval Card */}
+                <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+                  <div class="flex items-start justify-between gap-space-sm mb-2">
+                    <div class="flex items-center gap-2">
+                      <div class="w-9 h-9 rounded-full bg-surface-container-highest text-primary flex items-center justify-center flex-shrink-0">
+                        <span class="material-symbols-outlined text-[19px]">fact_check</span>
+                      </div>
+                      <div>
+                        <h3 class="font-label-md text-label-md font-semibold text-on-surface">2 Crafts Under Review</h3>
+                        <p class="font-label-sm text-[11px] text-on-surface-variant">તપાસ હેઠળ કારીગરી (રાધાબેન)</p>
+                      </div>
+                    </div>
+                    <span class="font-label-sm text-[11px] px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-semibold">
+                      Pending
+                    </span>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-2 mt-2">
+                    <Link to="/listing-detail" class="bg-surface-container rounded-lg p-2 flex items-center gap-2">
+                      <img class="w-10 h-10 rounded-lg object-cover flex-shrink-0 bg-surface-variant" alt="Mirror Cushion" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyT1GfoMgcyEQmPaEqRF0oCpp3wEvqYF5xamL2TNyc-0HgUpvZExPHZe-zVU_QJlvc2RJ7Tq2gSlaIOeIG8A-YMJil1bMexMo911HZsR7Z6SKgi_9xqsGm-29hKKu5HOENqKqgVhgU8U_oqEtpL2hRBGirmVKVFrl8teF919YdBBhoBL2SwvqmMrFE2PvE0Q0xPJquNO9aAuHH9CssVJl_IAfp5nohGAcM44JCaHQRzaDiWeSVul1PKA"/>
+                      <div class="min-w-0">
+                        <span class="font-label-sm text-label-sm font-semibold text-on-surface truncate block">Mirror Kurti</span>
+                        <span class="font-label-sm text-[10px] text-on-surface-variant block">₹1,450 • તપાસ બાકી</span>
+                      </div>
+                    </Link>
+                    <div class="bg-surface-container rounded-lg p-2 flex items-center gap-2">
+                      <img class="w-10 h-10 rounded-lg object-cover flex-shrink-0 bg-surface-variant" alt="Bandhani Stole" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByetQfOB-LhbLd-EKIG_BmwaJZw1AF4E9voiDGVa0UgUwZt-kfg-8TemGgi4xoFqX4vWDko5z3vtjc_MVBrMeN0N03XtDqC5h5L-ZquHncsUfizxrVmv45trchBkzrVEVYZY-bTXeEgMOFPN1blmvA2_c7rJZKrRmZmR4I5wM-TjApVA0PkZ4IMve6JQI1NsoveUjxhrre8Pm-eeEfvDakPYJo9ZnDgS6sMtaKWouCHWUELCZQPVFtGg"/>
+                      <div class="min-w-0">
+                        <span class="font-label-sm text-label-sm font-semibold text-on-surface truncate block">Bandhani Stole</span>
+                        <span class="font-label-sm text-[10px] text-on-surface-variant block">₹890 • બાંધણી</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mt-2 text-[11px] font-label-sm text-on-surface-variant flex items-center justify-between">
+                    <span>Reviewed by Sub-leader Radha ben</span>
+                    <Link to="/listing-detail" class="text-primary font-semibold">Details →</Link>
+                  </div>
+                </div>
+              </div>
+
+              {/* Quick Actions Shortcuts */}
+              <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+                <span class="font-label-sm text-label-sm text-on-surface-variant block mb-2 font-medium">Quick Actions • ત્વરિત કાર્યો</span>
+                <div class="grid grid-cols-4 gap-2 text-center">
+                  <Link to="/new-listing" class="flex flex-col items-center gap-1 p-1 rounded-lg hover:bg-surface-container active:scale-95 transition-all">
+                    <div class="w-11 h-11 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-sm">
+                      <span class="material-symbols-outlined text-[20px]">add_a_photo</span>
+                    </div>
+                    <span class="font-label-sm text-[11px] text-on-surface font-semibold leading-tight">Add Craft</span>
+                    <span class="font-label-sm text-[9px] text-on-surface-variant">નવી બનાવટ</span>
+                  </Link>
+
+                  <Link to="/dispatch-urgent" class="flex flex-col items-center gap-1 p-1 rounded-lg hover:bg-surface-container active:scale-95 transition-all">
+                    <div class="w-11 h-11 rounded-full bg-surface-container text-primary flex items-center justify-center shadow-sm">
+                      <span class="material-symbols-outlined text-[20px]">electric_bolt</span>
+                    </div>
+                    <span class="font-label-sm text-[11px] text-on-surface font-semibold leading-tight">Live Dispatch</span>
+                    <span class="font-label-sm text-[9px] text-on-surface-variant">લાઇવ ડિસ્પેચ</span>
+                  </Link>
+
+                  <Link to="/stock-management" class="flex flex-col items-center gap-1 p-1 rounded-lg hover:bg-surface-container active:scale-95 transition-all">
+                    <div class="w-11 h-11 rounded-full bg-surface-container text-primary flex items-center justify-center shadow-sm">
+                      <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+                    </div>
+                    <span class="font-label-sm text-[11px] text-on-surface font-semibold leading-tight">Inventory</span>
+                    <span class="font-label-sm text-[9px] text-on-surface-variant">સ્ટોક સંચાલન</span>
+                  </Link>
+
+                  <Link to="/custom-orders" class="flex flex-col items-center gap-1 p-1 rounded-lg hover:bg-surface-container active:scale-95 transition-all">
+                    <div class="w-11 h-11 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant flex items-center justify-center shadow-sm">
+                      <span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+                    </div>
+                    <span class="font-label-sm text-[11px] text-on-surface font-semibold leading-tight">Custom Work</span>
+                    <span class="font-label-sm text-[9px] text-on-surface-variant">વિશેષ ઓર્ડર</span>
+                  </Link>
+                </div>
+              </div>
+
+            </div>
+          </main>
+          <AppNavBar />
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 2: Requests Inbox
+    // ==========================================
+    function ScreenRequests() {
+      const [filterTab, setFilterTab] = useState('orders');
+      const navigate = useNavigate();
+
+      return (
+        <div class="flex flex-col min-h-screen">
+          <AppHeader title="Requests Inbox" />
+          <main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen">
+            <div class="flex flex-col w-full">
+              {/* Header Guidance Banner */}
+              <div class="px-gutter pt-space-md pb-space-sm flex items-center justify-between gap-space-sm bg-surface-container-low">
+                <div class="flex items-center gap-space-sm min-w-0">
+                  <div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant flex-shrink-0">
+                    <span class="material-symbols-outlined text-[22px]">inbox</span>
+                  </div>
+                  <div class="min-w-0">
+                    <h1 class="font-headline-sm text-headline-sm text-on-surface truncate">Requests Inbox</h1>
+                    <p class="font-label-sm text-label-sm text-on-surface-variant truncate">નવા ઓર્ડર અને બુકિંગ સ્વીકારો</p>
+                  </div>
+                </div>
+                <button 
+                  onClick={() => speakVernacular("નવા ઓર્ડર સ્વીકારવા માટે નીચેની વિગતો જુઓ")}
+                  class="min-h-[44px] px-space-md py-1.5 rounded-full bg-tertiary-container text-on-tertiary flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform flex-shrink-0"
+                >
+                  <span class="material-symbols-outlined text-[18px]">volume_up</span>
+                  <span class="font-label-sm text-label-sm font-semibold">સુણો</span>
+                </button>
+              </div>
+
+              {/* Tabs */}
+              <div class="w-full overflow-x-auto scrollbar-none py-space-sm px-gutter bg-surface flex items-center gap-space-xs">
+                <button 
+                  onClick={() => setFilterTab('orders')}
+                  class={`flex items-center gap-1.5 px-3.5 py-2 rounded-full whitespace-nowrap shadow-sm min-h-[44px] ${filterTab === 'orders' ? 'bg-primary text-on-primary' : 'bg-surface-container-high text-on-surface-variant'}`}
+                >
+                  <span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+                  <span class="font-label-md text-label-md">Orders to Accept</span>
+                  <span class="w-5 h-5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[11px] font-bold flex items-center justify-center">2</span>
+                </button>
+                <button 
+                  onClick={() => setFilterTab('bookings')}
+                  class={`flex items-center gap-1.5 px-3.5 py-2 rounded-full whitespace-nowrap min-h-[44px] ${filterTab === 'bookings' ? 'bg-primary text-on-primary' : 'bg-surface-container-high text-on-surface-variant'}`}
+                >
+                  <span class="material-symbols-outlined text-[18px]">calendar_month</span>
+                  <span class="font-label-md text-label-md">Bookings</span>
+                  <span class="w-5 h-5 rounded-full bg-surface-variant text-on-surface-variant font-label-sm text-[11px] font-semibold flex items-center justify-center">1</span>
+                </button>
+                <Link 
+                  to="/custom-orders"
+                  class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface whitespace-nowrap min-h-[44px]"
+                >
+                  <span class="material-symbols-outlined text-[18px]">auto_fix_high</span>
+                  <span class="font-label-md text-label-md">Custom Work</span>
+                  <span class="w-5 h-5 rounded-full bg-surface-variant text-on-surface-variant font-label-sm text-[11px] font-semibold flex items-center justify-center">3</span>
+                </Link>
+                <Link 
+                  to="/dispatch-urgent"
+                  class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface whitespace-nowrap min-h-[44px]"
+                >
+                  <span class="material-symbols-outlined text-[18px]">electric_bolt</span>
+                  <span class="font-label-md text-label-md">Live Dispatch</span>
+                  <span class="w-5 h-5 rounded-full bg-surface-variant text-on-surface-variant font-label-sm text-[11px] font-semibold flex items-center justify-center">1</span>
+                </Link>
+              </div>
+
+              {/* Feed Cards */}
+              <div class="px-gutter pt-space-sm pb-space-lg flex flex-col gap-space-md">
+                
+                {/* URGENT EXPIRING CARD */}
+                <article class="bg-surface-container-lowest rounded-xl p-space-md shadow-md flex flex-col gap-space-sm relative overflow-hidden">
+                  <div class="p-2.5 rounded-lg bg-error-container text-on-error-container flex items-center justify-between">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                      <span class="material-symbols-outlined text-error text-[18px] animate-pulse">crisis_alert</span>
+                      <span class="font-label-sm text-label-sm font-bold text-error tracking-tight truncate">Accept within 17m 42s! • ૧૮ મિનિટ બાકી</span>
+                    </div>
+                    <span class="w-2.5 h-2.5 rounded-full bg-error animate-ping"></span>
+                  </div>
+
+                  <div class="flex items-start justify-between gap-space-sm">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <div class="w-11 h-11 rounded-full bg-secondary-fixed flex items-center justify-center font-headline-sm text-headline-sm text-on-secondary-fixed-variant font-bold flex-shrink-0">
+                        KR
+                      </div>
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                          <span class="font-headline-sm text-headline-sm text-on-surface truncate">Kiran R.</span>
+                          <span class="material-symbols-outlined text-[16px] text-tertiary">verified</span>
+                        </div>
+                        <div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+                          <span class="material-symbols-outlined text-[14px]">location_on</span>
+                          <span class="truncate">Mundra Hub • 1.2 km away</span>
+                        </div>
+                      </div>
+                    </div>
+                    <button onClick={() => speakVernacular("લિપ્પણ મિરર પ્લેટ ઓર્ડર, કિંમત ₹૧,૪૫૦")} class="w-10 h-10 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shadow-sm active:scale-95 transition-transform">
+                      <span class="material-symbols-outlined text-[20px]">volume_up</span>
+                    </button>
+                  </div>
+
+                  <div class="flex gap-3 bg-surface-container-low p-2.5 rounded-lg">
+                    <img class="w-16 h-16 rounded-lg object-cover flex-shrink-0" alt="Lippan plate" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApGqq4dzrTHYbQCkBVf-BLo80RBvaCnsPT-GPxt8Efw0-tFvac33GUHyiNwcclyAlfLakHryfP9o8NXyHLzcsn6VP3LWThWP9D-iECLqd8QTs1PKg4qWn_uiLJW3F1bt6J8XJRRvde2sNORY2JYIOIoJ4mAM6Umd9o4BAaw9PeT6TxUa3ruirHd2pMJIOK5gYIl8eR1Du-Ri2kx6aVkVicPI5pZXs-96E1mkxy7g0j4FpHxkwp_5Lhyw"/>
+                    <div class="flex flex-col justify-center min-w-0 flex-1">
+                      <p class="font-label-md text-label-md text-on-surface truncate">Handcrafted Lippan Mirror Wall Plate</p>
+                      <p class="font-body-sm text-body-sm text-on-surface-variant">Size: 12 inch • Qty: 1</p>
+                      <div class="flex items-center gap-2 mt-0.5">
+                        <span class="font-headline-sm text-headline-sm text-primary font-bold">₹1,450</span>
+                        <span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-[10px] font-semibold flex items-center gap-0.5">
+                          <span class="material-symbols-outlined text-[12px]">security</span> UPI Guaranteed
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-12 gap-2 pt-1">
+                    <button onClick={() => alert("ઓર્ડર નકારવામાં આવ્યો.")} class="col-span-3 min-h-[48px] rounded-xl bg-surface-container-high text-error font-label-md text-label-md font-bold flex items-center justify-center gap-1 active:scale-95 transition-transform">
+                      <span>મના કરો</span>
+                    </button>
+                    <Link to="/order-details" class="col-span-9 min-h-[48px] rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-transform">
+                      <span class="material-symbols-outlined text-[20px]">check_circle</span>
+                      <span>Accept / સ્વીકારો</span>
+                    </Link>
+                  </div>
+                </article>
+
+                {/* CARD 2: STANDARD CHANIYA CHOLI */}
+                <article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+                    <div class="flex items-center gap-1.5 text-on-secondary-container bg-secondary-fixed px-2.5 py-1 rounded-full font-semibold">
+                      <span class="material-symbols-outlined text-[15px]">schedule</span>
+                      <span>Accept within 3h 20m</span>
+                    </div>
+                    <span class="font-label-sm text-label-sm text-tertiary font-medium">Standard Delivery</span>
+                  </div>
+
+                  <div class="flex items-start justify-between gap-space-sm">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <div class="w-11 h-11 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-headline-sm text-headline-sm font-bold flex-shrink-0">
+                        MS
+                      </div>
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                          <span class="font-headline-sm text-headline-sm text-on-surface truncate">Meena S.</span>
+                          <span class="material-symbols-outlined text-[16px] text-tertiary">verified</span>
+                        </div>
+                        <div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+                          <span class="material-symbols-outlined text-[14px]">location_on</span>
+                          <span class="truncate">Bhuj Road • 3.5 km away</span>
+                        </div>
+                      </div>
+                    </div>
+                    <button onClick={() => speakVernacular("કચ્છી ચણિયા ચોળી, ₹૩,૮૦૦")} class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center shadow-sm">
+                      <span class="material-symbols-outlined text-[20px]">volume_up</span>
+                    </button>
+                  </div>
+
+                  <div class="flex gap-3 bg-surface-container-low p-2.5 rounded-lg">
+                    <img class="w-16 h-16 rounded-lg object-cover flex-shrink-0" alt="Chaniya Choli" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIwR6vOMNq6YvFVltLENgSgAVOVGfXR9i2jQbuefheWrAlnFwtU-PVOz71DFD2G5CClHVOklEc9Zpe3FHpwDYKR0poA5fk8e6lGFJzVtslZ0l5k3mPq4YYYDwxTpofjPyXoBviGLLGDkJsw7rjfjENG-axLvscS_SJ72zrTxAc61L8-Isl8vJOUu1SUzG87j0oFjfM9H0nXvSkTRowiBur-c6-lKOTcq5q6gg8bH-SihNJbf3BKZ_ItA"/>
+                    <div class="flex flex-col justify-center min-w-0 flex-1">
+                      <p class="font-label-md text-label-md text-on-surface truncate">Embroidered Kutch Chaniya Choli</p>
+                      <p class="font-body-sm text-body-sm text-on-surface-variant">Set of 2 • Festive Ready</p>
+                      <div class="flex items-center gap-2 mt-0.5">
+                        <span class="font-headline-sm text-headline-sm text-primary font-bold">₹3,800</span>
+                        <span class="px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label-sm text-[10px] font-semibold">
+                          Deposit ₹1,900 Paid
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-12 gap-2 pt-1">
+                    <Link to="/custom-negotiation" class="col-span-4 min-h-[48px] rounded-xl bg-surface-container-high text-primary font-label-md text-label-md font-bold flex items-center justify-center gap-1.5 active:scale-95 transition-transform">
+                      <span class="material-symbols-outlined text-[18px]">chat</span>
+                      <span>ચર્ચા / Chat</span>
+                    </Link>
+                    <Link to="/order-details" class="col-span-8 min-h-[48px] rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg font-bold flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-transform">
+                      <span class="material-symbols-outlined text-[20px]">thumb_up</span>
+                      <span>Accept / સ્વીકારો</span>
+                    </Link>
+                  </div>
+                </article>
+
+                {/* CARD 3: BOOKING PREVIEW */}
+                <article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+                    <div class="flex items-center gap-1.5 text-on-tertiary-container bg-tertiary-container/10 px-2.5 py-1 rounded-full font-semibold">
+                      <span class="material-symbols-outlined text-[15px] text-tertiary">event_upcoming</span>
+                      <span class="text-tertiary">Booking Request • કાલ 4:00 PM</span>
+                    </div>
+                    <span class="font-label-sm text-label-sm text-on-surface-variant">5h 10m left</span>
+                  </div>
+
+                  <div class="flex items-start justify-between gap-space-sm">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <div class="w-11 h-11 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center font-headline-sm text-headline-sm font-bold flex-shrink-0">
+                        PV
+                      </div>
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                          <span class="font-headline-sm text-headline-sm text-on-surface truncate">Pooja V.</span>
+                          <span class="px-1.5 py-0.5 rounded bg-surface-variant text-[10px] font-semibold text-on-surface-variant">At-Home</span>
+                        </div>
+                        <div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+                          <span class="material-symbols-outlined text-[14px]">home_pin</span>
+                          <span class="truncate">Adani Port Colony • 2.0 km</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="flex gap-3 bg-surface-container-low p-2.5 rounded-lg">
+                    <img class="w-16 h-16 rounded-lg object-cover flex-shrink-0" alt="Mehendi" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAacv8Yw7Un6Y_l4FSfLopXvHhvOs62AnUjjIjUxhuywfNhK8bRzVx_zR614Q_kCPmtCU3eAfGL_m9rnv4bMiUWIZHA4_hWOhTTyHjh58IXsHgz2bQEvIb_Qz1tzMU8-5EdUUlDEIlmIt21uZyev6ZiLr7xcQn7exfAuHPSV0m1F35FKkZ6Y369vBjLsMVr2FcOY-VuQTZCT3GWfprKq1cCNqqaFMI9XPeEkxU1sDU9KwIMVYe5G98iNQ"/>
+                    <div class="flex flex-col justify-center min-w-0 flex-1">
+                      <p class="font-label-md text-label-md text-on-surface truncate">Bridal Mehendi Mehndi Design</p>
+                      <p class="font-body-sm text-body-sm text-on-surface-variant">Both Hands & Feet • 2-3 Hours</p>
+                      <div class="flex items-center justify-between mt-0.5">
+                        <span class="font-headline-sm text-headline-sm text-primary font-bold">₹2,200</span>
+                        <span class="font-label-sm text-label-sm text-on-surface-variant">Tomorrow 4 PM</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-12 gap-2 pt-1">
+                    <Link to="/order-tracking" class="col-span-12 min-h-[48px] rounded-xl bg-tertiary-container text-on-tertiary font-label-lg text-label-lg font-bold flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-transform">
+                      <span class="material-symbols-outlined text-[20px]">done_all</span>
+                      <span>Confirm & Track Service</span>
+                    </Link>
+                  </div>
+                </article>
+
+              </div>
+            </div>
+          </main>
+          <AppNavBar />
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 3: Live Dispatch & Urgent Countdown
+    // ==========================================
+    function ScreenDispatchUrgent() {
+      const [secondsRemaining, setSecondsRemaining] = useState(84);
+      const [simState, setSimState] = useState('normal'); // 'normal', 'conflict', 'accepted'
+      const [confirmed, setConfirmed] = useState(false);
+      const navigate = useNavigate();
+
+      const totalDuration = 90;
+      const fullCircumference = 326.72;
+      const offset = fullCircumference - (secondsRemaining / totalDuration) * fullCircumference;
+
+      useEffect(() => {
+        const interval = setInterval(() => {
+          setSecondsRemaining((prev) => {
+            if (prev > 0) return prev - 1;
+            clearInterval(interval);
+            setSimState('accepted');
+            return 0;
+          });
+        }, 1000);
+        return () => clearInterval(interval);
+      }, []);
+
+      return (
+        <div class="flex flex-col min-h-screen bg-surface">
+          <AppHeader title="Live Dispatch" showBack={true} backPath="/requests" />
+          <main class="flex flex-col relative w-full pt-16 pb-12 bg-surface min-h-screen">
+            <div class="flex flex-col w-full relative pb-8 px-4 pt-3">
+              
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-tertiary-container text-on-tertiary-container shadow-sm">
+                  <span class="material-symbols-outlined text-[18px] animate-pulse">volume_up</span>
+                  <span class="font-label-sm text-label-sm tracking-wide font-medium">નવી બુકિંગ: દુલ્હન મહેંદી - મુન્દ્રા</span>
+                </div>
+                <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container">
+                  <span class="material-symbols-outlined text-[16px]">bolt</span>
+                  <span class="font-label-sm text-label-sm uppercase tracking-wider font-bold">Live Request</span>
+                </div>
+              </div>
+
+              {/* Countdown ring */}
+              <div class="flex flex-col items-center justify-center py-2 relative">
+                <div class="relative w-36 h-36 flex items-center justify-center">
+                  <svg class="w-full h-full -rotate-90 transform" viewBox="0 0 120 120">
+                    <circle class="stroke-surface-container-highest" cx="60" cy="60" fill="transparent" r="52" strokeWidth="8"></circle>
+                    <circle 
+                      class="stroke-secondary" 
+                      cx="60" 
+                      cy="60" 
+                      fill="transparent" 
+                      r="52" 
+                      strokeDasharray="326.72" 
+                      strokeDashoffset={offset} 
+                      strokeLinecap="round" 
+                      strokeWidth="8"
+                      style={{ transition: 'stroke-dashoffset 1s linear' }}
+                    ></circle>
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                    <span class="font-display-lg-mobile text-display-lg-mobile text-primary font-bold tracking-tight">
+                      {secondsRemaining}s
+                    </span>
+                    <span class="font-label-sm text-label-sm text-on-surface-variant font-medium mt-[-2px]">શેષ સમય</span>
+                  </div>
+                </div>
+                <p class="font-label-md text-label-md text-error font-semibold mt-2 flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[18px]">alarm</span>
+                  <span>Hurry! Offer expires in {secondsRemaining}s / ત્વરિત નિર્ણય લો</span>
+                </p>
+              </div>
+
+              {/* Specification Card */}
+              <div class="w-full bg-surface-container-lowest rounded-xl shadow-md p-4 mb-4 mt-2">
+                <div class="flex items-start justify-between gap-2 pb-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-primary shrink-0 shadow-sm">
+                      <span class="material-symbols-outlined text-[28px]">brush</span>
+                    </div>
+                    <div>
+                      <span class="font-label-sm text-label-sm text-primary font-semibold uppercase tracking-wider">Instant Dispatch</span>
+                      <h2 class="font-headline-sm text-headline-sm text-on-surface leading-tight font-bold">Bridal Mehendi</h2>
+                      <p class="font-body-sm text-body-sm text-on-surface-variant">દુલ્હન મહેંદી ઓર્ડર</p>
+                    </div>
+                  </div>
+                  <div class="flex flex-col items-end">
+                    <span class="font-headline-md text-headline-md font-bold text-primary tracking-tight">₹1,800</span>
+                    <span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-medium">₹200 Bonus</span>
+                  </div>
+                </div>
+
+                <div class="space-y-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant shrink-0">
+                      <span class="material-symbols-outlined text-[20px]">schedule</span>
+                    </div>
+                    <div>
+                      <span class="font-label-md text-label-md text-on-surface font-semibold">Today at 5:00 PM</span>
+                      <p class="font-body-sm text-body-sm text-on-surface-variant">આજે સાંજે ૫:૦૦ વાગ્યે (૪૫ મિનિટ બાકી)</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant shrink-0">
+                      <span class="material-symbols-outlined text-[20px]">near_me</span>
+                    </div>
+                    <div>
+                      <span class="font-label-md text-label-md text-on-surface font-semibold">2.4 km from your workshop</span>
+                      <p class="font-body-sm text-body-sm text-on-surface-variant">Shakti Nagar, Mundra</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* State Variants Demo */}
+              <div class="mb-4">
+                <span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Simulate Edge Cases:</span>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button onClick={() => setSimState('normal')} class={`py-1.5 px-2 rounded text-xs font-semibold ${simState === 'normal' ? 'bg-primary text-on-primary' : 'bg-surface-container'}`}>Normal</button>
+                  <button onClick={() => setSimState('conflict')} class={`py-1.5 px-2 rounded text-xs font-semibold ${simState === 'conflict' ? 'bg-secondary text-on-secondary' : 'bg-surface-container'}`}>Clash Risk</button>
+                  <button onClick={() => setSimState('accepted')} class={`py-1.5 px-2 rounded text-xs font-semibold ${simState === 'accepted' ? 'bg-error text-on-error' : 'bg-surface-container'}`}>Taken</button>
+                </div>
+              </div>
+
+              {simState === 'conflict' && (
+                <div class="p-3 mb-4 rounded-xl bg-secondary-fixed/50 text-on-surface shadow-sm">
+                  <h4 class="font-label-md text-label-md font-bold text-on-surface">Time Clash Warning / સમય વિવાદ</h4>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                    Overlaps with Stitching Handover (5:30 PM). Accepting may risk delay penalty.
+                  </p>
+                </div>
+              )}
+
+              {simState === 'accepted' && (
+                <div class="p-3 mb-4 rounded-xl bg-surface-container-high text-on-surface shadow-sm">
+                  <h4 class="font-label-md text-label-md font-bold text-on-surface">Job Closed / કાર્ય પૂર્ણ</h4>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                    This request was accepted 8 seconds ago by <strong>Radhaben (Mundra Cluster)</strong>.
+                  </p>
+                </div>
+              )}
+
+              {/* Action CTAs */}
+              <div class="flex flex-col gap-2.5 mb-6">
+                <button 
+                  disabled={simState === 'accepted'}
+                  onClick={() => {
+                    setConfirmed(true);
+                    speakVernacular("ઓર્ડર સ્વીકારાયો! ગ્રાહક લોકેશન અનલૉક થયું.");
+                    setTimeout(() => navigate('/order-tracking'), 1000);
+                  }}
+                  class={`w-full h-14 rounded-xl font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition-transform ${
+                    simState === 'accepted' 
+                      ? 'bg-surface-dim text-on-surface-variant opacity-60 cursor-not-allowed'
+                      : confirmed 
+                      ? 'bg-tertiary text-on-tertiary' 
+                      : 'bg-tertiary-container text-on-tertiary-container'
+                  }`}
+                >
+                  <span class="material-symbols-outlined text-[24px]">
+                    {confirmed ? 'done_all' : 'check_circle'}
+                  </span>
+                  <span>{confirmed ? "Booking Confirmed!" : "Accept Job (₹1,800) • કાર્ય સ્વીકારો"}</span>
+                </button>
+
+                {simState !== 'accepted' && (
+                  <button 
+                    onClick={() => navigate('/requests')}
+                    class="w-full h-12 bg-surface-container-lowest text-error rounded-xl font-label-md text-label-md font-semibold flex items-center justify-center gap-1 shadow-sm active:scale-[0.98] transition-transform"
+                  >
+                    <span class="material-symbols-outlined text-[20px]">cancel</span>
+                    <span>Decline Request / છોડો</span>
+                  </button>
+                )}
+              </div>
+
+            </div>
+          </main>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 4: Orders Management
+    // ==========================================
+    function ScreenOrders() {
+      const [orderCountModal, setOrderCountModal] = useState(false);
+      const [selectedOrder, setSelectedOrder] = useState('#SH-10482');
+      const [pieces, setPieces] = useState(14);
+      const [qrModal, setQrModal] = useState(false);
+      const navigate = useNavigate();
+
+      return (
+        <div class="flex flex-col min-h-screen">
+          <AppHeader title="Orders / ઓર્ડર" />
+          <main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen">
+            <div class="flex flex-col w-full">
+              
+              {/* Audio Banner */}
+              <div class="px-gutter pt-space-md pb-space-sm">
+                <div class="bg-surface-container-high rounded-xl p-space-md flex items-center justify-between shadow-sm">
+                  <div class="flex items-center gap-space-sm min-w-0">
+                    <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary flex-shrink-0 shadow-sm">
+                      <span class="material-symbols-outlined text-[22px]">assignment_turned_in</span>
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-headline-sm text-headline-sm text-on-surface truncate">તમારા ઓર્ડર (Orders)</span>
+                      <span class="font-body-sm text-body-sm text-on-surface-variant truncate">4 ચાલુ • ₹8,800 ની ચુકવણી બાકી</span>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => speakVernacular("તમારા ચાર સક્રિય ઓર્ડર છે. અનિતાજી અને રમેશભાઈના ઓર્ડર મહત્વપૂર્ણ છે.")}
+                    class="min-h-[44px] px-3 py-1.5 flex items-center gap-1 rounded-full bg-tertiary-container text-on-tertiary shadow-sm active:scale-95 transition-transform shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-[20px]">volume_up</span>
+                    <span class="font-label-sm text-label-sm font-semibold">સાંભળો</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Status Filter Chips */}
+              <div class="w-full overflow-x-auto pb-space-xs px-gutter scrollbar-none">
+                <div class="flex items-center gap-space-xs min-w-max py-1">
+                  <button class="min-h-[44px] px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md flex items-center gap-1.5 shadow-sm">
+                    <span>Active (4)</span>
+                    <span class="font-label-sm text-label-sm text-primary-fixed bg-on-primary-fixed/20 px-2 py-0.5 rounded-full">ચાલુ</span>
+                  </button>
+                  <button class="min-h-[44px] px-4 py-2 rounded-full bg-surface-container-highest text-on-surface-variant font-label-md text-label-md">
+                    <span>Needs action (2)</span>
+                  </button>
+                  <button class="min-h-[44px] px-4 py-2 rounded-full bg-surface-container-highest text-on-surface-variant font-label-md text-label-md">
+                    <span>Completed (28)</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Order Cards List */}
+              <div class="px-gutter flex flex-col gap-space-md pb-space-xl pt-2">
+                
+                {/* CARD 1: Group Order */}
+                <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+                  <div class="flex items-start justify-between gap-space-xs">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="font-headline-sm text-headline-sm text-primary font-bold">#SH-10482</span>
+                        <span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-semibold">
+                          Due in 2 days
+                        </span>
+                      </div>
+                      <span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 block">Buyer: <strong>Anita G.</strong> (Ahmedabad)</span>
+                    </div>
+                    <span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-tertiary-container text-on-tertiary flex items-center gap-1 font-semibold">
+                      <span class="material-symbols-outlined text-[16px]">sync</span> In Progress
+                    </span>
+                  </div>
+
+                  <div class="flex gap-space-sm items-center bg-surface-container-low p-space-sm rounded-xl">
+                    <img class="w-16 h-16 rounded-lg object-cover flex-shrink-0" alt="Godhadi Quilt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUGdrFROuyrMRzzN8jB5V8DIbduQeS-0nL3tD-5vcOPLi45P1oM4qNrhpeNzqEwk3qq_z3pPTE4sPnsRVzwGwe63dMhltvLTEK7pjv3GUKPsWIphPlYD5lA79bx36R8U_Nh3PCZnjg_Z9bXlQt3w87AenFvhGcuDqpS2CYy6rlUg3QhSIj3zf4v8UI8BO0Qdv-QWkfyzLThUUAe_JrR9BCbSqpKnntMLnR4uXBzjD6Gosf2DthMOiPiQ"/>
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Patchwork Quilt (Godhadi)</span>
+                      <span class="font-body-sm text-body-sm text-on-surface-variant">કચ્છી હાથ-ભરત ગોદડી</span>
+                      <span class="font-label-md text-label-md text-secondary font-bold mt-0.5">₹4,000 Total Allocation</span>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col gap-1.5">
+                    <div class="flex items-center justify-between text-body-sm">
+                      <span class="font-label-md text-label-md text-on-surface">Quilt Production Progress</span>
+                      <span class="font-label-md text-label-md text-tertiary font-bold">{pieces} / 20 stitched</span>
+                    </div>
+                    <div class="w-full h-3 bg-surface-container-highest rounded-full overflow-hidden flex">
+                      <div class="h-full bg-tertiary-container rounded-full" style={{ width: `${(pieces/20)*100}%` }}></div>
+                    </div>
+                  </div>
+
+                  <div class="flex gap-space-xs">
+                    <button 
+                      onClick={() => setOrderCountModal(true)}
+                      class="min-h-[48px] flex-1 px-4 py-2.5 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 active:scale-98 transition-transform shadow-sm"
+                    >
+                      <span class="material-symbols-outlined text-[20px]">edit_note</span>
+                      <span>Update Progress / પ્રગતિ નોંધો</span>
+                    </button>
+                    <Link to="/order-details" class="min-h-[48px] px-3 rounded-xl bg-surface-container-high text-primary flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[22px]">visibility</span>
+                    </Link>
+                  </div>
+                </div>
+
+                {/* CARD 2: Custom Request Ready for Pickup */}
+                <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+                  <div class="flex items-start justify-between gap-space-xs">
+                    <div>
+                      <span class="font-headline-sm text-headline-sm text-primary font-bold">#SH-10399</span>
+                      <span class="font-body-sm text-body-sm text-on-surface-variant block">Buyer: <strong>Ramesh P.</strong> (Mundra)</span>
+                    </div>
+                    <span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container flex items-center gap-1 font-semibold">
+                      Ready for Pickup
+                    </span>
+                  </div>
+
+                  <div class="flex gap-space-sm items-center bg-surface-container-low p-space-sm rounded-xl">
+                    <img class="w-16 h-16 rounded-lg object-cover flex-shrink-0" alt="Rogan art" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCv_OZlatAlbWc9IVcSO6rrq-_3fdOjlSbouQEFG60GP1WRyz8W2eyJAiYXLnZNEEigWTU_9SUNV45jZszbDkkjAWtqBunjONaSU4uFIHgfuyQ66oiK-HJ_x90paQ0hUgh34tnIarNGSxHsudmncrXCKxyp665ZWlxaRXrbS9PIQipLb-0sCrklwKrrHNy60qAeLofrgA66UK_DiQxvfaslyRNutMEFOnYS2tzDfKnS_o5LqVpmz8vxw"/>
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">Custom Rogan Art Wall Hanging</span>
+                      <span class="font-body-sm text-body-sm text-on-surface-variant">₹3,200 (Advance Received)</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-space-xs">
+                    <a href="tel:+919876543210" class="min-h-[48px] flex-1 px-3 rounded-xl bg-surface-container-highest text-on-surface font-label-md text-label-md font-bold flex items-center justify-center gap-1.5 shadow-sm">
+                      <span class="material-symbols-outlined text-[20px] text-primary">call</span>
+                      <span>Call Buyer</span>
+                    </a>
+                    <button 
+                      onClick={() => setQrModal(true)}
+                      class="min-h-[48px] flex-1 px-3 rounded-xl bg-primary text-on-primary font-label-md text-label-md font-bold flex items-center justify-center gap-1.5 shadow-sm"
+                    >
+                      <span class="material-symbols-outlined text-[20px]">qr_code_2</span>
+                      <span>Pickup OTP QR</span>
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            {/* Modal: Update finished pieces */}
+            {orderCountModal && (
+              <div class="fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-xs flex flex-col justify-end">
+                <div class="bg-surface rounded-t-2xl p-space-lg shadow-xl flex flex-col gap-space-md max-w-md mx-auto w-full">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <span class="font-headline-sm text-headline-sm text-on-surface font-bold">Update Finished Pieces</span>
+                      <span class="font-body-sm text-body-sm text-primary font-semibold block">{selectedOrder}</span>
+                    </div>
+                    <button onClick={() => setOrderCountModal(false)} class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center">
+                      <span class="material-symbols-outlined">close</span>
+                    </button>
+                  </div>
+                  <div class="bg-surface-container-lowest rounded-xl p-space-md flex items-center justify-between shadow-sm">
+                    <button onClick={() => setPieces(Math.max(0, pieces - 1))} class="w-12 h-12 rounded-xl bg-surface-container-highest font-bold text-headline-sm flex items-center justify-center">
+                      <span class="material-symbols-outlined">remove</span>
+                    </button>
+                    <div class="text-center">
+                      <span class="font-headline-lg text-headline-lg text-primary font-bold">{pieces}</span>
+                      <span class="font-body-sm text-body-sm text-on-surface-variant block">of 20 completed</span>
+                    </div>
+                    <button onClick={() => setPieces(Math.min(20, pieces + 1))} class="w-12 h-12 rounded-xl bg-primary text-on-primary font-bold text-headline-sm flex items-center justify-center">
+                      <span class="material-symbols-outlined">add</span>
+                    </button>
+                  </div>
+                  <button onClick={() => setOrderCountModal(false)} class="min-h-[48px] w-full rounded-xl bg-primary text-on-primary font-label-md text-label-md font-bold shadow-sm">
+                    Confirm & Save / સાચવો
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Modal: Pickup QR */}
+            {qrModal && (
+              <div class="fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-xs flex flex-col justify-end">
+                <div class="bg-surface rounded-t-2xl p-space-lg shadow-xl flex flex-col items-center gap-space-md max-w-md mx-auto w-full">
+                  <div class="w-full flex items-center justify-between">
+                    <span class="font-headline-sm text-headline-sm text-on-surface font-bold">Pickup Verification</span>
+                    <button onClick={() => setQrModal(false)} class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center">
+                      <span class="material-symbols-outlined">close</span>
+                    </button>
+                  </div>
+                  <div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm flex flex-col items-center gap-2">
+                    <span class="material-symbols-outlined text-[80px] text-primary">qr_code_2</span>
+                    <span class="font-headline-md text-headline-md text-primary tracking-widest font-mono font-bold">7 4 9 2</span>
+                    <span class="font-label-sm text-label-sm text-outline">Tell buyer this 4-digit code</span>
+                  </div>
+                  <button onClick={() => { setQrModal(false); alert("ઓર્ડર સફળતાપૂર્વક હસ્તાંતરિત થયો!"); }} class="w-full min-h-[48px] rounded-xl bg-primary text-on-primary font-label-lg text-label-lg font-bold">
+                    Handover Completed / માલ આપ્યો
+                  </button>
+                </div>
+              </div>
+            )}
+
+          </main>
+          <AppNavBar />
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 5: Order Details & Shortage Sheet
+    // ==========================================
+    function ScreenOrderDetails() {
+      const [showShortage, setShowShortage] = useState(false);
+      const [capturedPhoto, setCapturedPhoto] = useState(false);
+      const [dispatchMode, setDispatchMode] = useState('self');
+      const navigate = useNavigate();
+
+      return (
+        <div class="flex flex-col min-h-screen">
+          <AppHeader title="Order Details #ORD-84920" showBack={true} backPath="/orders" />
+          <main class="flex flex-col relative w-full pt-14 pb-safe bg-surface min-h-screen">
+            <div class="flex flex-col w-full pb-28">
+              
+              {/* Order ID strip */}
+              <section class="px-space-md pt-space-sm pb-space-xs">
+                <div class="bg-surface-container rounded-xl p-space-md shadow-sm flex items-center justify-between gap-space-sm">
+                  <div>
+                    <span class="font-label-sm text-label-sm text-on-surface-variant block">ઓર્ડર ક્રમાંક / Order ID</span>
+                    <span class="font-headline-sm text-headline-sm text-on-surface font-bold">#ORD-84920</span>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">
+                    <span class="material-symbols-outlined text-[18px]">schedule</span>
+                    Placed / નવો ઓર્ડર
+                  </span>
+                </div>
+              </section>
+
+              {/* Customer Card */}
+              <section class="px-space-md py-space-xs">
+                <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+                  <div class="flex items-start justify-between gap-space-sm">
+                    <div class="flex items-center gap-space-sm">
+                      <div class="w-12 h-12 rounded-full bg-primary-fixed text-primary flex items-center justify-center font-headline-sm font-bold">
+                        P
+                      </div>
+                      <div>
+                        <h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Pooja S.</h2>
+                        <p class="font-body-sm text-body-sm text-on-surface-variant">Bhuj Heritage Colony (3.2 km)</p>
+                      </div>
+                    </div>
+                    <a href="tel:+919800000124" class="min-h-[44px] px-3 rounded-xl bg-surface-container text-primary font-label-md flex items-center gap-1">
+                      <span class="material-symbols-outlined text-[20px]">phone</span>
+                      <span>Call</span>
+                    </a>
+                  </div>
+                </div>
+              </section>
+
+              {/* Items Card */}
+              <section class="px-space-md py-space-xs">
+                <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+                  <div class="flex items-center justify-between">
+                    <h3 class="font-label-lg text-label-lg text-on-surface font-semibold">વસ્તુઓની યાદી (Items)</h3>
+                    <span class="font-label-sm text-label-sm text-tertiary font-medium">૨ નંગ (2 items)</span>
+                  </div>
+                  <div class="flex gap-space-sm items-start bg-surface-container-low rounded-xl p-3">
+                    <img class="w-20 h-20 rounded-lg object-cover shrink-0 shadow-xs" alt="Bandhani Dupatta" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuGjCdtRD4qxJIsQopXDuDLV8GRJeaLitmBSX2AwMN93tEq2O5Vys39XTkfJB50Yhqrcsup79KZqQhYYf85JRxbjXkojXctPcHqu-wG_ictkZlgyRbUbfXiHF1_pM3k22OWzh8AhGnnZy4a0Px_2nsympC3thaKw_8DcdsJFFSS_Ayws9drMQCZT4DEFUKap8wmtyDhD0yKz7QubLcZHKoiqj0mbCI2YzJWJMtPIabdo6sFConp6mh6w"/>
+                    <div class="flex flex-col min-w-0 flex-1">
+                      <h4 class="font-label-md text-label-md text-on-surface font-semibold leading-tight">
+                        કચ્છ બાંધણી દુપટ્ટો (Handcrafted Kutch Bandhani Dupatta)
+                      </h4>
+                      <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                        નેચરલ ઇન્ડિગો ડાય • આભલા કામ
+                      </p>
+                      <div class="flex items-center justify-between mt-2">
+                        <span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm">
+                          ૨ નંગ × ₹૧,૨૦૦
+                        </span>
+                        <span class="font-label-md text-label-md font-bold text-on-surface">₹૨,૪૦૦</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="bg-surface-container-high/60 rounded-xl p-space-sm flex flex-col gap-1.5">
+                    <div class="flex justify-between font-body-sm text-body-sm">
+                      <span>કુલ કિંમત (Total Payout)</span>
+                      <span class="font-headline-sm text-headline-sm font-bold text-primary">₹૨,૪૮૦</span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* Material Shortage Alert Card */}
+              <section class="px-space-md py-space-xs">
+                <div class="bg-secondary-container/20 rounded-xl p-space-md flex items-center justify-between gap-space-sm">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[22px]">inventory_2</span>
+                    </div>
+                    <div>
+                      <span class="font-label-md text-label-md text-on-surface font-semibold block">કાચો માલ ઓછો છે?</span>
+                      <span class="font-body-sm text-body-sm text-on-surface-variant">Material Shortage Warning</span>
+                    </div>
+                  </div>
+                  <button 
+                    onClick={() => setShowShortage(true)}
+                    class="min-h-[44px] px-3.5 py-1.5 rounded-xl bg-secondary text-on-secondary font-label-sm text-label-sm font-semibold shrink-0"
+                  >
+                    વિકલ્પો
+                  </button>
+                </div>
+              </section>
+
+              {/* Sticky Bottom Actions */}
+              <aside class="fixed bottom-0 inset-x-0 bg-surface/95 backdrop-blur-md p-space-md shadow-[0_-4px_20px_rgba(43,34,48,0.12)] z-40 pb-safe">
+                <div class="flex items-center gap-space-sm max-w-md mx-auto">
+                  <button 
+                    onClick={() => setShowShortage(true)}
+                    class="min-h-[50px] px-5 rounded-xl bg-surface-container-high text-error font-label-lg font-bold flex items-center justify-center gap-1.5"
+                  >
+                    <span>નકારો</span>
+                  </button>
+                  <button 
+                    onClick={() => {
+                      alert('ઓર્ડર સ્વીકારાયો!');
+                      navigate('/orders');
+                    }}
+                    class="flex-1 min-h-[50px] px-5 rounded-xl bg-primary text-on-primary font-label-lg font-bold flex items-center justify-center gap-2 shadow-md"
+                  >
+                    <span class="material-symbols-outlined text-[22px]">check_circle</span>
+                    <span>Accept Order</span>
+                  </button>
+                </div>
+              </aside>
+
+              {/* Bottom Sheet for Material Shortage */}
+              {showShortage && (
+                <div class="fixed inset-0 z-50 flex items-end justify-center bg-inverse-surface/60 backdrop-blur-xs">
+                  <div class="w-full max-w-lg bg-surface-container-lowest rounded-t-2xl p-space-lg shadow-xl flex flex-col gap-space-md">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-error text-[24px]">warning</span>
+                        <h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">કાચા માલની અછત (Shortage)</h3>
+                      </div>
+                      <button onClick={() => setShowShortage(false)} class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center">
+                        <span class="material-symbols-outlined">close</span>
+                      </button>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                      <Link to="/raw-materials" class="min-h-[52px] p-3 rounded-xl bg-surface-container-low flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                          <span class="material-symbols-outlined text-primary">add_box</span>
+                          <span>સ્ટોક ઉમેરો (Add Raw Material)</span>
+                        </div>
+                        <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                      </Link>
+                      <button onClick={() => { alert("સમય લંબાવવા વિનંતી મોકલાઈ."); setShowShortage(false); }} class="min-h-[52px] p-3 rounded-xl bg-surface-container-low flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                          <span class="material-symbols-outlined text-secondary">more_time</span>
+                          <span>સમય લંબાવો (+3 Days)</span>
+                        </div>
+                        <span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+            </div>
+          </main>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 6: On-The-Way Live Service Tracking
+    // ==========================================
+    function ScreenOrderTracking() {
+      const [otp, setOtp] = useState(['4', '8', '', '']);
+      const navigate = useNavigate();
+
+      return (
+        <div class="flex flex-col min-h-screen">
+          <AppHeader title="Service Delivery Tracking" showBack={true} backPath="/orders" />
+          <main class="flex flex-col relative w-full pt-14 pb-safe bg-surface min-h-screen">
+            <div class="flex flex-col w-full pb-8">
+              
+              {/* Emergency Banner */}
+              <section class="px-space-md pt-space-sm pb-space-xs flex items-center justify-between gap-space-sm">
+                <div>
+                  <span class="font-label-sm text-label-sm text-on-surface-variant block">સેવા ક્રમાંક</span>
+                  <span class="font-label-md text-label-md text-primary font-bold">#JOB-5821</span>
+                  <div class="mt-0.5">
+                    <span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">
+                      On The Way • રસ્તામાં છે
+                    </span>
+                  </div>
+                </div>
+                <button onClick={() => alert("SOS Emergency Signal Alerted to Cluster Leader!")} class="h-12 px-3.5 rounded-xl bg-error text-on-error flex items-center gap-1.5 shadow-md active:scale-95 transition-transform">
+                  <span class="material-symbols-outlined text-[22px]">e911_emergency</span>
+                  <div class="flex flex-col text-left leading-none">
+                    <span class="font-label-sm text-label-sm font-bold">24x7 SOS</span>
+                    <span class="text-[10px] opacity-90">સુરક્ષા સહાય</span>
+                  </div>
+                </button>
+              </section>
+
+              {/* Map View */}
+              <section class="px-space-md py-space-xs">
+                <div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex flex-col gap-space-sm relative overflow-hidden">
+                  <div class="relative w-full h-48 rounded-lg overflow-hidden bg-surface-container-high">
+                    <img 
+                      class="w-full h-full object-cover" 
+                      alt="Route Map"
+                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuC90OCaWFhibkM0q6D57jlspMyQaHpy2hoF7OKvRPRgBhdJjBAGAamVq10SUMwL4FrsXOi5rXTkrP9zaoK2H2xcQYxT8IRelMod-PQAHTnpYjuCyNrR8mgyXWyUVRlc2bpZ54QyTiSzzMxJtcxfyUmKhJW0oQajmiv0OTO8SYUiN8Tm4RDEPWjHgyzVMeB9Y82Je-yDClmnIWXKNsNq1MyUd7mzniNV4y-UNbTO13_vqRT8GujpIuthzg"
+                    />
+                    <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between pointer-events-none">
+                      <div class="bg-surface-container-lowest/95 px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 shadow">
+                        <span class="w-2.5 h-2.5 rounded-full bg-tertiary animate-ping"></span>
+                        <span class="font-label-sm text-label-sm text-on-surface font-semibold">Live GPS Active</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="bg-surface-container p-space-md rounded-xl flex items-center justify-between gap-space-sm">
+                    <div class="flex items-center gap-3">
+                      <div class="w-11 h-11 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-[24px]">navigation</span>
+                      </div>
+                      <div>
+                        <div class="flex items-baseline gap-1.5">
+                          <span class="font-headline-sm text-headline-sm text-on-surface font-bold">14 મિનિટ</span>
+                          <span class="font-body-sm text-body-sm text-on-surface-variant font-medium">(3.1 કિમી બાકી)</span>
+                        </div>
+                        <span class="font-label-sm text-label-sm text-secondary font-semibold">Madhapar, Sector 2</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* Service Start OTP Verification Card */}
+              <section class="px-space-md py-space-xs">
+                <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <h3 class="font-label-lg text-label-lg text-on-surface font-bold">ગ્રાહક પાસેથી 4-અંકનો OTP લો</h3>
+                      <span class="text-[11px] text-on-surface-variant">Client Start OTP Verification</span>
+                    </div>
+                    <button onClick={() => speakVernacular("ગ્રાહક પાસેથી ચાર આંકડાનો ઓટીપી કોડ પૂછીને લખો")} class="text-tertiary flex items-center gap-1 font-label-sm">
+                      <span class="material-symbols-outlined text-[18px]">volume_up</span>
+                    </button>
+                  </div>
+
+                  <div class="flex items-center justify-center gap-3">
+                    <input class="w-14 h-14 text-center font-headline-lg font-bold rounded-xl bg-surface-container text-on-surface outline-none" maxLength="1" defaultValue="4" />
+                    <input class="w-14 h-14 text-center font-headline-lg font-bold rounded-xl bg-surface-container text-on-surface outline-none" maxLength="1" defaultValue="8" />
+                    <input class="w-14 h-14 text-center font-headline-lg font-bold rounded-xl bg-surface-container text-on-surface outline-none" maxLength="1" placeholder="•" />
+                    <input class="w-14 h-14 text-center font-headline-lg font-bold rounded-xl bg-surface-container text-on-surface outline-none" maxLength="1" placeholder="•" />
+                  </div>
+
+                  <button 
+                    onClick={() => {
+                      alert("સેવા શરૂ થઈ ગઈ! રકમ ₹૧,૮૦૦ જમા થવાની પ્રક્રિયામાં છે.");
+                      navigate('/orders');
+                    }}
+                    class="w-full h-12 rounded-xl bg-primary text-on-primary font-label-lg font-bold shadow-md flex items-center justify-center gap-2"
+                  >
+                    <span class="material-symbols-outlined text-[22px]">play_arrow</span>
+                    <span>સેવા શરૂ કરો • Start Job</span>
+                  </button>
+                </div>
+              </section>
+
+            </div>
+          </main>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 7: Inventory & Crafts Catalog (Listings)
+    // ==========================================
+    function ScreenListings() {
+      const [tab, setTab] = useState('live');
+      const [serviceActive, setServiceActive] = useState(true);
+      const navigate = useNavigate();
+
+      return (
+        <div class="flex flex-col min-h-screen">
+          <AppHeader title="મારી બનાવટો (Listings)" />
+          <main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen">
+            <div class="flex flex-col w-full px-space-md py-space-sm pb-28 space-y-space-md">
+              
+              <div class="flex items-center justify-between">
+                <div>
+                  <h1 class="font-headline-md text-headline-md text-on-surface">મારી બનાવટો</h1>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">My Listings & Services (18 Total)</p>
+                </div>
+                <button 
+                  onClick={() => speakVernacular("તમારી પાસે 11 સક્રિય બનાવટો છે.")}
+                  class="h-10 px-space-md rounded-full bg-tertiary text-on-tertiary flex items-center gap-1.5 shadow-sm"
+                >
+                  <span class="material-symbols-outlined text-[20px]">volume_up</span>
+                  <span class="font-label-md text-label-md">સુણો</span>
+                </button>
+              </div>
+
+              {/* Status Tabs */}
+              <div class="w-full overflow-x-auto no-scrollbar -mx-space-md px-space-md py-1 flex items-center gap-2">
+                <button onClick={() => setTab('live')} class={`tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-label-md ${tab === 'live' ? 'bg-primary text-on-primary shadow-sm' : 'bg-surface-container text-on-surface-variant'}`}>
+                  <span>સક્રિય (Live)</span>
+                  <span class="px-1.5 py-0.5 rounded-full bg-surface-container-lowest text-primary font-bold text-[11px]">11</span>
+                </button>
+                <button onClick={() => setTab('pending')} class={`tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-label-md ${tab === 'pending' ? 'bg-primary text-on-primary shadow-sm' : 'bg-surface-container text-on-surface-variant'}`}>
+                  <span>તપાસ હેઠળ (Pending)</span>
+                  <span class="px-1.5 py-0.5 rounded-full bg-surface-container-highest text-secondary font-bold text-[11px]">2</span>
+                </button>
+                <button onClick={() => setTab('draft')} class={`tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-label-md ${tab === 'draft' ? 'bg-primary text-on-primary shadow-sm' : 'bg-surface-container text-on-surface-variant'}`}>
+                  <span>કાચો મુસદ્દો (Draft)</span>
+                  <span class="px-1.5 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-bold text-[11px]">3</span>
+                </button>
+              </div>
+
+              {/* Listings Cards */}
+              <section class="flex flex-col space-y-space-md">
+                
+                {/* Rogan Wall Art Card */}
+                <article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col space-y-space-sm">
+                  <div class="flex gap-space-md">
+                    <img class="w-24 h-24 rounded-lg object-cover shrink-0" alt="Rogan Art" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyanfGDQG1tJfhGil5ChZNKV599cR8YAaJdPolsAhQILg4rIeMDK4vBgb9pdq7JPIJzY0WeEMqOMxX7Qq0ZwG1ra1MhiFfXG1rVYEevcMFfiafzrSVbzc7NX1UhI-2V51auJPPFvRraMPqohD7fOnJlg5m965sQI8dYcAoPbZd7pDojWcLdGqRHqhdgiFUKPf1T-gqcI6EGODDzPBagXhJLpaZXg7UpJgxH4-g4RSrV5M9ZtT1VsJfEA"/>
+                    <div class="flex flex-col flex-1 min-w-0 justify-between">
+                      <div>
+                        <h2 class="font-headline-sm text-headline-sm text-on-surface truncate">રોગન કળા - જીવન વૃક્ષ</h2>
+                        <p class="font-body-sm text-body-sm text-outline truncate">Tree of Life Rogan Wall Art</p>
+                      </div>
+                      <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                        <span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">વસ્તુ</span>
+                        <span class="px-2 py-0.5 rounded-full bg-tertiary/10 text-tertiary font-label-sm text-label-sm">સક્રિય</span>
+                        <span class="font-label-sm text-label-sm text-on-surface-variant">સ્ટોક: 8</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="pt-2 flex items-center justify-between bg-surface-container-low -mx-space-md -mb-space-md px-space-md py-2.5 rounded-b-xl">
+                    <span class="font-headline-sm text-headline-sm text-primary font-bold">₹2,850</span>
+                    <div class="flex items-center gap-2">
+                      <Link to="/bom-calculator" class="h-8 px-3 rounded-lg bg-surface-container text-primary font-label-md flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[16px]">calculate</span>
+                        <span>BOM</span>
+                      </Link>
+                      <Link to="/listing-detail" class="h-8 px-3 rounded-lg bg-primary-container text-on-primary font-label-md flex items-center">
+                        વિગત
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+
+                {/* Toran with Low Stock Alert */}
+                <article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col space-y-space-sm">
+                  <div class="flex gap-space-md">
+                    <img class="w-24 h-24 rounded-lg object-cover shrink-0" alt="Toran" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHJ-yxIObDuAPWPZXPmPp7ShleYgSQoAZRt269BMwJM0lPR4rjaiko4F0u0a6Je2yuxAMw0iUrFYZJZMWCRIQa1_PESAamRPgw3neGQQItLp3ko2EFuvlbJhQk5jVIVVqnJgfbcrG50v0dl5oZg8-WUAJP33aUG7I7S2gQeFDQbx1hJ_-78ndvlVaRviu7O3RiMUuw0Wq8qKce8iakemy1iobq2uSGAWmu5ISaBtVT9BXH_EoWd4eF3Q"/>
+                    <div class="flex flex-col flex-1 min-w-0 justify-between">
+                      <div>
+                        <h2 class="font-headline-sm text-headline-sm text-on-surface truncate">કચ્છી આભલા વર્ક તોરણ</h2>
+                        <p class="font-body-sm text-body-sm text-outline truncate">Festive Cotton Mirror Toran</p>
+                      </div>
+                      <div class="flex items-center gap-1.5 pt-1">
+                        <span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm font-semibold">
+                          ઓછો સ્ટોક (2 left)
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="pt-2 flex items-center justify-between bg-surface-container-low -mx-space-md -mb-space-md px-space-md py-2.5 rounded-b-xl">
+                    <span class="font-headline-sm text-headline-sm text-primary font-bold">₹850</span>
+                    <Link to="/stock-management" class="h-8 px-3 rounded-lg bg-secondary text-on-secondary font-label-md flex items-center gap-1">
+                      <span class="material-symbols-outlined text-[16px]">add_box</span>
+                      <span>સ્ટોક સંચાલન</span>
+                    </Link>
+                  </div>
+                </article>
+
+                {/* Service Card */}
+                <article class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col space-y-space-sm">
+                  <div class="flex gap-space-md">
+                    <img class="w-24 h-24 rounded-lg object-cover shrink-0" alt="Mehendi service" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBm_xBKV1eEDb37sKc2oCR8Geq7JaFuwj5ngZ2dvXolIHN1cdAirkEUqp6IZUgCCRdA8sNfg60beRU9hQFdpDKpNEnl4-hEija8PUBbmGEF0dmr6jnlDnT7Zb0VW46-1CeDDVFJWPhXnT8SsolkkHZrDOgyPZwacChT4cZhfHXzkE38LGtxPInOU1Te7vZYx6pFZ8JrcODuJuJBp2yNEUmNU9T-iQHqsa1BRhk-bZNziKQQ7_XJ12aYZQ"/>
+                    <div class="flex flex-col flex-1 min-w-0 justify-between">
+                      <div>
+                        <h2 class="font-headline-sm text-headline-sm text-on-surface truncate">લગ્ન મહેંદી કળા સેવા</h2>
+                        <p class="font-body-sm text-body-sm text-outline truncate">Bridal Mehendi (Home Visit)</p>
+                      </div>
+                      <span class="px-2 py-0.5 rounded-full bg-tertiary/15 text-tertiary font-label-sm font-semibold w-max">
+                        સેવા (Service)
+                      </span>
+                    </div>
+                  </div>
+                  <div class="pt-2 flex items-center justify-between bg-surface-container-low -mx-space-md -mb-space-md px-space-md py-2.5 rounded-b-xl">
+                    <span class="font-headline-sm text-headline-sm text-primary font-bold">₹1,500</span>
+                    <button 
+                      onClick={() => setServiceActive(!serviceActive)}
+                      class={`h-8 px-3 rounded-lg font-label-md flex items-center gap-1 ${serviceActive ? 'bg-tertiary text-on-tertiary' : 'bg-surface-container text-on-surface-variant'}`}
+                    >
+                      <span class="material-symbols-outlined text-[16px]">{serviceActive ? 'check' : 'pause'}</span>
+                      <span>{serviceActive ? 'નવા ઓર્ડર ચાલુ' : 'અટકાવેલ'}</span>
+                    </button>
+                  </div>
+                </article>
+
+              </section>
+
+              {/* Floating Action Button */}
+              <div class="fixed bottom-20 right-4 z-40">
+                <Link to="/new-listing" class="h-14 px-5 rounded-full bg-primary text-on-primary shadow-xl flex items-center gap-2 active:scale-95 transition-all">
+                  <span class="material-symbols-outlined text-[26px]">add</span>
+                  <span class="font-label-lg text-label-lg font-bold">નવી કળા ઉમેરો</span>
+                </Link>
+              </div>
+
+            </div>
+          </main>
+          <AppNavBar />
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 8: New Craft Listing Multi-step (Step 6)
+    // ==========================================
+    function ScreenNewListing() {
+      const [price, setPrice] = useState(1200);
+      const [moq, setMoq] = useState(1);
+      const [listingType, setListingType] = useState('both');
+      const [advance, setAdvance] = useState(50);
+      const navigate = useNavigate();
+
+      return (
+        <div class="flex flex-col min-h-screen">
+          <AppHeader title="New Craft Listing" showBack={true} backPath="/listings" />
+          <main class="flex flex-col relative w-full pt-14 pb-safe bg-surface min-h-screen">
+            <div class="flex flex-col w-full pb-28">
+              
+              {/* Stepper Step 6 of 11 */}
+              <section class="px-space-md py-space-sm">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-sm font-bold">૬</span>
+                    <span class="font-label-md text-label-md text-on-surface font-semibold">કિંમત અને જથ્થો (Pricing)</span>
+                  </div>
+                  <span class="font-label-sm text-label-sm text-on-surface-variant font-medium">પગલું ૬ / ૧૧</span>
+                </div>
+                <div class="grid grid-cols-11 gap-1 w-full h-2">
+                  <div class="h-full rounded-full bg-primary"></div>
+                  <div class="h-full rounded-full bg-primary"></div>
+                  <div class="h-full rounded-full bg-primary"></div>
+                  <div class="h-full rounded-full bg-primary"></div>
+                  <div class="h-full rounded-full bg-primary"></div>
+                  <div class="h-full rounded-full bg-primary"></div>
+                  <div class="h-full rounded-full bg-surface-container-highest"></div>
+                  <div class="h-full rounded-full bg-surface-container-highest"></div>
+                  <div class="h-full rounded-full bg-surface-container-highest"></div>
+                  <div class="h-full rounded-full bg-surface-container-highest"></div>
+                  <div class="h-full rounded-full bg-surface-container-highest"></div>
+                </div>
+              </section>
+
+              {/* Listing Type Selector */}
+              <section class="px-space-md py-space-xs">
+                <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+                  <span class="font-label-md text-label-md text-on-surface font-semibold">બનાવટનો પ્રકાર (Listing Type)</span>
+                  <div class="grid grid-cols-3 gap-2">
+                    <button onClick={() => setListingType('product')} class={`min-h-[56px] flex flex-col items-center justify-center p-2 rounded-xl text-center ${listingType === 'product' ? 'bg-primary-container text-on-primary shadow-sm' : 'bg-surface-container-high'}`}>
+                      <span class="font-label-sm font-bold">વસ્તુ</span>
+                      <span class="text-[10px]">Product</span>
+                    </button>
+                    <button onClick={() => setListingType('service')} class={`min-h-[56px] flex flex-col items-center justify-center p-2 rounded-xl text-center ${listingType === 'service' ? 'bg-primary-container text-on-primary shadow-sm' : 'bg-surface-container-high'}`}>
+                      <span class="font-label-sm font-bold">સેવા</span>
+                      <span class="text-[10px]">Service</span>
+                    </button>
+                    <button onClick={() => setListingType('both')} class={`min-h-[56px] flex flex-col items-center justify-center p-2 rounded-xl text-center ${listingType === 'both' ? 'bg-primary-container text-on-primary shadow-sm' : 'bg-surface-container-high'}`}>
+                      <span class="font-label-sm font-bold">બંને</span>
+                      <span class="text-[10px]">Both</span>
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              {/* Unit Selling Price Input */}
+              <section class="px-space-md pt-space-xs pb-space-sm">
+                <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+                  <div class="flex items-center justify-between">
+                    <label class="font-label-lg font-bold text-on-surface">એક પીસની કિંમત (Selling Price)</label>
+                    <button onClick={() => speakVernacular("કિંમત નક્કી કરો")} class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[20px]">mic</span>
+                    </button>
+                  </div>
+
+                  <div class="relative flex items-center bg-surface-container-high rounded-xl px-space-md min-h-[52px]">
+                    <span class="text-headline-md font-bold text-primary pr-2">₹</span>
+                    <input 
+                      type="number" 
+                      value={price}
+                      onChange={(e) => setPrice(Number(e.target.value))}
+                      class="w-full bg-transparent text-headline-md font-bold text-on-surface outline-none"
+                    />
+                  </div>
+
+                  {/* MOQ Stepper */}
+                  <div class="flex items-center justify-between pt-1">
+                    <div>
+                      <span class="font-label-md text-label-md text-on-surface font-semibold block">ઓછામાં ઓછો ઓર્ડર (MOQ)</span>
+                      <span class="font-body-sm text-body-sm text-on-surface-variant">Minimum quantity</span>
+                    </div>
+                    <div class="flex items-center bg-surface-container-high rounded-xl p-1">
+                      <button onClick={() => setMoq(Math.max(1, moq - 1))} class="w-11 h-11 flex items-center justify-center rounded-lg bg-surface-container-lowest font-bold">
+                        <span class="material-symbols-outlined">remove</span>
+                      </button>
+                      <span class="w-12 text-center font-headline-sm font-bold">{moq}</span>
+                      <button onClick={() => setMoq(moq + 1)} class="w-11 h-11 flex items-center justify-center rounded-lg bg-primary text-on-primary font-bold">
+                        <span class="material-symbols-outlined">add</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* Advance Deposit Chips */}
+              <section class="px-space-md py-space-xs">
+                <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+                  <span class="font-headline-sm text-headline-sm text-on-surface font-bold">એડવાન્સ રકમ (Custom Advance)</span>
+                  <div class="grid grid-cols-2 gap-2">
+                    {[0, 30, 50, 100].map((pct) => (
+                      <button 
+                        key={pct}
+                        onClick={() => setAdvance(pct)}
+                        class={`min-h-[48px] px-3 py-2 rounded-xl text-left flex items-center justify-between ${advance === pct ? 'bg-primary-container text-on-primary shadow-sm font-bold' : 'bg-surface-container'}`}
+                      >
+                        <span>{pct}% એડવાન્સ</span>
+                        {advance === pct && <span class="material-symbols-outlined text-[18px]">check_circle</span>}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
+              {/* Bottom Sticky Action Bar */}
+              <aside class="fixed bottom-0 inset-x-0 bg-surface/95 backdrop-blur-md shadow-[0_-4px_20px_rgba(43,34,48,0.12)] p-space-sm pb-safe z-40">
+                <div class="flex items-center gap-space-sm max-w-lg mx-auto">
+                  <Link to="/bom-calculator" class="min-h-[48px] px-4 rounded-xl bg-surface-container text-on-surface font-label-md font-bold flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[18px] mr-1">calculate</span>
+                    <span>BOM</span>
+                  </Link>
+                  <button 
+                    onClick={() => {
+                      alert("લિસ્ટિંગ સબમિટ થયું! સમીક્ષા માટે મોકલી આપ્યું છે.");
+                      navigate('/listings');
+                    }}
+                    class="min-h-[48px] flex-1 rounded-xl bg-primary text-on-primary font-label-lg font-bold flex items-center justify-center gap-1.5 shadow-md"
+                  >
+                    <span>આગળ વધો (Photos & Submit)</span>
+                    <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+                  </button>
+                </div>
+              </aside>
+
+            </div>
+          </main>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 9: Listing Detail & Review Timeline
+    // ==========================================
+    function ScreenListingDetail() {
+      const navigate = useNavigate();
+
+      return (
+        <div class="flex flex-col min-h-screen">
+          <AppHeader title="લિસ્ટિંગ વિગત #KUT-8842" showBack={true} backPath="/listings" />
+          <main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen">
+            <div class="flex flex-col w-full px-gutter pb-28 gap-space-md pt-2">
+              
+              {/* Product Card */}
+              <div class="bg-surface-container-lowest rounded-xl shadow-md overflow-hidden">
+                <div class="relative w-full aspect-[4/3] bg-surface-container">
+                  <img class="w-full h-full object-cover" alt="Kurti" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBURhyaoW-XFjiBlD0qLKAXoElwl_goMAJ9TSR7ch5Rw-8ZfFGuxdEIAso7xbbfsUq2A978BsPyh3ccqmr5b1NQU2dQlcAxImFTqtYu1vsmT5ACiKwS6LZSTaa0rKOWeaggHAge7No2JpD_qW3szq_1JYwtb1HSCUMhVvTsOu_G95sDB-PS5LGoLgpJrplmZMagiVadYKWZ7VVYDJb0unbe21Qwxct5OgmSiFlb1LWkXQVyOBWKPx0Erg"/>
+                  <div class="absolute top-space-md left-space-md">
+                    <div class="bg-secondary-container text-on-secondary-container px-space-sm py-space-xs rounded-full flex items-center gap-1 text-label-md font-bold">
+                      <span class="material-symbols-outlined text-[18px]">pending_actions</span>
+                      <span>તપાસ બાકી (Pending Approval)</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="p-space-lg flex flex-col gap-space-sm">
+                  <div class="flex items-start justify-between">
+                    <div>
+                      <h2 class="font-headline-md text-headline-md text-on-surface">હેન્ડ એમ્બ્રોઇડરી કચ્છી કુરતી</h2>
+                      <p class="font-body-sm text-body-sm text-on-surface-variant">Kutch Mirror & Thread Kurti</p>
+                    </div>
+                    <div class="text-right">
+                      <div class="font-headline-lg text-primary font-bold">₹1,450</div>
+                      <div class="font-label-sm text-on-surface-variant">MOQ: 1 નંગ</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Required Alert Box */}
+              <div class="bg-secondary-fixed rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+                <div class="flex items-center justify-between">
+                  <span class="font-headline-sm text-headline-sm text-on-secondary-fixed font-bold">સુધારાની જરૂર (Action Required)</span>
+                  <span class="bg-secondary text-on-secondary px-2 py-0.5 rounded-full font-label-sm text-label-sm">2 ફેરફાર</span>
+                </div>
+                <div class="bg-surface-container-lowest/80 rounded-lg p-space-md flex flex-col gap-space-sm">
+                  <p class="font-body-md text-on-surface">૧. માપ ચાર્ટ (Size Chart) ફોટો અપલોડ કરો.</p>
+                  <p class="font-body-md text-on-surface">૨. કુરતીની લંબાઈ (ઇંચમાં) સ્પષ્ટ કરો.</p>
+                </div>
+                <Link to="/new-listing" class="w-full h-12 bg-primary text-on-primary rounded-xl font-label-lg font-bold flex items-center justify-center gap-space-xs shadow-md">
+                  <span class="material-symbols-outlined text-[20px]">edit_note</span>
+                  <span>સુધારો અને ફરી મોકલો (Edit & Resubmit)</span>
+                </Link>
+              </div>
+
+              {/* Review Timeline */}
+              <div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+                <h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">ચકાસણી સ્થિતિ (Review Timeline)</h3>
+                <div class="flex flex-col gap-3">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-tertiary">check_circle</span>
+                    <span>સબમિટ કર્યું: 20 Oct 2024</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-tertiary">check_circle</span>
+                    <span>જૂથ લીડર મંજૂરી (કવિતા રાઠોડ - ગ્રુપ લીડર)</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-secondary font-semibold">
+                    <span class="material-symbols-outlined">hourglass_top</span>
+                    <span>એડમિન ચકાસણી ચાલુ છે</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Bottom Quick Bar */}
+              <div class="flex gap-2">
+                <Link to="/bom-calculator" class="flex-1 h-12 bg-surface-container-high rounded-xl flex items-center justify-center gap-1 font-bold text-primary">
+                  <span class="material-symbols-outlined">calculate</span>
+                  <span>BOM Cost Sheet</span>
+                </Link>
+                <Link to="/stock-management" class="flex-1 h-12 bg-primary text-on-primary rounded-xl flex items-center justify-center gap-1 font-bold">
+                  <span class="material-symbols-outlined">inventory_2</span>
+                  <span>Manage Stock</span>
+                </Link>
+              </div>
+
+            </div>
+          </main>
+          <AppNavBar />
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 10: Stock Management & Audit Ledger
+    // ==========================================
+    function ScreenStockManagement() {
+      const [showAdjustModal, setShowAdjustModal] = useState(false);
+      const [onHand, setOnHand] = useState(4);
+      const [showLedger, setShowLedger] = useState(true);
+
+      return (
+        <div class="flex flex-col min-h-screen">
+          <AppHeader title="સ્ટોક સંચાલન (Stock Manager)" showBack={true} backPath="/listings" />
+          <main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen">
+            <div class="flex flex-col w-full px-gutter pt-2 pb-8 gap-space-md">
+              
+              {/* KPI Trio */}
+              <div class="grid grid-cols-3 gap-space-xs">
+                <div class="bg-surface-container-lowest p-space-sm rounded-xl text-center shadow-sm">
+                  <span class="font-label-sm text-[11px] text-on-surface-variant block">કુલ સ્ટોક</span>
+                  <span class="font-display-lg-mobile text-on-surface font-bold">38</span>
+                </div>
+                <div class="bg-surface-container-lowest p-space-sm rounded-xl text-center shadow-sm">
+                  <span class="font-label-sm text-[11px] text-secondary block">રિઝર્વ</span>
+                  <span class="font-display-lg-mobile text-secondary font-bold">07</span>
+                </div>
+                <div class="bg-secondary-fixed/50 p-space-sm rounded-xl text-center shadow-sm">
+                  <span class="font-label-sm text-[11px] text-secondary font-semibold block">ચેતવણી (Low)</span>
+                  <span class="font-display-lg-mobile text-secondary font-bold">02</span>
+                </div>
+              </div>
+
+              {/* Featured Craft Variant */}
+              <div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col p-space-md gap-space-sm">
+                <div class="flex items-start gap-space-sm">
+                  <img class="w-16 h-16 rounded-xl object-cover" alt="Kurti" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCL3qzw2wAnUUGLN0n7Bo9kbUEzTJzJzB0xlwf48hioMCilPoj74vYNY6-9rv3QXk01DuNiiEI2Zpfrbjxs9DHhBGu-yDX9mn2eqTn39KBchHwPDjoHIUoJDYqjZtqkPXDSxok8mKOt16T1Uy74oLu7pi6uOet8hPDfp0jy4OOcaMvZGPqxE7w6AB7-OQJ3cIN_miVe3pG3GMzB-HsZMnAYw5LcvQPOcDpaRMA_veQ1OPWeqLxlaHbFqg"/>
+                  <div class="flex-1 min-w-0">
+                    <span class="px-2 py-0.5 rounded-full bg-secondary-fixed-dim/40 text-on-secondary-fixed font-label-sm text-[11px] font-semibold">
+                      ઓછો સ્ટોક (Low)
+                    </span>
+                    <h2 class="font-headline-sm text-headline-sm text-on-surface mt-1 truncate">કચ્છી મિરર કુરતી</h2>
+                    <span class="font-label-sm text-label-sm text-on-surface-variant">Size M • Plum</span>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 p-space-xs rounded-xl bg-surface-container-low text-center">
+                  <div>
+                    <span class="text-[11px] block">હાથ પર</span>
+                    <span class="font-headline-sm font-bold text-on-surface">{onHand}</span>
+                  </div>
+                  <div>
+                    <span class="text-[11px] block text-secondary">રિઝર્વ</span>
+                    <span class="font-headline-sm font-bold text-secondary">2</span>
+                  </div>
+                  <div>
+                    <span class="text-[11px] block text-primary">ઉપલબ્ધ</span>
+                    <span class="font-headline-sm font-bold text-primary">{Math.max(0, onHand - 2)}</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-space-xs pt-1">
+                  <button 
+                    onClick={() => setShowAdjustModal(true)} 
+                    class="flex-1 h-11 px-space-md rounded-xl bg-primary text-on-primary font-label-md font-bold flex items-center justify-center gap-1.5 shadow-sm"
+                  >
+                    <span class="material-symbols-outlined text-[18px]">edit_note</span>
+                    <span>સ્ટોક સુધારો</span>
+                  </button>
+                  <button 
+                    onClick={() => setShowLedger(!showLedger)}
+                    class="h-11 px-space-md rounded-xl bg-surface-container-high text-on-surface font-label-sm flex items-center gap-1"
+                  >
+                    <span class="material-symbols-outlined text-[18px]">history</span>
+                    <span>ખાતાવહી</span>
+                  </button>
+                </div>
+
+                {/* Ledger Drawer */}
+                {showLedger && (
+                  <div class="bg-surface-container/60 p-space-md rounded-xl flex flex-col gap-2 mt-2">
+                    <span class="font-label-sm text-label-sm font-semibold">છેલ્લા હિસાબની નોંધ (Ledger)</span>
+                    <div class="p-2.5 rounded-lg bg-surface-container-lowest flex items-center justify-between text-xs">
+                      <span>નવું ઉત્પાદન બેચ</span>
+                      <span class="font-bold text-tertiary">+5 નંગ</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-surface-container-lowest flex items-center justify-between text-xs">
+                      <span>ઓર્ડર વેચાણ #SH-10482</span>
+                      <span class="font-bold text-error">-2 નંગ</span>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Adjust Stock Modal */}
+              {showAdjustModal && (
+                <div class="fixed inset-0 z-50 flex flex-col justify-end bg-inverse-surface/60 backdrop-blur-sm">
+                  <div class="bg-surface rounded-t-3xl p-gutter shadow-xl flex flex-col gap-space-md">
+                    <div class="flex items-center justify-between">
+                      <h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">સ્ટોક સંખ્યા ફેરફાર</h3>
+                      <button onClick={() => setShowAdjustModal(false)} class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center">
+                        <span class="material-symbols-outlined">close</span>
+                      </button>
+                    </div>
+
+                    <div class="flex items-center justify-between bg-surface-container-lowest p-2 rounded-2xl">
+                      <button onClick={() => setOnHand(Math.max(0, onHand - 1))} class="w-14 h-14 rounded-xl bg-surface-container-high flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[28px]">remove</span>
+                      </button>
+                      <div class="text-center">
+                        <span class="font-display-lg text-display-lg font-bold text-on-surface leading-none">{onHand}</span>
+                        <span class="font-label-sm text-on-surface-variant block mt-1">યૂનિટ સ્ટોક</span>
+                      </div>
+                      <button onClick={() => setOnHand(onHand + 1)} class="w-14 h-14 rounded-xl bg-primary text-on-primary flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[28px]">add</span>
+                      </button>
+                    </div>
+
+                    <button 
+                      onClick={() => {
+                        setShowAdjustModal(false);
+                        speakVernacular("સ્ટોક સફળતાપૂર્વક અપડેટ થયો.");
+                      }}
+                      class="h-12 rounded-xl bg-primary text-on-primary font-label-lg font-bold flex items-center justify-center gap-2"
+                    >
+                      <span class="material-symbols-outlined">save</span>
+                      <span>સાચવો / Save</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+
+            </div>
+          </main>
+          <AppNavBar />
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 11: Raw Material Inventory & Shortages
+    // ==========================================
+    function ScreenRawMaterials() {
+      const [materials, setMaterials] = useState([
+        { id: 1, name: "પ્યોર કોટન ફેબ્રિક (મરૂન)", qty: "12 મીટર", min: "15m", status: "low", price: "₹120 / મીટર", pct: 45 },
+        { id: 2, name: "રેશમી ભરતકામ દોરા", qty: "34 રીલ", min: "Safe", status: "ok", price: "₹25 / રીલ", pct: 85 },
+        { id: 3, name: "ગોળ આભલા / મિરર", qty: "2.5 કિલો", min: "Safe", status: "ok", price: "₹350 / કિલો", pct: 70 },
+        { id: 4, name: "ગજી સિલ્ક કાપડ (પીળો)", qty: "3 મીટર", min: "10m", status: "critical", price: "₹450 / મીટર", pct: 15 },
+      ]);
+
+      const addMaterialStock = (id) => {
+        setMaterials(materials.map(m => m.id === id ? { ...m, status: 'ok', pct: 90, qty: '20+ યૂનિટ' } : m));
+        speakVernacular("કાચા માલનો સ્ટોક ઉમેરાયો.");
+      };
+
+      return (
+        <div class="flex flex-col min-h-screen">
+          <AppHeader title="કાચો માલ (Raw Materials)" showBack={true} backPath="/listings" />
+          <main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen">
+            <div class="flex flex-col w-full px-gutter pb-8 gap-space-lg pt-2">
+              
+              {/* Emergency Shortage Callout */}
+              <div class="rounded-xl bg-error-container text-on-error-container p-space-md shadow-md">
+                <div class="flex items-start gap-space-sm">
+                  <div class="w-10 h-10 rounded-full bg-error text-on-error flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[24px]">warning</span>
+                  </div>
+                  <div>
+                    <h3 class="font-headline-sm font-bold text-error">કાચા માલની અછત!</h3>
+                    <p class="font-body-sm text-body-sm text-on-error-container mt-1">
+                      ઓર્ડર #SH-10512 માટે 6 મીટર મરૂન સિલ્ક દોરા ખૂટે છે.
+                    </p>
+                    <div class="flex gap-2 mt-2">
+                      <a href="tel:+919876543210" class="h-9 px-3 rounded-lg bg-surface text-on-surface font-label-sm font-bold flex items-center gap-1 shadow-sm">
+                        <span class="material-symbols-outlined text-[16px] text-primary">call</span>
+                        <span>વેપારીને કૉલ</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Material Inventory Cards */}
+              <div class="flex flex-col gap-space-md">
+                <h2 class="font-headline-sm text-headline-sm text-on-surface">હાલનો સ્ટોક (Current Inventory)</h2>
+
+                {materials.map((m) => (
+                  <div key={m.id} class="rounded-xl bg-surface-container-lowest p-space-md shadow-sm flex flex-col gap-space-sm">
+                    <div class="flex items-start justify-between">
+                      <div>
+                        <span class="font-headline-sm text-headline-sm text-on-surface block">{m.name}</span>
+                        <span class="font-label-sm text-on-surface-variant">{m.price}</span>
+                      </div>
+                      <span class={`px-space-sm py-1 rounded-full font-label-sm font-semibold ${
+                        m.status === 'critical' ? 'bg-error-container text-on-error-container' :
+                        m.status === 'low' ? 'bg-secondary-container text-on-secondary-container' :
+                        'bg-surface-container-high text-tertiary'
+                      }`}>
+                        {m.status === 'ok' ? 'પર્યાપ્ત' : 'ઓછો સ્ટોક'}
+                      </span>
+                    </div>
+
+                    <div class="w-full bg-surface-container rounded-full h-2.5 overflow-hidden">
+                      <div class={`h-2.5 rounded-full ${m.status === 'critical' ? 'bg-error' : m.status === 'low' ? 'bg-secondary' : 'bg-tertiary'}`} style={{ width: `${m.pct}%` }}></div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-1">
+                      <span class="font-label-md font-bold text-on-surface">{m.qty} ઉપલબ્ધ</span>
+                      <button 
+                        onClick={() => addMaterialStock(m.id)}
+                        class="h-9 px-3 rounded-lg bg-primary text-on-primary font-label-sm font-semibold flex items-center gap-1 shadow-sm"
+                      >
+                        <span class="material-symbols-outlined text-[16px]">add</span>
+                        <span>સ્ટોક ઉમેરો</span>
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+            </div>
+          </main>
+          <AppNavBar />
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 12: Bill of Materials (BOM) Calculator
+    // ==========================================
+    function ScreenBOMCalculator() {
+      const [customerSupplied, setCustomerSupplied] = useState(false);
+      const navigate = useNavigate();
+
+      const fabricCost = customerSupplied ? 0 : 300;
+      const threadCost = 50;
+      const mirrorCost = 70;
+      const totalBOM = fabricCost + threadCost + mirrorCost;
+
+      return (
+        <div class="flex flex-col min-h-screen">
+          <AppHeader title="સામગ્રી ખર્ચ ગણતરી (BOM)" showBack={true} backPath="/listings" />
+          <main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen">
+            <div class="flex flex-col w-full px-gutter pb-28 space-y-space-md pt-2">
+              
+              {/* Product header */}
+              <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+                <div class="flex items-center gap-space-md">
+                  <img class="w-16 h-16 rounded-xl object-cover" alt="Kurti" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5SyGW3dia7M3euELy_lswVrAqrbNc_v429Gyr9zAiFYcz61iOUDwGLBXcpyR16vicbTbe6Uvp0riWaHOp_HAqf_hJrhPtNMQP29qgVf3vD_qv6x9XTS76vtYUCXKElvI49_xUDD4i4FKyDlgCp0I7K-iHFbmOUwjqkHVTdXzF5optDlOacXhcZ-itPDhYp6gLyQa_L53Q7QE0xv7Sd4ETzNVj3nF6W0KTH7MPs9NC-UWVBsvUEoIZyA"/>
+                  <div>
+                    <h2 class="font-headline-sm text-headline-sm text-on-surface">કચ્છી મિરર વર્ક કુરતી</h2>
+                    <span class="font-body-sm text-body-sm text-on-surface-variant">વેચાણ કિંમત: ₹1,450</span>
+                  </div>
+                </div>
+
+                <div class="mt-space-md bg-surface-container-low rounded-lg p-space-sm flex justify-between items-center">
+                  <span class="font-label-md text-on-surface-variant">કાચો માલ ખર્ચ (Material BOM):</span>
+                  <span class="font-headline-sm font-bold text-primary">₹{totalBOM} / નંગ</span>
+                </div>
+              </div>
+
+              {/* Dynamic Capacity Banner */}
+              <div class="bg-tertiary-fixed text-on-tertiary-fixed rounded-xl p-space-md shadow-sm">
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-[28px] text-tertiary">precision_manufacturing</span>
+                  <div>
+                    <span class="font-headline-sm font-bold block">હાલના માલમાંથી 8 યૂનિટ બનશે</span>
+                    <span class="font-body-sm text-xs">બોટલનેક: મરૂન દોરો (Maroon Thread Low)</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Items List */}
+              <div class="space-y-space-sm">
+                <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+                  <div class="flex justify-between items-center">
+                    <div>
+                      <span class="font-label-lg font-bold block">કોટન કાપડ (2.5 મીટર)</span>
+                      <span class="font-body-sm text-outline">પ્યોર કપાસી ખાદી</span>
+                    </div>
+                    <span class={`font-headline-sm font-bold text-primary ${customerSupplied ? 'line-through opacity-40' : ''}`}>
+                      ₹300
+                    </span>
+                  </div>
+
+                  {/* Customer-supplied toggle */}
+                  <div class="mt-3 flex items-center justify-between pt-2 border-t border-surface-container-high">
+                    <span class="font-label-md text-sm">ગ્રાહકે કાપડ જાતે આપ્યું? (Customer-supplied)</span>
+                    <button 
+                      onClick={() => setCustomerSupplied(!customerSupplied)}
+                      class={`w-12 h-7 rounded-full transition-colors relative p-0.5 ${customerSupplied ? 'bg-secondary-container' : 'bg-surface-container-high'}`}
+                    >
+                      <span class={`block w-6 h-6 rounded-full bg-surface-container-lowest shadow transform transition-transform ${customerSupplied ? 'translate-x-5' : 'translate-x-0'}`}></span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex justify-between items-center">
+                  <div>
+                    <span class="font-label-lg font-bold block">રેશમી દોરા (2 લચ્છી)</span>
+                    <span class="font-body-sm text-outline">સિલ્ક થ્રેડ</span>
+                  </div>
+                  <span class="font-headline-sm font-bold text-primary">₹50</span>
+                </div>
+
+                <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex justify-between items-center">
+                  <div>
+                    <span class="font-label-lg font-bold block">આભલા (80 નંગ)</span>
+                    <span class="font-body-sm text-outline">કાચ મિરર 10mm</span>
+                  </div>
+                  <span class="font-headline-sm font-bold text-primary">₹70</span>
+                </div>
+              </div>
+
+              {/* Profit Margin Estimator */}
+              <div class="bg-surface-container-high rounded-xl p-space-md shadow-sm">
+                <div class="flex justify-between font-bold mb-2">
+                  <span>ચોખ્ખો નફો (Artisan Margin):</span>
+                  <span class="text-tertiary">₹{1450 - totalBOM - 600} (નફો + મજૂરી ₹600)</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-surface-container-lowest overflow-hidden flex">
+                  <div class="bg-primary h-full" style={{ width: `${(totalBOM/1450)*100}%` }}></div>
+                  <div class="bg-secondary-container h-full" style={{ width: '40%' }}></div>
+                  <div class="bg-tertiary h-full" style={{ width: '30%' }}></div>
+                </div>
+              </div>
+
+              <button 
+                onClick={() => {
+                  alert("BOM સ્પષ્ટીકરણ સાચવી લેવાયું છે!");
+                  navigate('/listings');
+                }}
+                class="w-full h-12 rounded-xl bg-primary text-on-primary font-label-lg font-bold flex items-center justify-center gap-2 shadow-md"
+              >
+                <span class="material-symbols-outlined">save</span>
+                <span>ગણતરી સાચવો (Save BOM)</span>
+              </button>
+
+            </div>
+          </main>
+          <AppNavBar />
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 13: Custom Requests Hub
+    // ==========================================
+    function ScreenCustomRequests() {
+      const navigate = useNavigate();
+
+      return (
+        <div class="flex flex-col min-h-screen">
+          <AppHeader title="Custom Orders / વિશેષ વિનંતીઓ" />
+          <main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen">
+            <div class="flex flex-col w-full px-space-md py-space-sm gap-space-md">
+              
+              <div class="flex items-center justify-between">
+                <div>
+                  <h1 class="font-headline-sm text-headline-sm text-on-surface">Custom Work Hub</h1>
+                  <p class="font-label-sm text-label-sm text-primary font-semibold">ગ્રાહકોની વિશેષ માંગણીઓ</p>
+                </div>
+                <button onClick={() => speakVernacular("૫ કસ્ટમ ઓર્ડર વિનંતીઓ છે")} class="px-3 py-1.5 rounded-full bg-tertiary text-on-tertiary flex items-center gap-1 font-label-sm">
+                  <span class="material-symbols-outlined text-[18px]">volume_up</span>
+                  <span>સાંભળો</span>
+                </button>
+              </div>
+
+              {/* Urgent Item Card */}
+              <article class="bg-surface-container-lowest rounded-xl p-space-md shadow-md flex flex-col gap-space-md relative overflow-hidden">
+                <div class="flex items-start justify-between">
+                  <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold">
+                      A
+                    </div>
+                    <div>
+                      <span class="font-headline-sm text-headline-sm text-on-surface block font-bold">Ananya M.</span>
+                      <span class="font-body-sm text-body-sm text-on-surface-variant">Ahmedabad • Navratri Special</span>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[11px] font-bold">
+                    4h 15m left
+                  </span>
+                </div>
+
+                <div class="flex gap-space-md items-center bg-surface-container-low p-space-sm rounded-xl">
+                  <img class="w-20 h-20 rounded-lg object-cover" alt="Chaniya choli" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPWLK_L28BoDq07GxxvW61Z4oxp1Ohk1V3RWk1n6vF_m-aLB7CRY8BbZ7nHedVK0bbg-dpG791gOF-w7tJD3yegLSFuDmaFQKsUNORdTBjeYpzv4Cmr7YQMhHMmqN1MtAWwAUg3z7UFNWuumM0NJ2InlIStiCU5ubI33w82Qpo-HbxsLW5oNLFm3xoXjqW_8eMUyC5WXGQo63GcdkK5SGrhFQ6OtwuGEJMGyfcS-z3-GnWTLjcXOqYXA"/>
+                  <div>
+                    <h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Rabari Chaniya Choli</h2>
+                    <p class="font-label-md text-label-md text-on-surface font-bold text-primary mt-1">₹6,500 – ₹8,000</p>
+                    <span class="font-label-sm text-[11px] text-on-surface-variant">Needed by: 15 Nov</span>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-space-sm">
+                  <Link to="/custom-negotiation" class="min-h-[48px] rounded-xl bg-surface-container-high text-primary font-label-md font-bold flex items-center justify-center gap-1">
+                    <span class="material-symbols-outlined text-[18px]">chat</span>
+                    <span>Chat & Review</span>
+                  </Link>
+                  <Link to="/quote-builder" class="min-h-[48px] rounded-xl bg-primary text-on-primary font-label-md font-bold flex items-center justify-center gap-1 shadow-sm">
+                    <span class="material-symbols-outlined text-[18px]">request_quote</span>
+                    <span>Create Quote</span>
+                  </Link>
+                </div>
+              </article>
+
+              {/* Progress Milestones Tracker card link */}
+              <div class="bg-surface-container-high rounded-xl p-space-md shadow-sm flex items-center justify-between">
+                <div>
+                  <h4 class="font-label-md font-bold text-primary">સક્રિય કસ્ટમ કાર્ય પ્રગતિ</h4>
+                  <p class="font-body-sm text-xs">Ananya M. • 60% પૂર્ણ (Milestone Step 2)</p>
+                </div>
+                <Link to="/custom-milestones" class="h-9 px-3 rounded-lg bg-primary text-on-primary font-label-sm font-bold flex items-center">
+                  પ્રગતિ જુઓ →
+                </Link>
+              </div>
+
+            </div>
+          </main>
+          <AppNavBar />
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 14: Custom Quote Builder
+    // ==========================================
+    function ScreenQuoteBuilder() {
+      const [quotePrice, setQuotePrice] = useState(7200);
+      const [advanceRatio, setAdvanceRatio] = useState(40);
+      const navigate = useNavigate();
+
+      return (
+        <div class="flex flex-col min-h-screen">
+          <AppHeader title="ભાવપત્રક બનાવો (New Quote)" showBack={true} backPath="/custom-orders" />
+          <main class="flex flex-col relative w-full pt-14 pb-safe bg-surface min-h-screen">
+            <div class="flex flex-col w-full px-gutter pt-3 pb-32 gap-4">
+              
+              <div class="p-3 bg-surface-container-low rounded-xl">
+                <span class="font-label-sm text-primary font-bold">For Ananya M. • Req #CR-9042</span>
+                <h2 class="font-headline-sm font-bold text-on-surface">Custom Rabari Embroidery Chaniya Choli</h2>
+              </div>
+
+              {/* Price input */}
+              <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-2">
+                <label class="font-label-md font-bold text-on-surface">Total Quoted Price to Buyer (કુલ કિંમત)</label>
+                <div class="flex items-center bg-surface-container-low rounded-xl px-3.5 py-2.5">
+                  <span class="text-headline-md font-bold text-primary mr-1">₹</span>
+                  <input 
+                    type="number" 
+                    value={quotePrice}
+                    onChange={(e) => setQuotePrice(Number(e.target.value))}
+                    class="w-full bg-transparent font-headline-md font-bold text-on-surface outline-none"
+                  />
+                </div>
+              </div>
+
+              {/* Advance ratio chips */}
+              <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-2">
+                <div class="flex justify-between items-center">
+                  <span class="font-label-md font-bold">Advance Deposit ({advanceRatio}%)</span>
+                  <span class="font-headline-sm font-bold text-tertiary">₹{Math.round((quotePrice * advanceRatio) / 100)}</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 mt-1">
+                  {[30, 40, 50].map((ratio) => (
+                    <button 
+                      key={ratio}
+                      onClick={() => setAdvanceRatio(ratio)}
+                      class={`py-2 px-2 rounded-xl text-center font-label-md ${advanceRatio === ratio ? 'bg-primary text-on-primary font-bold shadow-md' : 'bg-surface-container'}`}
+                    >
+                      {ratio}% Advance
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Bottom Sticky Action Bar */}
+              <div class="fixed bottom-0 inset-x-0 bg-surface-container-lowest/95 backdrop-blur-md px-gutter py-3 shadow-[0_-4px_20px_rgba(43,34,48,0.12)] flex items-center gap-3 z-40 pb-safe">
+                <button onClick={() => navigate('/custom-orders')} class="h-[52px] px-4 rounded-xl bg-surface-container-highest text-on-surface font-label-lg font-semibold">
+                  ડ્રાફ્ટ
+                </button>
+                <button 
+                  onClick={() => {
+                    alert(`Quote ₹${quotePrice} સફળતાપૂર્વક Ananya M. ને મોકલાયો!`);
+                    navigate('/custom-orders');
+                  }}
+                  class="h-[52px] flex-1 px-4 rounded-xl bg-primary text-on-primary font-label-lg font-bold flex items-center justify-center gap-2 shadow-lg"
+                >
+                  <span class="material-symbols-outlined text-[20px]">send</span>
+                  <span>Send Quote • ₹{quotePrice}</span>
+                </button>
+              </div>
+
+            </div>
+          </main>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 15: Custom Negotiation & Chat Thread
+    // ==========================================
+    function ScreenCustomNegotiation() {
+      const [messages, setMessages] = useState([
+        { id: 1, sender: 'buyer', text: 'નમસ્તે સુનીતાબેન, મારે નવરાત્રી માટે આ રીતનું ગોળાકાર આભલા વર્ક જોઈએ છે. શું 15 નવેમ્બર પહેલાં થઈ શકશે?', time: '10:42 AM' },
+        { id: 2, sender: 'artisan', text: 'હા બેન, આપણી મંડળીના બેન તૈયાર કરી આપશે. કાચો માલ અમારી પાસે ઉપલબ્ધ છે.', time: '11:05 AM' },
+        { id: 3, sender: 'buyer', text: 'મને મરૂન અને રોયલ બ્લુ કલર પસંદ છે. કૃપા કરીને મને ભાવ (Quote) મોકલો.', time: '11:18 AM' }
+      ]);
+      const [inputText, setInputText] = useState('');
+      const navigate = useNavigate();
+
+      const handleSend = () => {
+        if (!inputText.trim()) return;
+        setMessages([...messages, { id: Date.now(), sender: 'artisan', text: inputText, time: 'Now' }]);
+        setInputText('');
+      };
+
+      return (
+        <div class="flex flex-col min-h-screen">
+          <AppHeader title="Chat: Ananya M. (#CR-9042)" showBack={true} backPath="/custom-orders" />
+          <main class="flex flex-col relative w-full pt-14 pb-safe bg-surface min-h-screen">
+            <div class="flex flex-col w-full pb-36 px-gutter pt-3 gap-3">
+              
+              {/* Buyer Context Strip */}
+              <div class="bg-surface-container-low rounded-xl p-3 flex justify-between items-center shadow-sm">
+                <div>
+                  <span class="font-headline-sm font-bold text-on-surface">Ananya M.</span>
+                  <p class="font-body-sm text-xs text-on-surface-variant">Navratri Chaniya Choli • Budget: ₹7,500</p>
+                </div>
+                <a href="tel:+919876543210" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[20px]">call</span>
+                </a>
+              </div>
+
+              {/* Chat Thread */}
+              <div class="flex flex-col space-y-3 pt-2">
+                {messages.map((m) => (
+                  <div key={m.id} class={`flex flex-col max-w-[86%] ${m.sender === 'artisan' ? 'self-end items-end' : 'items-start'}`}>
+                    <div class={`p-3 rounded-2xl shadow-sm ${m.sender === 'artisan' ? 'bg-primary-container text-on-primary rounded-tr-xs' : 'bg-surface-container-lowest text-on-surface rounded-tl-xs'}`}>
+                      <p class="font-body-md text-sm">{m.text}</p>
+                    </div>
+                    <span class="text-[10px] text-on-surface-variant mt-1">{m.time}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Message Input Box */}
+              <div class="flex items-center gap-2 pt-2">
+                <input 
+                  type="text" 
+                  value={inputText}
+                  onChange={(e) => setInputText(e.target.value)}
+                  placeholder="મેસેજ લખો અથવા બોલો..."
+                  class="flex-1 bg-surface-container-lowest h-11 px-3 rounded-xl border border-outline-variant outline-none"
+                  onKeyDown={(e) => e.key === 'Enter' && handleSend()}
+                />
+                <button onClick={handleSend} class="h-11 px-4 rounded-xl bg-primary text-on-primary font-bold flex items-center">
+                  <span class="material-symbols-outlined">send</span>
+                </button>
+              </div>
+
+              {/* Quick Actions Bar */}
+              <div class="fixed bottom-0 inset-x-0 bg-surface/95 backdrop-blur-md px-gutter py-3 shadow-lg z-40 pb-safe">
+                <div class="grid grid-cols-2 gap-2 max-w-lg mx-auto">
+                  <button onClick={() => alert("ઓર્ડર નકારવા માટે કારણ પસંદ કરો.")} class="h-11 rounded-xl bg-surface-container text-error font-bold">
+                    Decline / નકારો
+                  </button>
+                  <Link to="/quote-builder" class="h-11 rounded-xl bg-primary text-on-primary font-bold flex items-center justify-center gap-1 shadow-md">
+                    <span class="material-symbols-outlined text-[18px]">request_quote</span>
+                    <span>Create Quote</span>
+                  </Link>
+                </div>
+              </div>
+
+            </div>
+          </main>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 16: Custom Order Milestones & Escrow Progress
+    // ==========================================
+    function ScreenCustomMilestones() {
+      const [step2Approved, setStep2Approved] = useState(false);
+      const navigate = useNavigate();
+
+      return (
+        <div class="flex flex-col min-h-screen">
+          <AppHeader title="ઓર્ડર પ્રગતિ (Milestones)" showBack={true} backPath="/custom-orders" />
+          <main class="flex flex-col relative w-full pt-14 pb-safe bg-surface min-h-screen">
+            <div class="flex flex-col w-full pb-32 p-space-md gap-space-md">
+              
+              {/* Header card */}
+              <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-md flex flex-col gap-2">
+                <span class="font-label-sm text-secondary font-bold uppercase">કસ્ટમ ઓર્ડર પ્રગતિ • #CR-9042</span>
+                <h2 class="font-headline-sm font-bold text-on-surface">Rabari Embroidered Chaniya Choli</h2>
+                <div class="flex justify-between items-center text-xs text-on-surface-variant pt-1 border-t border-surface-container">
+                  <span>કુલ: ₹7,200</span>
+                  <span class="text-tertiary font-bold">એડવાન્સ જમા: ₹2,880</span>
+                </div>
+                <div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden mt-1">
+                  <div class="bg-primary h-full rounded-full transition-all duration-500" style={{ width: step2Approved ? '80%' : '60%' }}></div>
+                </div>
+              </div>
+
+              {/* Step 1: Approved */}
+              <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-tertiary">check_circle</span>
+                  <div>
+                    <span class="font-headline-sm text-sm font-bold block">Step 1: Fabric Cutting & Dyeing</span>
+                    <span class="text-xs text-on-surface-variant">₹1,000 તમારા ખાતામાં જમા થયેલ</span>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-tertiary/15 text-tertiary text-xs font-bold">મંજૂર</span>
+              </div>
+
+              {/* Step 2: In-Progress */}
+              <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-md flex flex-col gap-3 border-2 border-primary/30">
+                <div class="flex justify-between items-center">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-primary animate-ping"></span>
+                    <span class="font-headline-sm text-sm font-bold">Step 2: Mirror Work & Embroidery</span>
+                  </div>
+                  <span class="text-xs font-bold text-primary">રકમ: ₹2,000</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="h-24 rounded-lg bg-surface-container overflow-hidden relative">
+                    <img class="w-full h-full object-cover" alt="Embroidery proof" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBH5PKOXLLbxov2FobpmCtZiTVXdis4SclsxthWbptEBuaGkYia9htwtHIg4uwT081PRWS5z5j-eJ1J63OBfM9tP4nYN6aKHj8LAPE8wgstDA5OBEKBpzsUAblUPhYJIrAv6WRNkYeqjyPJP8fqSv9lJ9IM9Izm6DXE3WVNYw1xi5fTk3ZcedM5f9mzNMNhTYPct9Hk9V95p2MwvVQmHo-B5qsaSbkaK-EpTZALXbcD99XCBQ3UwF2DIg"/>
+                    <span class="absolute bottom-1 right-1 bg-surface text-[10px] px-1 rounded font-bold">Photo 1</span>
+                  </div>
+                  <button onClick={() => alert("કેમેરા ખૂલે છે - નવી તસવીર લો")} class="h-24 rounded-lg border-2 border-dashed border-primary/40 flex flex-col items-center justify-center text-primary">
+                    <span class="material-symbols-outlined">add_a_photo</span>
+                    <span class="text-xs font-bold mt-1">+ Photo 2</span>
+                  </button>
+                </div>
+
+                <button 
+                  onClick={() => {
+                    setStep2Approved(true);
+                    speakVernacular("ગ્રાહકને મંજૂરી માટે વિનંતી મોકલાઈ ગઈ!");
+                  }}
+                  class="w-full h-11 rounded-xl bg-primary text-on-primary font-bold flex items-center justify-center gap-2 shadow-sm"
+                >
+                  <span class="material-symbols-outlined text-[18px]">send</span>
+                  <span>{step2Approved ? "Approval Requested!" : "Request Buyer Approval / મંજૂરી માંગો"}</span>
+                </button>
+              </div>
+
+              {/* Step 3: Pending */}
+              <div class="bg-surface-container-lowest/80 rounded-xl p-space-md shadow-sm flex items-center justify-between opacity-80">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-outline">lock</span>
+                  <div>
+                    <span class="font-headline-sm text-sm font-semibold block">Step 3: Stitching & Final Fitting</span>
+                    <span class="text-xs text-on-surface-variant">બાકી રકમ: ₹2,320</span>
+                  </div>
+                </div>
+                <span class="text-xs text-on-surface-variant">આગામી તબક્કો</span>
+              </div>
+
+              <div class="flex gap-2 pt-2">
+                <Link to="/custom-negotiation" class="flex-1 h-12 rounded-xl bg-tertiary text-on-tertiary font-bold flex items-center justify-center gap-1 shadow-sm">
+                  <span class="material-symbols-outlined text-[18px]">chat</span>
+                  <span>Chat with Ananya</span>
+                </Link>
+              </div>
+
+            </div>
+          </main>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 17: Seller Settings & More Hub
+    // ==========================================
+    function ScreenMoreHub() {
+      const navigate = useNavigate();
+
+      return (
+        <div class="flex flex-col min-h-screen">
+          <AppHeader title="વધુ સુવિધાઓ (More Features)" />
+          <main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen">
+            <div class="flex flex-col w-full px-gutter py-space-sm gap-space-md">
+              
+              {/* Profile Card */}
+              <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center gap-space-md">
+                <img 
+                  class="w-14 h-14 rounded-full object-cover shadow-sm"
+                  alt="Sunita Patel"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkw3OaTIUqYWZg3-ageM1Si2Q1dujMGY40YBkFFl31seVI06WCks6OFDB0bKWs-dFQ5j34qQyE2EV89dwUPhH4TOIUtl46hIVJrY8untSFmm_xzz-_vDA8VsD4axmxUMl3a0k5qyG2UWk1GQwgA0A8PkCmyJWTFOrqA9-dcX2ro5UwJ8I7ks4Q9EL1aTdqsWmdKJsfnEx2RN_ZBFfv0znJQ6CM7tNR82eCa-vWt4co5iQQHMJzlRpGSw"
+                />
+                <div>
+                  <h2 class="font-headline-sm font-bold text-on-surface">સુનીતાબેન પટેલ</h2>
+                  <p class="font-body-sm text-xs text-on-surface-variant">Mundra Artisan Cluster • ID: SAH-4920</p>
+                  <span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-bold text-xs">
+                    ★ 4.6 Top Artisan
+                  </span>
+                </div>
+              </div>
+
+              {/* Navigation Links Grid */}
+              <div class="flex flex-col gap-2">
+                <Link to="/dispatch-urgent" class="p-3 bg-surface-container-lowest rounded-xl shadow-sm flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary">electric_bolt</span>
+                    <span class="font-label-md font-semibold">Live Instant Dispatch (84s countdown)</span>
+                  </div>
+                  <span class="material-symbols-outlined text-outline">chevron_right</span>
+                </Link>
+
+                <Link to="/custom-orders" class="p-3 bg-surface-container-lowest rounded-xl shadow-sm flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-secondary">auto_awesome</span>
+                    <span class="font-label-md font-semibold">Custom Orders & Negotiation Hub</span>
+                  </div>
+                  <span class="material-symbols-outlined text-outline">chevron_right</span>
+                </Link>
+
+                <Link to="/raw-materials" class="p-3 bg-surface-container-lowest rounded-xl shadow-sm flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-tertiary">inventory_2</span>
+                    <span class="font-label-md font-semibold">Raw Materials & Shortage Manager</span>
+                  </div>
+                  <span class="material-symbols-outlined text-outline">chevron_right</span>
+                </Link>
+
+                <Link to="/bom-calculator" class="p-3 bg-surface-container-lowest rounded-xl shadow-sm flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary">calculate</span>
+                    <span class="font-label-md font-semibold">BOM Cost & Material Estimator</span>
+                  </div>
+                  <span class="material-symbols-outlined text-outline">chevron_right</span>
+                </Link>
+
+                <Link to="/order-tracking" class="p-3 bg-surface-container-lowest rounded-xl shadow-sm flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-tertiary">navigation</span>
+                    <span class="font-label-md font-semibold">On-The-Way Live Service Tracking</span>
+                  </div>
+                  <span class="material-symbols-outlined text-outline">chevron_right</span>
+                </Link>
+
+                <a href={`${SAKHI_PORTAL_HTML}?route=/`} class="p-3 bg-surface-container-lowest rounded-xl shadow-sm flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary">payments</span>
+                    <span class="font-label-md font-semibold">Earnings, Payouts & More Menu</span>
+                  </div>
+                  <span class="material-symbols-outlined text-outline">chevron_right</span>
+                </a>
+
+                <a href={`${SAKHI_PORTAL_HTML}?route=/seller-settings`} class="p-3 bg-surface-container-lowest rounded-xl shadow-sm flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-secondary">settings</span>
+                    <span class="font-label-md font-semibold">Seller Settings, Slots & Shop Profile</span>
+                  </div>
+                  <span class="material-symbols-outlined text-outline">chevron_right</span>
+                </a>
+
+                <a href={`${SAKHI_PORTAL_HTML}?route=/reviews`} class="p-3 bg-surface-container-lowest rounded-xl shadow-sm flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-secondary">star</span>
+                    <span class="font-label-md font-semibold">My Reviews & Reputation</span>
+                  </div>
+                  <span class="material-symbols-outlined text-outline">chevron_right</span>
+                </a>
+
+                <a href={`${ECOSYSTEM_HTML}?route=/workspace-switch`} class="p-3 bg-surface-container-lowest rounded-xl shadow-sm flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-tertiary">swap_horiz</span>
+                    <span class="font-label-md font-semibold">Switch Workspace (Seller / Delivery / Leader)</span>
+                  </div>
+                  <span class="material-symbols-outlined text-outline">chevron_right</span>
+                </a>
+
+                <button onClick={() => speakVernacular("સહેલી હેલ્પલાઇન 1800-123-456 પર સંપર્ક કરો")} class="p-3 bg-surface-container-lowest rounded-xl shadow-sm flex items-center justify-between text-left">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-tertiary">support_agent</span>
+                    <span class="font-label-md font-semibold">સખી હેલ્પલાઇન (Toll-Free Call)</span>
+                  </div>
+                  <span class="material-symbols-outlined text-outline">call</span>
+                </button>
+              </div>
+
+            </div>
+          </main>
+          <AppNavBar />
+        </div>
+      );
+    }
+
+    // ==========================================
+    // MAIN APP ROUTER COMPONENT
+    // ==========================================
+    function App() {
+      return (
+        <MemoryRouter initialEntries={[getInitialRoute("/")]}>
+          <Routes>
+            <Route path="/" element={<ScreenDashboard />} />
+            <Route path="/requests" element={<ScreenRequests />} />
+            <Route path="/dispatch-urgent" element={<ScreenDispatchUrgent />} />
+            <Route path="/orders" element={<ScreenOrders />} />
+            <Route path="/order-details" element={<ScreenOrderDetails />} />
+            <Route path="/order-tracking" element={<ScreenOrderTracking />} />
+            <Route path="/listings" element={<ScreenListings />} />
+            <Route path="/new-listing" element={<ScreenNewListing />} />
+            <Route path="/listing-detail" element={<ScreenListingDetail />} />
+            <Route path="/stock-management" element={<ScreenStockManagement />} />
+            <Route path="/raw-materials" element={<ScreenRawMaterials />} />
+            <Route path="/bom-calculator" element={<ScreenBOMCalculator />} />
+            <Route path="/custom-orders" element={<ScreenCustomRequests />} />
+            <Route path="/quote-builder" element={<ScreenQuoteBuilder />} />
+            <Route path="/custom-negotiation" element={<ScreenCustomNegotiation />} />
+            <Route path="/custom-milestones" element={<ScreenCustomMilestones />} />
+            <Route path="/more" element={<ScreenMoreHub />} />
+            {/* Fallback */}
+            <Route path="*" element={<ScreenDashboard />} />
+          </Routes>
+        </MemoryRouter>
+      );
+    }
+
+    const root = createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>

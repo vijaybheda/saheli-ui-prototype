@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Saheli - Naari Shakti Platform</title>
+  
+  <!-- Material Symbols Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <!-- Noto Sans Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-variant": "#e6e2dd",
+            "surface": "#fdf9f4",
+            "on-surface": "#1c1c19",
+            "on-primary": "#ffffff",
+            "secondary-container": "#fdb244",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed-dim": "#75d6d2",
+            "inverse-primary": "#ffaed9",
+            "inverse-surface": "#31302d",
+            "surface-container": "#f1ede8",
+            "surface-dim": "#ddd9d5",
+            "background": "#fdf9f4",
+            "primary": "#710d52",
+            "primary-container": "#8e2a6b",
+            "error": "#ba1a1a",
+            "on-secondary-fixed": "#2a1800",
+            "on-tertiary-container": "#73d5d0",
+            "surface-container-highest": "#e6e2dd",
+            "on-error-container": "#93000a",
+            "on-surface-variant": "#53424a",
+            "tertiary": "#004340",
+            "error-container": "#ffdad6",
+            "tertiary-container": "#005c59",
+            "surface-tint": "#9d3778",
+            "on-primary-fixed-variant": "#7f1d5f",
+            "surface-container-low": "#f7f3ee",
+            "on-background": "#1c1c19",
+            "on-tertiary-fixed": "#00201f",
+            "tertiary-fixed": "#91f3ee",
+            "secondary-fixed-dim": "#ffb956",
+            "secondary": "#835400",
+            "surface-container-high": "#ebe8e3",
+            "on-tertiary-fixed-variant": "#00504d",
+            "outline-variant": "#d8c0ca",
+            "on-secondary-container": "#6e4600",
+            "primary-fixed-dim": "#ffaed9",
+            "inverse-on-surface": "#f4f0eb",
+            "on-error": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#633f00",
+            "primary-fixed": "#ffd8ea",
+            "secondary-fixed": "#ffddb5",
+            "on-tertiary": "#ffffff",
+            "on-primary-container": "#ffadd9",
+            "outline": "#86727b",
+            "on-primary-fixed": "#3c002a",
+            "surface-bright": "#fdf9f4"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            md: "0.375rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-xl": "2rem",
+            "gutter-mobile": "1rem",
+            "space-xs": "0.25rem",
+            "margin-mobile": "1rem",
+            "space-lg": "1.5rem",
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "margin": "2rem",
+            "space-sm": "0.5rem"
+          },
+          fontFamily: {
+            sans: ["Noto Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Noto Sans', sans-serif; }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+
+  <!-- React CDNs (v18 & Router v6.3.0) -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/history@5/umd/history.development.js"></script>
+  <script src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js"></script>
+  <script src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js"></script>
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+    const { createRoot } = ReactDOM;
+    const { MemoryRouter, Routes, Route, Link, useNavigate, useLocation } = ReactRouterDOM;
+
+    // --- SHARED DATA ---
+    const BRAND_LOGO = "https://lh3.googleusercontent.com/aida-public/AB6AXuDTX3gYhxAzwUUGD3MAuuwqA2FhxdmNH3wrQiqrJ0SxJVrtb3uRvOWmUKWh_CSGCvnpz5qNd7QmflXpFfH09sv4N30FoTTVrD6NJGvYSZmR0yRbGLLNBltMMgLFzxtvP58OorWTVWjG4M4-3DXE6iB5sLQHjpnRFrM1Ubg0MKSYuN02xbhPQMhyTNv5aAUGv23SdLPBUEcXIrIUVuG-vLNFqjAUSVsAjFVuWENVa-HIEQPm_AYeuGf7";
+    const USER_AVATAR = "https://lh3.googleusercontent.com/aida-public/AB6AXuANmv4osmhnJNiJcFWVbpEivBK9Cg_4hKHiFiKtf9i-ZGc_LAlJe7OJUBhtfRj3rzyuMiK5u7Ok1U39uVNm0vZr7U_Z3AZAQ-EYyRcbvMmrLDgxmdGo8T101J-kQFf-BgH3DdBrLvFjBFoipi5aZCBFzZM0n6HablZNaxjAUFJyLlccq0HXxk5nUzHbAp3qE6F8bM6pByOygL8iU0-Pdi_XV-_VWEIMPMhIBA2EY0TvdzkEZ-Sep-6R";
+    // Same-interface (Web) buyer account panel — sibling HTML in this folder
+    const BUYER_ACCOUNT_HTML = "1saheli_rural_women_artisan_marketplace_collective.html";
+    const getInitialRoute = (fallback = "/") => {
+      try {
+        const route = new URLSearchParams(window.location.search).get("route");
+        return route && route.startsWith("/") ? route : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    };
+
+    // --- NAVIGATION HEADER & FOOTER ---
+    function Header({ onOpenLocationModal }) {
+      const navigate = useNavigate();
+      const location = useLocation();
+
+      return (
+        <header className="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_2px_12px_rgba(43,34,48,0.06)]">
+          <div className="h-20 max-w-7xl mx-auto px-margin flex items-center justify-between gap-space-md">
+            <Link to="/" className="flex items-center gap-space-md shrink-0">
+              <img alt="Saheli Logo" className="h-8 w-auto object-contain" src={BRAND_LOGO}/>
+              <div className="flex flex-col">
+                <span className="text-xl font-bold text-primary tracking-tight leading-none">Saheli</span>
+                <span className="text-xs text-on-surface-variant font-medium mt-1">Naari Shakti • Adani Foundation</span>
+              </div>
+            </Link>
+
+            <button 
+              onClick={onOpenLocationModal}
+              className="hidden xl:flex items-center gap-space-xs px-space-md py-space-sm rounded-full bg-surface-container-high hover:bg-surface-variant text-on-surface transition-colors" 
+              type="button"
+            >
+              <span className="material-symbols-outlined text-secondary text-[20px]">location_on</span>
+              <span className="text-sm font-medium">Mundra, Kutch</span>
+              <span className="material-symbols-outlined text-on-surface-variant text-[18px]">expand_more</span>
+            </button>
+
+            <div className="flex-1 max-w-[440px] relative hidden md:block">
+              <div className="relative flex items-center w-full">
+                <span className="material-symbols-outlined absolute left-space-md text-on-surface-variant text-[20px]">search</span>
+                <input 
+                  className="w-full h-12 pl-11 pr-11 bg-surface-container-lowest rounded-xl border border-outline-variant text-on-surface text-sm placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" 
+                  placeholder="Search handcrafted kurtis, mud work, mehendi..." 
+                  type="text"
+                />
+                <button aria-label="Voice search" className="absolute right-space-md text-primary hover:text-primary-container transition-colors" type="button">
+                  <span className="material-symbols-outlined text-[20px]">mic</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-space-sm shrink-0">
+              <button 
+                onClick={() => alert("Voice Guide: बोलकर ऑर्डर करें या कारीगर से बात करें।")}
+                className="hidden lg:flex items-center gap-space-xs px-space-md py-space-sm rounded-full bg-secondary-fixed hover:bg-secondary-fixed-dim text-on-secondary-fixed transition-colors" 
+                type="button"
+              >
+                <span className="material-symbols-outlined text-[18px]">volume_up</span>
+                <span className="text-xs font-semibold">Voice Guide</span>
+              </button>
+
+              <div className="hidden sm:flex items-center bg-surface-container rounded-full p-1 text-on-surface-variant text-xs">
+                <span className="px-2 py-0.5 rounded-full bg-surface-container-lowest font-semibold text-primary shadow-sm">EN</span>
+                <span className="px-2 py-0.5 hover:text-on-surface cursor-pointer">हिં</span>
+                <span className="px-2 py-0.5 hover:text-on-surface cursor-pointer">ગુ</span>
+              </div>
+
+              <Link to="/cart" className="flex items-center gap-space-xs px-space-md py-space-sm rounded-full bg-surface-container-high hover:bg-surface-variant text-on-surface transition-colors relative">
+                <span className="material-symbols-outlined text-[20px] text-primary">shopping_bag</span>
+                <span className="text-sm font-bold text-on-surface">₹1,250</span>
+                <span className="absolute -top-1 -right-1 w-5 h-5 bg-secondary text-on-secondary rounded-full text-xs flex items-center justify-center font-bold">2</span>
+              </Link>
+
+              <Link to="/login" className="flex items-center gap-space-xs pl-space-xs">
+                <img alt="Profile" className="w-8 h-8 rounded-full object-cover" src={USER_AVATAR}/>
+                <span className="hidden lg:inline text-sm text-on-surface font-medium">Sunita Patel</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Navigation Bar */}
+          <div className="w-full bg-surface-container-low border-t border-outline-variant/30">
+            <div className="max-w-7xl mx-auto px-margin">
+              <nav className="flex items-center gap-2 overflow-x-auto py-2 text-sm">
+                <Link to="/" className={`shrink-0 px-3 py-1 rounded-lg transition-colors ${location.pathname === '/' ? 'bg-surface-container-highest text-primary font-bold' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'}`}>Home</Link>
+                <Link to="/categories" className={`shrink-0 px-3 py-1 rounded-lg transition-colors ${location.pathname === '/categories' ? 'bg-surface-container-highest text-primary font-bold' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'}`}>Stitching & Tailoring</Link>
+                <Link to="/product/1" className={`shrink-0 px-3 py-1 rounded-lg transition-colors ${location.pathname.startsWith('/product') ? 'bg-surface-container-highest text-primary font-bold' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'}`}>Featured Product</Link>
+                <Link to="/artisan/1" className={`shrink-0 px-3 py-1 rounded-lg transition-colors ${location.pathname.startsWith('/artisan') ? 'bg-surface-container-highest text-primary font-bold' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'}`}>Artisan Profile</Link>
+                <Link to="/service-booking" className={`shrink-0 px-3 py-1 rounded-lg transition-colors ${location.pathname === '/service-booking' ? 'bg-surface-container-highest text-primary font-bold' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'}`}>Service Booking</Link>
+                <Link to="/custom-orders" className={`shrink-0 px-3 py-1 rounded-lg transition-colors ${location.pathname.startsWith('/custom') ? 'bg-surface-container-highest text-primary font-bold' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'}`}>Custom Orders</Link>
+                <Link to="/bulk-quotes" className={`shrink-0 px-3 py-1 rounded-lg transition-colors ${location.pathname === '/bulk-quotes' ? 'bg-surface-container-highest text-primary font-bold' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'}`}>Bulk Quotes</Link>
+                <Link to="/cart" className={`shrink-0 px-3 py-1 rounded-lg transition-colors ${location.pathname === '/cart' ? 'bg-surface-container-highest text-primary font-bold' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'}`}>Shopping Bag</Link>
+                <Link to="/checkout" className={`shrink-0 px-3 py-1 rounded-lg transition-colors ${location.pathname === '/checkout' ? 'bg-surface-container-highest text-primary font-bold' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'}`}>Checkout Flow</Link>
+                <Link to="/messages" className={`shrink-0 px-3 py-1 rounded-lg transition-colors ${location.pathname === '/messages' ? 'bg-surface-container-highest text-primary font-bold' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'}`}>Messages</Link>
+                <a href={`${BUYER_ACCOUNT_HTML}?route=/orders`} className="shrink-0 px-3 py-1 rounded-lg transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high">My Orders</a>
+                <a href={`${BUYER_ACCOUNT_HTML}?route=/profile`} className="shrink-0 px-3 py-1 rounded-lg transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high">My Account</a>
+                <a href={`${BUYER_ACCOUNT_HTML}?route=/help`} className="shrink-0 px-3 py-1 rounded-lg transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high">Help</a>
+              </nav>
+            </div>
+          </div>
+        </header>
+      );
+    }
+
+    function Footer() {
+      return (
+        <footer className="w-full bg-surface-container-high mt-12">
+          <div className="bg-primary text-on-primary py-4">
+            <div className="max-w-7xl mx-auto px-margin flex items-center justify-center gap-2 text-center">
+              <span className="material-symbols-outlined text-[22px]">volunteer_activism</span>
+              <span className="text-base font-semibold">Supporting 10,000+ Rural Women Artisans across Kutch & Gujarat</span>
+            </div>
+          </div>
+          <div className="max-w-7xl mx-auto px-margin py-8">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+              <div className="flex flex-col gap-2">
+                <span className="text-xl font-bold text-primary">Saheli</span>
+                <p className="text-xs text-on-surface-variant leading-relaxed">
+                  An initiative under Naari Shakti by Adani Foundation, enabling grassroots craft entrepreneurs to access fair patron markets with dignified livelihoods.
+                </p>
+                <div className="flex items-center gap-1 text-secondary mt-2">
+                  <span className="material-symbols-outlined text-[20px]">support_agent</span>
+                  <span className="text-sm font-bold text-on-surface">1800-SAHELI (Toll-Free)</span>
+                </div>
+              </div>
+              <div>
+                <div className="text-sm font-bold text-on-surface mb-3">About & Impact</div>
+                <ul className="flex flex-col gap-1.5 text-xs text-on-surface-variant">
+                  <li className="hover:text-primary cursor-pointer">About Saheli</li>
+                  <li className="hover:text-primary cursor-pointer">Adani Foundation Naari Shakti</li>
+                  <li className="hover:text-primary cursor-pointer">Artisan Stories</li>
+                  <li className="hover:text-primary cursor-pointer">Kutch Craft Heritage</li>
+                </ul>
+              </div>
+              <div>
+                <div className="text-sm font-bold text-on-surface mb-3">Policies & Assistance</div>
+                <ul className="flex flex-col gap-1.5 text-xs text-on-surface-variant">
+                  <li><a href={`${BUYER_ACCOUNT_HTML}?route=/policies`} className="hover:text-primary">Terms of Service</a></li>
+                  <li><a href={`${BUYER_ACCOUNT_HTML}?route=/privacy-settings`} className="hover:text-primary">Privacy Policy</a></li>
+                  <li><a href={`${BUYER_ACCOUNT_HTML}?route=/return-request`} className="hover:text-primary">Refund Policy</a></li>
+                  <li><a href={`${BUYER_ACCOUNT_HTML}?route=/help`} className="hover:text-primary">Contact & Helpline</a></li>
+                </ul>
+              </div>
+              <div>
+                <div className="text-sm font-bold text-on-surface mb-3">Buyer Account</div>
+                <ul className="flex flex-col gap-1.5 text-xs text-on-surface-variant">
+                  <li><a href={`${BUYER_ACCOUNT_HTML}?route=/orders`} className="hover:text-primary">My Orders & Bookings</a></li>
+                  <li><a href={`${BUYER_ACCOUNT_HTML}?route=/watchlist`} className="hover:text-primary">Saved & Watchlist</a></li>
+                  <li><a href={`${BUYER_ACCOUNT_HTML}?route=/profile`} className="hover:text-primary">Profile & Addresses</a></li>
+                  <li><a href={`${BUYER_ACCOUNT_HTML}?route=/support-tickets`} className="hover:text-primary">Support Tickets</a></li>
+                </ul>
+              </div>
+            </div>
+            <div className="pt-4 border-t border-outline-variant flex flex-col md:flex-row items-center justify-between gap-2 text-on-surface-variant text-xs">
+              <p>© 2026 Saheli (Naari Shakti initiative, Adani Foundation). All rights reserved.</p>
+              <p>Empowering Rural Craftswomen with Transparent Dignified Commerce</p>
+            </div>
+          </div>
+        </footer>
+      );
+    }
+
+    // --- LOCATION MODAL ---
+    function LocationModal({ isOpen, onClose }) {
+      if (!isOpen) return null;
+      return (
+        <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4">
+          <div className="fixed inset-0 bg-on-surface/40 backdrop-blur-sm" onClick={onClose}></div>
+          <div className="relative w-full max-w-[580px] bg-surface-container-lowest rounded-2xl shadow-2xl overflow-hidden z-10">
+            <div className="h-1.5 w-full bg-gradient-to-r from-primary via-secondary to-primary-container"></div>
+            <div className="p-6">
+              <div className="flex items-start justify-between gap-4 mb-4">
+                <div className="flex items-start gap-3">
+                  <div className="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary shrink-0">
+                    <span className="material-symbols-outlined text-[22px]">location_on</span>
+                  </div>
+                  <div>
+                    <h2 className="text-lg text-on-surface font-bold">Choose your location / તમારું સ્થાન પસંદ કરો</h2>
+                    <p className="text-xs text-on-surface-variant mt-1">Select delivery location to see artisans and slots near you.</p>
+                  </div>
+                </div>
+                <button onClick={onClose} className="w-8 h-8 rounded-full bg-surface-container-low hover:bg-surface-variant flex items-center justify-center text-on-surface-variant">
+                  <span className="material-symbols-outlined text-[20px]">close</span>
+                </button>
+              </div>
+
+              <button onClick={() => { alert("Location detected: Mundra, Gujarat"); onClose(); }} className="w-full p-4 rounded-xl bg-surface-container-low hover:bg-surface-container flex items-center justify-between text-left mb-4">
+                <div className="flex items-center gap-3">
+                  <span className="material-symbols-outlined text-primary text-[22px]">my_location</span>
+                  <div>
+                    <p className="text-sm font-bold text-primary">Use my current location</p>
+                    <p className="text-xs text-on-surface-variant">Using device GPS in Mundra, Gujarat</p>
+                  </div>
+                </div>
+                <span className="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-xs font-bold">Instant GPS</span>
+              </button>
+
+              <div className="grid grid-cols-2 gap-3 mb-4">
+                <div>
+                  <label className="text-xs text-on-surface-variant font-medium">State</label>
+                  <select className="w-full h-10 px-3 mt-1 rounded-lg bg-surface-container-low text-sm border-0 focus:ring-1 focus:ring-primary">
+                    <option>Gujarat (ગુજરાત)</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="text-xs text-on-surface-variant font-medium">District</label>
+                  <select className="w-full h-10 px-3 mt-1 rounded-lg bg-surface-container-low text-sm border-0 focus:ring-1 focus:ring-primary">
+                    <option>Kutch (કચ્છ)</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="text-xs text-on-surface-variant font-medium">Taluka</label>
+                  <select className="w-full h-10 px-3 mt-1 rounded-lg bg-surface-container-low text-sm border-0 focus:ring-1 focus:ring-primary">
+                    <option>Mundra (મુન્દ્રા)</option>
+                    <option>Bhuj (ભુજ)</option>
+                    <option>Mandvi (માંડવી)</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="text-xs text-on-surface-variant font-medium">Pin Code</label>
+                  <input defaultValue="370421" className="w-full h-10 px-3 mt-1 rounded-lg bg-surface-container-low text-sm border-0 focus:ring-1 focus:ring-primary" />
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-2 mt-4 pt-3 border-t border-surface-container">
+                <button onClick={onClose} className="px-4 py-2 rounded-lg text-sm font-medium text-on-surface-variant hover:bg-surface-container">Cancel</button>
+                <button onClick={onClose} className="px-5 py-2 rounded-lg bg-primary hover:bg-primary-container text-on-primary text-sm font-bold shadow">Save Location</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // --- SCREEN 1: HOME PAGE ---
+    function HomeScreen() {
+      const navigate = useNavigate();
+      return (
+        <div className="flex flex-col w-full">
+          {/* Top Banner Alert */}
+          <div className="w-full bg-secondary-fixed/50 py-2 px-margin">
+            <div className="max-w-7xl mx-auto flex items-center justify-between">
+              <div className="flex items-center gap-2 text-sm text-on-secondary-fixed">
+                <span className="material-symbols-outlined text-secondary text-[20px]">record_voice_over</span>
+                <span>बोलकर ऑर्डर करें या कारीगर से बात करें — <span className="font-normal text-xs">Voice Assistant ready in Hindi & Gujarati</span></span>
+              </div>
+              <button onClick={() => alert("Listening...")} className="flex items-center gap-1 px-3 py-1 rounded-full bg-surface text-primary text-xs font-bold shadow-sm">
+                <span className="material-symbols-outlined text-[16px]">mic</span>
+                <span>Tap to speak</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="max-w-7xl mx-auto px-margin w-full flex flex-col gap-8 py-6">
+            {/* Hero Section */}
+            <section className="relative w-full rounded-2xl overflow-hidden shadow-sm bg-gradient-to-r from-primary via-primary-container to-secondary-container text-on-primary p-6 md:p-10">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div className="lg:col-span-7 flex flex-col gap-4">
+                  <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md w-fit text-xs uppercase font-bold text-secondary-fixed">
+                    <span className="material-symbols-outlined text-[16px]">auto_awesome</span>
+                    <span>Diwali Special 2026</span>
+                  </div>
+                  <h1 className="text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight">
+                    Handmade for Diwali — Celebrate Traditions Crafted with Love & Pride
+                  </h1>
+                  <p className="text-sm md:text-base text-surface-variant max-w-lg">
+                    Support rural craftswomen from Kutch villages. Authentic mirrors, hand-spun fabrics, intricate bandhani, and doorstep services directly from certified SHG artisans.
+                  </p>
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                    <button onClick={() => navigate('/categories')} className="h-11 px-5 rounded-xl bg-surface text-primary text-sm font-bold flex items-center gap-2 shadow hover:bg-surface-container-low transition-all">
+                      <span className="material-symbols-outlined text-[18px]">storefront</span>
+                      <span>Shop Festive Collection</span>
+                    </button>
+                    <button onClick={() => navigate('/service-booking')} className="h-11 px-5 rounded-xl bg-primary/40 backdrop-blur-sm text-surface text-sm font-bold flex items-center gap-2 hover:bg-primary/60 transition-all">
+                      <span className="material-symbols-outlined text-[18px]">spa</span>
+                      <span>Book Festive Mehendi</span>
+                    </button>
+                  </div>
+                </div>
+                <div className="lg:col-span-5 relative rounded-xl overflow-hidden shadow-inner h-64 md:h-80">
+                  <img className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAymhTxEspmNlfOnKMb0nUReEdsEy-Pd-dA7lYzBUpzaWRRMnFko76aet0YPZiYzS5I2bZfxNLulHpz6r3Y61GsKuYM_j12C0kDSR8hkXQpnYhhh15XLziOXF4v3twrfGgclyBwgCj-4XyZHEwKLFOtAh9Ci9Mc4fKJf5hsIkP1_TmKWOr_nWra4oaTELt-Pr7ecnCSf3hMijwmf18zurwenlBaSRjChRP620XuY2X9wlEtVJHX2W17" alt="Artisan Meena"/>
+                  <div className="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-surface/95 text-on-surface backdrop-blur-md flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-bold leading-none">Meena Solanki</p>
+                      <p className="text-xs text-on-surface-variant">Master Embroiderer • Mundra</p>
+                    </div>
+                    <span className="text-xs text-secondary font-bold bg-secondary-fixed/40 px-2 py-0.5 rounded-full">★ 4.9 (420+ Orders)</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* Category Quick Tiles */}
+            <section className="flex flex-col gap-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-xl font-bold text-on-surface">Explore Artisan Crafts & Services</h2>
+                  <p className="text-xs text-on-surface-variant">Carefully crafted at home by rural women entrepreneurs</p>
+                </div>
+                <Link to="/categories" className="text-sm font-bold text-primary flex items-center gap-1 hover:underline">
+                  <span>View All</span>
+                  <span className="material-symbols-outlined text-[16px]">chevron_right</span>
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+                {[
+                  { name: "Stitching", sub: "Tailoring", icon: "styler", path: "/categories" },
+                  { name: "Mud Work", sub: "Lippan", icon: "interests", path: "/product/1" },
+                  { name: "Parlour", sub: "Home Visits", icon: "face_retouching_natural", path: "/service-booking" },
+                  { name: "Mehendi", sub: "Bridal", icon: "brush", path: "/service-booking" },
+                  { name: "Moti Work", sub: "Torans", icon: "grain", path: "/categories" },
+                  { name: "Painting", sub: "Folk Art", icon: "format_paint", path: "/categories" },
+                  { name: "Jute Bags", sub: "Eco Totes", icon: "shopping_basket", path: "/bulk-quotes" },
+                  { name: "Custom", sub: "Bespoke", icon: "design_services", path: "/custom-orders" },
+                ].map((cat, i) => (
+                  <Link key={i} to={cat.path} className="group flex flex-col items-center text-center p-3 rounded-xl bg-surface-container-lowest hover:bg-surface-container-low shadow-sm transition-all">
+                    <div className="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                      <span className="material-symbols-outlined text-[24px]">{cat.icon}</span>
+                    </div>
+                    <span className="text-xs font-bold text-on-surface mt-2">{cat.name}</span>
+                    <span className="text-[10px] text-on-surface-variant">{cat.sub}</span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+
+            {/* Featured Products */}
+            <section className="flex flex-col gap-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-xl font-bold text-on-surface">Artisan Creations near Mundra & Bhuj</h2>
+                  <p className="text-xs text-on-surface-variant">Direct deliveries and local door-to-door visits within 24 hours</p>
+                </div>
+                <Link to="/categories" className="text-xs font-semibold text-primary px-3 py-1 bg-surface-container-high rounded-full">View 42 nearby</Link>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {[
+                  { id: 1, title: "Kutch Hand-Embroidered Kurti", artisan: "Meena Solanki", price: "₹850", rating: "4.8", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDMR3v3mfDgIv237Yf9dHFJDI9_pYXMmsK9iITjCzHafcur5Le1nUUkwlgUPBXwNYu3whi14Pr05VvvA89K8gL0W8ONnwQLop6W7yb_g5gMjsShBu_ok5wz_ZeDqLKdFcBGu5Q4BKKPRFBUE1rTRxM4tSxr9vvAIO3IthN7m7L75PZEtGPL6cI5vnUlBQN3HbCaZON4K1w94PHmbzZ7pSGnLS1Pi28cSitW8cwGp6EK_pX-QTVetEz0" },
+                  { id: 2, title: "Lippan Mud Mirror Art (12x12\")", artisan: "Kavita Rathod", price: "₹1,250", rating: "4.9", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAf8Uhu5ykI-0EUTdtxgfGdIn5bXTOKYuAHejjOoW-STd1p8g_IocSfdIatv2xSwryZdTUPLsnIv6u96i03GFVvMdUq2pU5D3WNRRsKIe-6bNATcf3XhnaS6FX28yNbkt02333d2lvDqb0Pif9hTdCqTgxzx1DMpby8U0TVFuCRyvDVUExTePMNXe0BKvfGAViR5vyeP4zvkb1ojUbZsS0lSRwPj4czamYIaVbVXgIV-pGzkGmenJdF" },
+                  { id: 3, title: "Bridal Henna (Both Hands)", artisan: "Farida Bano", price: "₹1,500", rating: "5.0", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuC38YiXFrOEJOiu_Xz96ooxvMcvPlixruHuRwKhm214Vp_tsh91b5mAgqdxSt3PVDANZbvMqRwT9JWyQsvDGiKhrucba0QSPfbKHLm-gjsFreGvwd6PlWyNQ3OfuuVv9l33hrSDZQWDyL-zUjWkJiqyADOn6qAYiZbiF4cU09ltMCWjqO5kx_xjsO0-IeichtzlGePlvPsgMfXcbsb_MRTG3sdlDAfqH14Ihftxz1Hc9-PgVm0_JGhC" },
+                  { id: 4, title: "Beaded Moti Toran (Doorway)", artisan: "Pooja Vaghela", price: "₹650", rating: "4.7", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAK52mYgX1662jI84xPFUOIPVSMSTPmfuHukWzrVhxdjyJUVZRFpL8_WQ1P1d8k56snBVHQB8pB791_YUC7T4qP8eRRx4vl95YhpUvvPr2b7f-aw20Zh9Zkar41JAkVq-NXRwag4pVB-PWYsb5_rcmh9ZPu0nydkvSatR0X6uY93_csZL4K3RDXp3W6_v8_QYiFP5HcZLdNgjXnTR5TU8xIcWcsqXtfub2wDS9DDkEC4Rmoh4kL2R_w" }
+                ].map((item) => (
+                  <div key={item.id} className="flex flex-col rounded-xl bg-surface-container-lowest p-3 shadow-sm hover:shadow-md transition-shadow">
+                    <Link to={`/product/${item.id}`} className="relative aspect-square rounded-lg overflow-hidden bg-surface-container mb-2">
+                      <img className="w-full h-full object-cover hover:scale-105 transition-transform" src={item.img} alt={item.title}/>
+                    </Link>
+                    <div className="flex items-center justify-between text-xs text-on-surface-variant mb-1">
+                      <span>{item.artisan}</span>
+                      <span className="flex items-center text-secondary font-bold">★ {item.rating}</span>
+                    </div>
+                    <Link to={`/product/${item.id}`} className="text-sm font-bold text-on-surface hover:text-primary transition-colors line-clamp-1">{item.title}</Link>
+                    <div className="flex items-center justify-between mt-3 pt-2 border-t border-surface-container">
+                      <span className="text-base font-bold text-primary">{item.price}</span>
+                      <button onClick={() => navigate('/cart')} className="h-8 px-3 rounded-lg bg-primary-container text-on-primary text-xs font-bold flex items-center gap-1">
+                        <span className="material-symbols-outlined text-[16px]">add_shopping_cart</span> Add
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </div>
+        </div>
+      );
+    }
+
+    // --- SCREEN 2: PRODUCT DETAIL PAGE ---
+    function ProductDetailScreen() {
+      const navigate = useNavigate();
+      const [selectedSize, setSelectedSize] = useState("M (38)");
+      const [mode, setMode] = useState("ready");
+
+      return (
+        <div className="max-w-7xl mx-auto px-margin py-6 flex flex-col gap-6">
+          <div className="flex items-center gap-2 text-xs text-on-surface-variant">
+            <Link to="/" className="hover:text-primary">Home</Link>
+            <span>/</span>
+            <Link to="/categories" className="hover:text-primary">Stitching</Link>
+            <span>/</span>
+            <span className="text-primary font-bold">Kutch Hand-Embroidered Kurti</span>
+          </div>
+
+          {/* Mode Switcher */}
+          <div className="bg-surface-container p-1 rounded-xl flex items-center max-w-xl gap-2 shadow-sm">
+            <button 
+              onClick={() => setMode("ready")}
+              className={`flex-1 py-2 px-4 rounded-lg font-bold text-xs sm:text-sm flex items-center justify-center gap-2 ${mode === 'ready' ? 'bg-surface-container-lowest text-primary shadow-sm' : 'text-on-surface-variant'}`}
+            >
+              <span className="material-symbols-outlined text-[18px]">inventory_2</span>
+              <span>Ready-made (In Stock)</span>
+            </button>
+            <button 
+              onClick={() => setMode("custom")}
+              className={`flex-1 py-2 px-4 rounded-lg font-bold text-xs sm:text-sm flex items-center justify-center gap-2 ${mode === 'custom' ? 'bg-surface-container-lowest text-primary shadow-sm' : 'text-on-surface-variant'}`}
+            >
+              <span className="material-symbols-outlined text-[18px]">design_services</span>
+              <span>Commission (Custom Stitching)</span>
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Gallery Left */}
+            <div className="lg:col-span-5 flex flex-col gap-4">
+              <div className="relative aspect-square bg-surface-container rounded-xl overflow-hidden shadow-sm">
+                <img className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtqQTjHD0G2I1lUE08RQ1ZmSHp8B-6yugSLxP4cV5b1_k3qRWdkRcI3LcOdvnEWbCmv229jva-N5AUnh0Ij6G3hkHtFXYY4TtjkftuHmP5lbh92YLegMrNZ7yz7ykp9_9UYMJVtZscC03cEXmjRypn2xi57GdUqrJer3trjLFLEAMlrq6-ZvRaCOu2WzMQ6-ct3vOjjiWfDVLWflO0hSVrsGIix9NSjesww4FZq9ULEqL7OVd5w_oa" alt="Kurti"/>
+                <span className="absolute top-3 left-3 bg-primary text-on-primary text-xs font-bold px-2 py-1 rounded-full">100% Khadi Cotton</span>
+              </div>
+              <div className="p-4 rounded-xl bg-surface-container-high flex items-center gap-3">
+                <span className="material-symbols-outlined text-secondary text-[26px]">verified_user</span>
+                <div className="text-xs">
+                  <p className="font-bold text-on-surface">Authentic Handcrafted Certified</p>
+                  <p className="text-on-surface-variant">Validated by Saheli Naari Shakti Kendra, Mundra • Direct artisan remittance without middlemen.</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Info Right */}
+            <div className="lg:col-span-7 flex flex-col gap-6">
+              <div>
+                <span className="text-xs bg-secondary-fixed text-on-secondary-fixed px-2 py-0.5 rounded-full font-bold">Kutch Mirror Embroidery</span>
+                <h1 className="text-2xl lg:text-3xl font-bold text-on-surface mt-2">
+                  Handstitched Pure Cotton Kurti with Authentic Kutchi Mirror Work
+                </h1>
+                <div className="flex items-center gap-2 mt-2 text-sm text-secondary font-bold">
+                  <span>★ 4.6 (32 verified buyer reviews)</span>
+                  <span className="text-outline">•</span>
+                  <span className="text-xs text-on-surface-variant font-normal">Mundra SHG Unit #14</span>
+                </div>
+              </div>
+
+              <div className="p-4 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-2">
+                <div className="flex items-baseline gap-3">
+                  <span className="text-3xl font-bold text-primary">₹850</span>
+                  <span className="text-base text-outline line-through">MRP ₹1,150</span>
+                  <span className="text-xs text-secondary font-bold bg-secondary-fixed/40 px-2 py-0.5 rounded">26% OFF</span>
+                </div>
+                <p className="text-xs text-on-surface-variant">Inclusive of all taxes • ₹540 goes straight to artisan Meena Solanki</p>
+              </div>
+
+              {/* Sizes */}
+              <div className="flex flex-col gap-2">
+                <span className="text-sm font-bold text-on-surface">Select Size</span>
+                <div className="flex gap-2 flex-wrap">
+                  {["S (36)", "M (38)", "L (40)", "XL (42)"].map((s) => (
+                    <button 
+                      key={s} 
+                      onClick={() => setSelectedSize(s)}
+                      className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${selectedSize === s ? 'bg-primary text-on-primary shadow' : 'bg-surface-container text-on-surface'}`}
+                    >
+                      {s}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* CTAs */}
+              <div className="grid grid-cols-2 gap-4">
+                <button onClick={() => navigate('/cart')} className="h-12 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-bold text-sm flex items-center justify-center gap-2 shadow">
+                  <span className="material-symbols-outlined text-[20px]">shopping_bag</span>
+                  <span>Add to Bag</span>
+                </button>
+                <button onClick={() => navigate('/custom-orders/new')} className="h-12 rounded-xl bg-surface-container-highest hover:bg-surface-variant text-primary font-bold text-sm flex items-center justify-center gap-2">
+                  <span className="material-symbols-outlined text-[20px]">draw</span>
+                  <span>Custom Stitching</span>
+                </button>
+              </div>
+
+              {/* Artisan Profile Snapshot */}
+              <div className="p-4 rounded-xl bg-surface-container-lowest shadow-sm flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <img className="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGu0NISN_aY0Uuhnk2eYbIssCCXJjSmZw7byOm8Csmro4S058iFB6Yf7QJCcJJGgUS24W8vKYcQj_zYJaI2D3w5xTF_XnuRYSylMtY6IaOUYSz8N9fpGrXsKtMY9I-li6QI_DItiGQgbKJXoqun4IqLjBUxaQcouj4kUYFQap9_7rnCD1so0naLJJpRpjRozd6uZGo74h0BJwgZQWaH1sNjP5Pp5hW5EenTtP3EeEA61UPBMTTKGiY" alt="Meena"/>
+                  <div>
+                    <h3 className="text-sm font-bold text-on-surface">Meena Solanki</h3>
+                    <p className="text-xs text-on-surface-variant">Leader, Mundra Stitching SHG • 14 yrs exp.</p>
+                  </div>
+                </div>
+                <Link to="/artisan/1" className="text-xs font-bold text-primary hover:underline">View Profile & Shop</Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // --- SCREEN 3: CATEGORIES & LISTINGS FILTER ---
+    function CategoriesScreen() {
+      const navigate = useNavigate();
+      return (
+        <div className="max-w-7xl mx-auto px-margin py-6 flex flex-col gap-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h1 className="text-2xl font-bold text-on-surface">Stitching (સિલાઈ કામ)</h1>
+              <p className="text-xs text-on-surface-variant">48 handcraft products & tailoring services from Mundra & Kutch</p>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-xs text-on-surface-variant">Sort by:</span>
+              <select className="h-10 px-3 bg-surface-container-lowest rounded-lg text-xs font-bold border border-outline-variant">
+                <option>Most Popular</option>
+                <option>Distance (Nearest First)</option>
+                <option>Price: Low to High</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {[
+              { id: 1, name: "Handstitched Cotton Kurti", karigar: "Meena Solanki", price: "₹850", tag: "Product", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDkSLHVyIjTIEs2XR8FadFanOTbuDdB-4T15jbgCWmtG7r0Z6S_TtpDAM4glNp9Nnp38Cio-QvfFuWXmUN4cQ94kUaIyb3_PgfNr9DSqzRzPLfaCi3kjOJJbCW_P2BgVgGaLl6b2njL6hmf_rJ0y8oIJlmCrsy8KDlHuSlVfIglbNvarclO4d9lXljoTxpWz4Tv8Kq8hfiICo4OrhgYZiCxgVdRP5DeURHKvginbGAxKBwKEBHtiWf9" },
+              { id: 2, name: "Festive Bandhani Anarkali Suit", karigar: "Kavita Rathod", price: "₹2,400", tag: "Product", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBHmGw98hc8ul4r1iPIV85Ue_70aU6pNGntJ1aXhCyUunAYrFiCv_YdvWyL2udtrBdMxryG36yYaxu9O5N5PALaWcnWcuR5rplxV_Uan62EtaAWCHmnLy3-aguW98wYDsfREzMWWHQ3NSN55dT4vq9YdxUrrcc0d2El9sFAfgRGeBwMKamw2HWmq2_EtzyO9X45gkquXI92aWF2c4SYJMlu2fRlXZz4ODXKalIezc4PIcF4xmDhPcsJ" },
+              { id: 3, name: "Custom Blouse Stitching with Lining", karigar: "Sunita Patel", price: "₹550", tag: "Service", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCRsCuaHRi9uB0V2I9rR68oAnc5dK7wnoJTy7IUKrwD4w1kxRinjvTUkkKMlqlY7RP_Um03z_PKPLcRpNElbneab0FLKR2MO8DItQjjeFyQFtLabq7CDBXMOzPx3tWgVNpPOeoD8HRnj3aYEgrrBHr1PLjGv-q_EmPsSdKpzceoWfQHy-FBuQW2P6BK8l384oRAQfasyb2Ka8-SExKfwH-a_qdFp_ONaAwsbCcl_eGHupsDEJ5bB7fE" },
+              { id: 4, name: "Ajrakh Print Pure Cotton Kaftan", karigar: "Damyanti Ben", price: "₹1,150", tag: "Product", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuDzjtk7gz-m-frWb-c4JvVsXKXnThC-9n0Fisc6iJuiG4Kx_rlL7KAOQmk96kKSYhywnDhb13uhZH4A8xKLzpiZtBB7r8iPPkPObOg0jYN1U9TAdwawSQAU965VVAkHe1_htZCyZ3c2WEqi9m7Rxhpb2_F-CqlK3QzHIpynT3aopfUWHQQjK4_0maR_rbmYZJAKnJm4yth_AHiaAaJ_HOYxY9ZoSs0c55LpPKToCqP5rxjd2R-akF9o" },
+            ].map((p) => (
+              <div key={p.id} className="bg-surface-container-lowest rounded-xl p-3 shadow-sm flex flex-col justify-between">
+                <Link to={`/product/${p.id}`} className="relative aspect-square rounded-lg overflow-hidden bg-surface-container mb-2">
+                  <img className="w-full h-full object-cover" src={p.img} alt={p.name}/>
+                  <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-surface-container-lowest/90 text-primary font-bold text-xs">{p.tag}</span>
+                </Link>
+                <div>
+                  <span className="text-xs text-secondary font-bold">{p.karigar}</span>
+                  <h3 className="text-sm font-bold text-on-surface line-clamp-1">{p.name}</h3>
+                </div>
+                <div className="flex items-center justify-between mt-3 pt-2 border-t border-surface-container">
+                  <span className="text-base font-bold text-primary">{p.price}</span>
+                  <button onClick={() => navigate('/cart')} className="h-8 px-3 rounded-lg bg-primary hover:bg-primary-container text-on-primary text-xs font-bold">
+                    Select
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    // --- SCREEN 5: ARTISAN PROFILE ---
+    function ArtisanScreen() {
+      const navigate = useNavigate();
+      return (
+        <div className="w-full">
+          <div className="relative w-full h-64 bg-surface-container-high">
+            <img className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3dAH_YjkYPKdtirJV-LLnqPKCCj2dURPw5KXfDzZnKq3Ttd0EwOXxkvqMmldkSXEvLVtYLay3RoNOAeTwld9vEHfajnkvVDT43sh5eLMs22-Ja1E284_Pd9jaUfm9qikhBk2HKoaFOnrRLt_AnMgwGAmTzWdZ68DmgDEaBofspnPuAr9IaMOUsjKtr7eAcQwWIQQi2FcVYZ6wAKk_VYU-VoZEMX6Wo6ZvmWzMG2H6IwPf82dRvJsF" alt="Workshop Cover"/>
+            <div className="absolute inset-0 bg-gradient-to-t from-surface via-surface/30 to-transparent"></div>
+          </div>
+          
+          <div className="max-w-7xl mx-auto px-margin -mt-20 relative z-10 pb-12 flex flex-col gap-6">
+            <div className="bg-surface-container-lowest p-6 rounded-2xl shadow-xl flex flex-col md:flex-row justify-between items-start gap-6">
+              <div className="flex items-start gap-4">
+                <img className="w-28 h-28 rounded-full object-cover border-4 border-white shadow-md" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyOoZ1LGxZItY-DYayB_lb_z_tqWrSWBv6N7na3qkKPrCGGpySo42IxSAfF_JivZzx2Qs4f6peFFZkTB9ZD3UmWjJxZXajKXFKFvrYWTihz1p2taEFHhwudePy9cptRQ3AF-hF0VSG48aSOl77ZaBRi9pmMagxg6okKKbjr0pXuFlE84w6ODKNDsTynkT0P_P05pXsVkKSYNLZSYkXOxagG_uL8yTQz1EWUZZTrmWXXelvCQ0IJryx" alt="Meena"/>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h1 className="text-2xl font-bold text-on-surface">Meena Solanki</h1>
+                    <span className="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-xs font-bold">Master Karigar</span>
+                  </div>
+                  <p className="text-sm font-semibold text-primary">Group Leader — Mundra Stitching SHG (14 yrs exp.)</p>
+                  <p className="text-xs text-on-surface-variant mt-1">★ 4.8 (142 verified orders) • Mundra, Kutch District</p>
+                  <div className="flex gap-2 mt-3">
+                    <span className="text-xs px-2 py-0.5 rounded bg-surface-container">ગુજરાતી</span>
+                    <span className="text-xs px-2 py-0.5 rounded bg-surface-container">हिन्दी</span>
+                    <span className="text-xs px-2 py-0.5 rounded bg-surface-container">English</span>
+                  </div>
+                </div>
+              </div>
+              <div className="flex gap-3">
+                <button onClick={() => navigate('/messages')} className="h-11 px-5 rounded-xl bg-primary text-on-primary font-bold text-sm flex items-center gap-2 shadow">
+                  <span className="material-symbols-outlined text-[18px]">chat</span> Chat with Meena
+                </button>
+                <button onClick={() => navigate('/custom-orders/new')} className="h-11 px-5 rounded-xl bg-surface-container-high text-primary font-bold text-sm flex items-center gap-2">
+                  <span className="material-symbols-outlined text-[18px]">design_services</span> Custom Order
+                </button>
+              </div>
+            </div>
+
+            {/* Impact Metric Strip */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="bg-primary text-on-primary p-4 rounded-xl flex flex-col justify-center">
+                <span className="text-xs text-primary-fixed">Collective Support</span>
+                <span className="text-2xl font-bold">42 Women Trained</span>
+                <span className="text-xs text-primary-fixed-dim">In solar-powered sewing units</span>
+              </div>
+              <div className="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex flex-col justify-center">
+                <span className="text-xs text-on-surface-variant">Shared Guild Earnings</span>
+                <span className="text-2xl font-bold text-primary">₹4.8 Lakhs</span>
+                <span className="text-xs text-tertiary">Direct bank transfer • 0% middlemen</span>
+              </div>
+              <div className="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex flex-col justify-center">
+                <span className="text-xs text-on-surface-variant">Craft Guarantee</span>
+                <span className="text-2xl font-bold text-secondary">100% Vegetable Dyes</span>
+                <span className="text-xs text-on-surface-variant">Certified natural cotton & khadi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // --- SCREEN 8: SERVICE BOOKING ---
+    function ServiceBookingScreen() {
+      const navigate = useNavigate();
+      const [serviceMode, setServiceMode] = useState("scheduled");
+      const [selectedDate, setSelectedDate] = useState("22");
+
+      return (
+        <div className="max-w-7xl mx-auto px-margin py-8 flex flex-col gap-6">
+          <div className="flex items-center justify-between pb-3 border-b border-surface-container">
+            <div>
+              <span className="text-xs font-bold text-primary uppercase">Naari Shakti Service Flow</span>
+              <h1 className="text-2xl font-bold text-on-surface mt-1">Bridal Mehendi Service Booking</h1>
+            </div>
+            <span className="text-xs bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full font-bold">Mundra Ward Cluster</span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-8 flex flex-col gap-6">
+              {/* Service Delivery Mode */}
+              <div className="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col gap-4">
+                <h2 className="text-base font-bold text-on-surface">Service Delivery Mode</h2>
+                <div className="grid grid-cols-2 gap-4">
+                  <div 
+                    onClick={() => setServiceMode("instant")}
+                    className={`p-4 rounded-xl border-2 cursor-pointer transition-all ${serviceMode === 'instant' ? 'border-primary bg-primary-fixed/20' : 'border-surface-container bg-surface-container-low'}`}
+                  >
+                    <span className="material-symbols-outlined text-secondary text-[24px]">electric_bolt</span>
+                    <h3 className="font-bold text-sm mt-1">Instant Booking</h3>
+                    <p className="text-xs text-on-surface-variant mt-1">Karigar arrives in 90 mins. Ideal for quick touchups.</p>
+                  </div>
+                  <div 
+                    onClick={() => setServiceMode("scheduled")}
+                    className={`p-4 rounded-xl border-2 cursor-pointer transition-all ${serviceMode === 'scheduled' ? 'border-primary bg-primary-fixed/20' : 'border-surface-container bg-surface-container-low'}`}
+                  >
+                    <span className="material-symbols-outlined text-primary text-[24px]">event_upcoming</span>
+                    <h3 className="font-bold text-sm mt-1">Scheduled Booking</h3>
+                    <p className="text-xs text-on-surface-variant mt-1">Pre-book for weddings and family gatherings with master team.</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Date & Time Slot Picker */}
+              <div className="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col gap-4">
+                <h2 className="text-base font-bold text-on-surface">Select Date & Time Slot</h2>
+                <div className="grid grid-cols-4 gap-3">
+                  {["21", "22", "23", "24"].map((d, i) => (
+                    <button 
+                      key={d}
+                      onClick={() => setSelectedDate(d)}
+                      className={`p-3 rounded-xl flex flex-col items-center justify-center transition-all ${selectedDate === d ? 'bg-primary text-on-primary shadow-md' : 'bg-surface-container-low hover:bg-surface-container text-on-surface'}`}
+                    >
+                      <span className="text-xs uppercase">{["Wed", "Thu", "Fri", "Sat"][i]}</span>
+                      <span className="text-xl font-bold my-0.5">{d}</span>
+                      <span className="text-[10px] opacity-80">Oct 2026</span>
+                    </button>
+                  ))}
+                </div>
+
+                <div className="mt-3">
+                  <span className="text-xs font-bold text-on-surface block mb-2">Available Slots (Afternoon)</span>
+                  <div className="flex gap-3">
+                    <button className="px-4 py-2 rounded-xl bg-primary text-on-primary text-xs font-bold">02:00 PM (Selected)</button>
+                    <button className="px-4 py-2 rounded-xl bg-surface-container-low text-on-surface text-xs font-semibold">04:30 PM</button>
+                    <button className="px-4 py-2 rounded-xl bg-surface-container-low text-on-surface text-xs font-semibold">07:00 PM</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Price Box */}
+            <div className="lg:col-span-4 bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col gap-4 sticky top-28">
+              <h2 className="text-base font-bold text-on-surface">Order Breakdown</h2>
+              <div className="flex flex-col gap-2 text-xs">
+                <div className="flex justify-between">
+                  <span>Royal Bridal Mehendi Set</span>
+                  <span className="font-bold">₹2,500</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>4 Family Guest Palms</span>
+                  <span className="font-bold">₹1,000</span>
+                </div>
+                <div className="flex justify-between text-tertiary">
+                  <span>Doorstep Visit & Kit Fee</span>
+                  <span className="font-bold uppercase">Free</span>
+                </div>
+              </div>
+              <div className="p-3 rounded-xl bg-surface-container-low mt-2">
+                <div className="flex justify-between text-sm font-bold">
+                  <span>Total Amount</span>
+                  <span className="text-primary font-bold">₹3,500</span>
+                </div>
+                <div className="flex justify-between text-xs text-primary font-semibold mt-1">
+                  <span>Pay 30% Advance Now:</span>
+                  <span>₹1,050</span>
+                </div>
+              </div>
+
+              <button onClick={() => navigate('/upi-payment')} className="w-full h-12 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-bold text-sm shadow">
+                Pay ₹1,050 Advance & Confirm
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // --- SCREEN 9: BULK QUOTES ---
+    function BulkQuoteScreen() {
+      const [qty, setQty] = useState(250);
+      const [submitted, setSubmitted] = useState(false);
+
+      const pricePerPc = qty >= 500 ? 130 : qty >= 200 ? 150 : 175;
+      const totalCost = qty * pricePerPc + 3750; // includes branding
+
+      return (
+        <div className="max-w-7xl mx-auto px-margin py-8 flex flex-col gap-6">
+          <div>
+            <span className="text-xs bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full font-bold uppercase">Corporate Procurement</span>
+            <h1 className="text-2xl lg:text-3xl font-bold text-on-surface mt-2">Request Bulk Quote for Eco Jute Bags</h1>
+            <p className="text-xs text-on-surface-variant mt-1">Handcrafted by Bhoomi Jute SHG Circle, Mundra. Direct fair pricing.</p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-7 bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col gap-4">
+              <h2 className="text-base font-bold text-on-surface">Configuration Specifications</h2>
+              
+              <div>
+                <label className="text-xs font-bold text-on-surface block mb-1">Required Quantity (Pieces)</label>
+                <div className="flex items-center gap-3">
+                  <button onClick={() => setQty(Math.max(50, qty - 25))} className="w-10 h-10 rounded-lg bg-surface-container text-xl font-bold">-</button>
+                  <span className="text-xl font-bold text-primary w-24 text-center">{qty} pcs</span>
+                  <button onClick={() => setQty(qty + 25)} className="w-10 h-10 rounded-lg bg-surface-container text-xl font-bold">+</button>
+                </div>
+                <span className="text-xs text-tertiary mt-1 block">Current Tier Slab: ₹{pricePerPc}/piece</span>
+              </div>
+
+              <div>
+                <label className="text-xs font-bold text-on-surface block mb-1">Company Delivery Destination</label>
+                <textarea className="w-full p-3 rounded-xl bg-surface-container-low text-xs outline-none" rows="2" defaultValue="Adani Port Admin Office, Baroi Road, Mundra, Gujarat - 370421" />
+              </div>
+
+              <div>
+                <label className="text-xs font-bold text-on-surface block mb-1">Custom Corporate Logo Attachment</label>
+                <div className="p-4 border-2 border-dashed border-outline-variant rounded-xl text-center bg-surface-container-low">
+                  <span className="material-symbols-outlined text-[28px] text-primary">cloud_upload</span>
+                  <p className="text-xs font-bold mt-1">company_logo_diwali.svg attached</p>
+                  <span className="text-[10px] text-on-surface-variant">Includes screen printing (+₹15/bag)</span>
+                </div>
+              </div>
+
+              <button 
+                onClick={() => setSubmitted(true)}
+                className="w-full h-12 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-bold text-sm shadow mt-2"
+              >
+                Submit Bulk Quote Request
+              </button>
+
+              {submitted && (
+                <div className="p-3 rounded-xl bg-tertiary-container/20 text-tertiary text-xs font-bold flex items-center gap-2">
+                  <span className="material-symbols-outlined text-[20px]">check_circle</span>
+                  <span>Quotation Request Submitted! Bhoomi SHG Leader will respond within 24 hours.</span>
+                </div>
+              )}
+            </div>
+
+            <div className="lg:col-span-5 bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col gap-4">
+              <h2 className="text-base font-bold text-on-surface">Estimated Quote Summary</h2>
+              <div className="flex flex-col gap-2 text-xs">
+                <div className="flex justify-between">
+                  <span>Base Cost ({qty} × ₹{pricePerPc})</span>
+                  <span className="font-bold">₹{(qty * pricePerPc).toLocaleString('en-IN')}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Custom Screen Print Add-on</span>
+                  <span className="font-bold">₹3,750</span>
+                </div>
+                <div className="flex justify-between border-t border-surface-container pt-2 text-sm font-bold text-primary">
+                  <span>Total Estimated Quote</span>
+                  <span>₹{totalCost.toLocaleString('en-IN')}.00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // --- SCREEN 10: CART / BAG ---
+    function CartScreen() {
+      const navigate = useNavigate();
+      return (
+        <div className="max-w-7xl mx-auto px-margin py-8 flex flex-col gap-6">
+          <h1 className="text-2xl font-bold text-on-surface">Shopping Bag (2 Items)</h1>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-8 flex flex-col gap-4">
+              {/* Item 1 */}
+              <div className="p-4 rounded-xl bg-surface-container-lowest shadow-sm flex items-start gap-4">
+                <img className="w-24 h-24 rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNhNsAqGPAn0NpsMujEtLpagj3z9o1sL4XgqhPV5NFJehSMrNYqV03TcBdHLqb2lJHOihuGYnRfIZjT5cwYOy9l15cF32g85vlggHIMXk7s7l5ong-c87QwdogGitQSBGW5ZC8Vo9AHqUYX-xbie5yxUyVNqXT5dnvaVAN76RIVgStih7YP7RP2aabCXjp5PmznPjqN9ynLRcT9XFsuBUouTjasTzE8FCqvfFNAYWGWzHJimZUubGx" alt="Kurti"/>
+                <div className="flex-1">
+                  <div className="flex justify-between">
+                    <div>
+                      <h3 className="font-bold text-sm text-on-surface">Handstitched Pure Cotton Kurti</h3>
+                      <p className="text-xs text-on-surface-variant">Size: M • Karigar: Meena Solanki (Mundra)</p>
+                    </div>
+                    <span className="font-bold text-primary">₹850</span>
+                  </div>
+                  <div className="flex items-center justify-between mt-4">
+                    <span className="text-xs text-tertiary font-bold">In Stock</span>
+                    <button onClick={() => alert("Item removed")} className="text-xs text-error font-semibold hover:underline">Remove</button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Item 2 */}
+              <div className="p-4 rounded-xl bg-surface-container-lowest shadow-sm flex items-start gap-4">
+                <img className="w-24 h-24 rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKtW1pK52TCKcBwXyS48zqoYpsNJW34sswhiZ0naHeuP7o6FAqGxGrBtTue6n0UQCGQ1oSscWVDi9F-4jV1KTNF4lzDi_fNt4SJl4npFxjMAr19kaUTGmWdAmTCNA1j013m4toZpvqL0LYUlwzB_G38kNbzDu6UZHPrg5nbkBqkHW3-XVZvjXOmou3krpmQk2TNdWK12C4bJFc3doV3utvgUu6U6qjU1ZTlLqtJxDbZ2K_Zcx_XP4U" alt="Lippan"/>
+                <div className="flex-1">
+                  <div className="flex justify-between">
+                    <div>
+                      <h3 className="font-bold text-sm text-on-surface">8-Inch Lippan Art Wall Hanging</h3>
+                      <p className="text-xs text-on-surface-variant">Handcrafted by Kavita Rathod (Mandvi)</p>
+                    </div>
+                    <span className="font-bold text-primary">₹360</span>
+                  </div>
+                  <div className="flex items-center justify-between mt-4">
+                    <span className="text-xs text-secondary font-bold">Fragile Protection Packed</span>
+                    <button onClick={() => alert("Item removed")} className="text-xs text-error font-semibold hover:underline">Remove</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Summary */}
+            <div className="lg:col-span-4 bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col gap-4">
+              <h2 className="text-base font-bold text-on-surface">Order Summary</h2>
+              <div className="flex flex-col gap-2 text-xs">
+                <div className="flex justify-between">
+                  <span>Subtotal</span>
+                  <span className="font-bold">₹1,210</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Shipping Fee</span>
+                  <span className="font-bold">₹40</span>
+                </div>
+                <div className="flex justify-between border-t border-surface-container pt-2 text-sm font-bold text-primary">
+                  <span>Total Payable</span>
+                  <span>₹1,250</span>
+                </div>
+              </div>
+
+              <button onClick={() => navigate('/checkout')} className="w-full h-12 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-bold text-sm shadow">
+                Proceed to Checkout
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // --- SCREEN 12: CHECKOUT FLOW ---
+    function CheckoutScreen() {
+      const navigate = useNavigate();
+      return (
+        <div className="max-w-7xl mx-auto px-margin py-8 flex flex-col gap-6">
+          <div className="flex items-center justify-between pb-3 border-b border-surface-container">
+            <h1 className="text-2xl font-bold text-on-surface">Checkout & Fulfilment</h1>
+            <span className="text-xs bg-primary-fixed text-primary px-3 py-1 rounded-full font-bold">Step 2: Delivery Options</span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-8 flex flex-col gap-4">
+              <div className="p-4 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-3">
+                <h2 className="text-sm font-bold text-on-surface">Sub-Order 1: Meena Solanki (Kurti)</h2>
+                <label className="flex items-center justify-between p-3 rounded-lg bg-primary-fixed/30 cursor-pointer">
+                  <div className="flex items-center gap-2">
+                    <input type="radio" checked readOnly className="accent-primary" />
+                    <span className="text-xs font-bold text-on-surface">Home delivery by Saheli Saathi</span>
+                  </div>
+                  <span className="text-xs font-bold text-primary">₹40.00</span>
+                </label>
+              </div>
+
+              <div className="p-4 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-3">
+                <h2 className="text-sm font-bold text-on-surface">Sub-Order 2: Kavita Rathod (Mud Art)</h2>
+                <label className="flex items-center justify-between p-3 rounded-lg bg-primary-fixed/30 cursor-pointer">
+                  <div className="flex items-center gap-2">
+                    <input type="radio" checked readOnly className="accent-primary" />
+                    <span className="text-xs font-bold text-on-surface">Fragile Padded Logistics</span>
+                  </div>
+                  <span className="text-xs font-bold text-primary">₹60.00 (Subsidized)</span>
+                </label>
+              </div>
+            </div>
+
+            <div className="lg:col-span-4 bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col gap-4">
+              <h2 className="text-base font-bold text-on-surface">Delivery Address</h2>
+              <p className="text-xs text-on-surface-variant">Sunita Patel, Baroi Road, Mundra - 370421</p>
+              <div className="border-t border-surface-container pt-3">
+                <div className="flex justify-between text-sm font-bold text-primary mb-3">
+                  <span>Total Due</span>
+                  <span>₹1,250.00</span>
+                </div>
+                <button onClick={() => navigate('/upi-payment')} className="w-full h-12 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-bold text-sm shadow">
+                  Continue to UPI Payment
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // --- SCREEN 7: UPI PAYMENT ---
+    function UpiPaymentScreen() {
+      const navigate = useNavigate();
+      const [tab, setTab] = useState("app");
+
+      return (
+        <div className="max-w-7xl mx-auto px-margin py-8 flex flex-col gap-6">
+          <div className="flex items-center justify-between pb-3 border-b border-surface-container">
+            <h1 className="text-2xl font-bold text-on-surface">Secure Escrow UPI Checkout</h1>
+            <span className="text-xs text-tertiary font-bold flex items-center gap-1">
+              <span className="material-symbols-outlined text-[16px]">lock</span> 100% Escrow Guard
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-8 bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col gap-6">
+              {/* Tab Selector */}
+              <div className="flex gap-2 p-1 bg-surface-container rounded-xl">
+                {["app", "vpa", "qr"].map((t) => (
+                  <button 
+                    key={t}
+                    onClick={() => setTab(t)}
+                    className={`flex-1 py-2 rounded-lg font-bold text-xs uppercase ${tab === t ? 'bg-primary text-on-primary shadow-sm' : 'text-on-surface-variant'}`}
+                  >
+                    {t === "app" ? "UPI Apps" : t === "vpa" ? "Enter UPI ID" : "Scan QR"}
+                  </button>
+                ))}
+              </div>
+
+              {tab === "app" && (
+                <div className="grid grid-cols-3 gap-3">
+                  {["Google Pay", "PhonePe", "Paytm", "BHIM UPI", "CRED"].map((app) => (
+                    <button 
+                      key={app}
+                      onClick={() => navigate('/order-confirmation')}
+                      className="p-4 rounded-xl bg-surface-container-low hover:bg-surface-container flex flex-col items-center justify-center gap-2"
+                    >
+                      <span className="material-symbols-outlined text-primary text-[28px]">payments</span>
+                      <span className="text-xs font-bold text-on-surface">{app}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {tab === "vpa" && (
+                <div className="flex flex-col gap-3">
+                  <label className="text-xs font-bold">Virtual Payment Address (VPA)</label>
+                  <input defaultValue="sunita.patel@okhdfcbank" className="h-12 px-4 rounded-xl bg-surface-container-low text-sm border-0" />
+                  <button onClick={() => navigate('/order-confirmation')} className="h-12 rounded-xl bg-primary text-on-primary font-bold text-sm">
+                    Verify & Pay ₹1,250
+                  </button>
+                </div>
+              )}
+
+              {tab === "qr" && (
+                <div className="flex flex-col items-center justify-center p-6 gap-3">
+                  <div className="w-48 h-48 bg-white border-4 border-primary rounded-xl flex items-center justify-center shadow-sm">
+                    <span className="material-symbols-outlined text-[100px] text-primary">qr_code_2</span>
+                  </div>
+                  <button onClick={() => navigate('/order-confirmation')} className="px-5 py-2 rounded-full bg-secondary text-on-secondary font-bold text-xs">
+                    Simulate Payment Complete
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <div className="lg:col-span-4 bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col gap-3">
+              <span className="text-xs text-on-surface-variant">Payable Amount</span>
+              <span className="text-3xl font-bold text-primary">₹1,250.00</span>
+              <p className="text-xs text-on-surface-variant leading-relaxed">
+                Money is safely retained in the Saheli Escrow Pool and only disbursed to the craftswomen after physical delivery verification.
+              </p>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // --- SCREEN 6: ORDER CONFIRMATION ---
+    function OrderConfirmationScreen() {
+      const navigate = useNavigate();
+      return (
+        <div className="max-w-7xl mx-auto px-margin py-8 flex flex-col gap-6">
+          <div className="bg-surface-container-lowest p-8 rounded-2xl shadow-md flex flex-col md:flex-row items-center gap-6">
+            <div className="w-20 h-20 rounded-full bg-tertiary-container/20 text-tertiary flex items-center justify-center shrink-0">
+              <span className="material-symbols-outlined text-[48px]">check_circle</span>
+            </div>
+            <div>
+              <span className="text-xs bg-tertiary-fixed text-on-tertiary-fixed font-bold px-2 py-0.5 rounded-full">Escrow Protected</span>
+              <h1 className="text-2xl lg:text-3xl font-bold text-primary mt-1">Order Placed Successfully! / ઓર્ડર સફળતાપૂર્વક મૂકાયો</h1>
+              <p className="text-xs text-on-surface-variant mt-1">Order #SH-10482 • Your conscious purchase directly funds 2 rural women craftswomen in Kutch.</p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col gap-3">
+              <h2 className="text-sm font-bold text-on-surface">Doorstep Delivery OTP</h2>
+              <p className="text-xs text-on-surface-variant">Share this 4-digit code with your Saheli companion only after inspecting your items:</p>
+              <div className="flex gap-2 justify-center my-3">
+                {["4", "8", "2", "9"].map((n, i) => (
+                  <span key={i} className="w-12 h-14 bg-surface-container rounded-lg flex items-center justify-center text-2xl font-bold text-primary">{n}</span>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between gap-4">
+              <div>
+                <h2 className="text-sm font-bold text-on-surface">Artisan Sub-Orders</h2>
+                <p className="text-xs text-on-surface-variant mt-1">1. Kurti by Meena Solanki (Mundra SHG) - Est. Tomorrow</p>
+                <p className="text-xs text-on-surface-variant">2. Lippan Art by Kavita Rathod (Mandvi SHG) - Est. Thursday</p>
+              </div>
+              <div className="flex gap-3 flex-wrap">
+                <button onClick={() => navigate('/messages')} className="flex-1 min-w-[120px] h-11 rounded-xl bg-primary text-on-primary text-xs font-bold">Message Artisans</button>
+                <a href={`${BUYER_ACCOUNT_HTML}?route=/order-details`} className="flex-1 min-w-[120px] h-11 rounded-xl bg-secondary text-on-secondary text-xs font-bold flex items-center justify-center">Track Order</a>
+                <button onClick={() => navigate('/')} className="flex-1 min-w-[120px] h-11 rounded-xl bg-surface-container text-on-surface text-xs font-bold">Home</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // --- SCREEN 11: SIGN IN / AUTH ---
+    function LoginScreen() {
+      const navigate = useNavigate();
+      const [otpSent, setOtpSent] = useState(false);
+
+      return (
+        <div className="max-w-md mx-auto px-4 py-12 flex flex-col gap-6">
+          <div className="bg-surface-container-lowest p-6 rounded-2xl shadow-xl flex flex-col gap-4 text-center">
+            <div className="w-12 h-12 rounded-full bg-primary-fixed text-primary flex items-center justify-center mx-auto">
+              <span className="material-symbols-outlined text-[24px]">spa</span>
+            </div>
+            <h1 className="text-xl font-bold text-on-surface">Welcome to Saheli / સહલીમાં સ્વાગત છે</h1>
+            <p className="text-xs text-on-surface-variant">Support rural women artisans with verified craft purchases.</p>
+
+            <div className="text-left mt-2">
+              <label className="text-xs font-bold text-on-surface">Mobile Number</label>
+              <div className="flex items-center bg-surface-container-low rounded-xl px-3 py-2 mt-1">
+                <span className="text-xs font-bold text-on-surface mr-2">+91</span>
+                <input defaultValue="98250 13210" className="bg-transparent text-sm font-bold outline-none flex-1" />
+              </div>
+            </div>
+
+            {!otpSent ? (
+              <button onClick={() => setOtpSent(true)} className="h-11 rounded-xl bg-primary text-on-primary text-xs font-bold mt-2 shadow">
+                Send OTP / ઓટીપી મોકલો
+              </button>
+            ) : (
+              <div className="flex flex-col gap-3 mt-2">
+                <span className="text-xs text-secondary font-bold">Enter 6-Digit OTP</span>
+                <div className="flex gap-2 justify-center">
+                  {["4", "8", "2", "1", "9", "5"].map((v, i) => (
+                    <input key={i} defaultValue={v} className="w-9 h-11 text-center bg-surface-container rounded-lg font-bold text-sm" />
+                  ))}
+                </div>
+                <button onClick={() => navigate('/')} className="h-11 rounded-xl bg-primary text-on-primary text-xs font-bold shadow mt-2">
+                  Verify & Continue
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    // --- SCREEN 13 & 14: CUSTOM ORDERS & NEW COMMISSION ---
+    function CustomOrdersScreen() {
+      const navigate = useNavigate();
+      return (
+        <div className="max-w-7xl mx-auto px-margin py-8 flex flex-col gap-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-2xl font-bold text-on-surface">My Custom Orders & Quotes</h1>
+              <p className="text-xs text-on-surface-variant">Direct Karigar Co-Creation • મારી કસ્ટમ વિનંતીઓ</p>
+            </div>
+            <Link to="/custom-orders/new" className="h-11 px-4 rounded-xl bg-primary text-on-primary text-xs font-bold flex items-center gap-1 shadow">
+              <span className="material-symbols-outlined text-[18px]">add_circle</span>
+              <span>New Custom Request</span>
+            </Link>
+          </div>
+
+          <div className="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col gap-4">
+            <div className="flex items-center justify-between pb-3 border-b border-surface-container">
+              <div>
+                <span className="text-xs text-primary font-bold">Request #CR-8821</span>
+                <h3 className="text-base font-bold text-on-surface">Bespoke Kutch Mirror-Work Raw Silk Kurti</h3>
+                <p className="text-xs text-on-surface-variant">Artisan: Meena Solanki (Mundra)</p>
+              </div>
+              <span className="px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-xs font-bold">Quote Sent: ₹3,200</span>
+            </div>
+            <p className="text-xs text-on-surface-variant leading-relaxed">
+              "Ben, I have reviewed the sleeve measurements and added hand-carved abhla mirrors to the quote as requested."
+            </p>
+            <div className="flex justify-end gap-2">
+              <Link to="/messages" className="px-4 py-2 rounded-xl bg-primary text-on-primary text-xs font-bold">Review Quote & Chat</Link>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function NewCustomOrderScreen() {
+      const navigate = useNavigate();
+      const [submitted, setSubmitted] = useState(false);
+
+      return (
+        <div className="max-w-4xl mx-auto px-margin py-8 flex flex-col gap-6">
+          <div>
+            <span className="text-xs bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full font-bold uppercase">Bespoke Artisan Commission</span>
+            <h1 className="text-2xl font-bold text-on-surface mt-2">Request a Custom Handcrafted Creation</h1>
+            <p className="text-xs text-on-surface-variant mt-1">Directly commission artisan Karigars across Kutch with tailored measurements.</p>
+          </div>
+
+          <div className="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col gap-4">
+            <div>
+              <label className="text-xs font-bold text-on-surface block mb-1">Assigned Artisan</label>
+              <input defaultValue="Meena Solanki (Master Embroiderer, Mundra SHG)" className="w-full h-11 px-3 bg-surface-container-low rounded-xl text-xs" readOnly />
+            </div>
+
+            <div>
+              <label className="text-xs font-bold text-on-surface block mb-1">Garment & Craft Classification</label>
+              <select className="w-full h-11 px-3 bg-surface-container-low rounded-xl text-xs">
+                <option>Festive Embroidered Kurti & Salwar (Aari & Mirror Detailing)</option>
+                <option>Custom Blouse with Back Dori & Maggam Finish</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="text-xs font-bold text-on-surface block mb-1">Design Notes & Voice Instructions</label>
+              <textarea placeholder="Describe neckline shape, sleeve length, or motifs..." rows="3" className="w-full p-3 bg-surface-container-low rounded-xl text-xs outline-none" defaultValue="Royal indigo raw silk with authentic Mutava mirror-work around the neckline. Sleeve length: 19 inches." />
+            </div>
+
+            <button 
+              onClick={() => { setSubmitted(true); setTimeout(() => navigate('/custom-orders'), 1200); }} 
+              className="w-full h-12 rounded-xl bg-primary text-on-primary font-bold text-sm shadow mt-2"
+            >
+              Submit Custom Request
+            </button>
+
+            {submitted && (
+              <span className="text-xs text-tertiary font-bold text-center">Request sent! Redirecting to dashboard...</span>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    // --- SCREEN 15 & 16: MESSAGES / INBOX ---
+    function MessagesScreen() {
+      const [messages, setMessages] = useState([
+        { sender: "buyer", text: "Namaste Meena ben, can we adjust the sleeve length to 19 inches?" },
+        { sender: "artisan", text: "Haan Sunita ben, absolutely! 19 inches with subtle mirror detailing on the cuffs." }
+      ]);
+      const [inputMsg, setInputMsg] = useState("");
+
+      const handleSend = () => {
+        if (!inputMsg.trim()) return;
+        setMessages([...messages, { sender: "buyer", text: inputMsg }]);
+        setInputMsg("");
+      };
+
+      return (
+        <div className="max-w-7xl mx-auto px-margin py-8 flex flex-col gap-6">
+          <h1 className="text-2xl font-bold text-on-surface">Artisan Conversation & Quote Negotiation</h1>
+
+          <div className="w-full bg-surface-container-lowest rounded-2xl shadow-md overflow-hidden flex flex-col md:flex-row min-h-[550px]">
+            {/* Sidebar List */}
+            <div className="w-full md:w-80 bg-surface-container-low p-4 flex flex-col gap-3 border-r border-surface-container">
+              <span className="text-xs font-bold text-primary uppercase">Conversations</span>
+              <div className="p-3 rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-3">
+                <img className="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_5RPkLGRWMtAKZBLQyulKIt897TR9vxwgpYCpZ1EESvHFCv7T2AUDnRJvnKrn58VwEaVteYVDt-KPenc0TDULLv79ysBsYxcLDmr6OZrxWYberOWai9c9Dk2_Z3BE7o00_UZ8iARSHmHjQnsL7TzmUeHTXsnokKgUegMsTtcTQdpBzZA8YEv60iTmYcp-AtanoVjuQEiQSxHEJg8-i7M8j_RdqV7cvDn-d5u4oOTILOMOlmSbwy83" alt="Meena"/>
+                <div>
+                  <h4 className="text-xs font-bold text-on-surface">Meena Solanki</h4>
+                  <p className="text-[10px] text-on-surface-variant">#CR-8821 Custom Kurti</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Chat Box */}
+            <div className="flex-1 flex flex-col justify-between p-4 bg-surface">
+              <div className="flex flex-col gap-3 overflow-y-auto max-h-[400px]">
+                {messages.map((m, i) => (
+                  <div key={i} className={`flex flex-col ${m.sender === 'buyer' ? 'items-end' : 'items-start'}`}>
+                    <div className={`p-3 rounded-xl max-w-sm text-xs ${m.sender === 'buyer' ? 'bg-primary text-on-primary' : 'bg-surface-container-lowest text-on-surface shadow-sm'}`}>
+                      {m.text}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-2 mt-4 pt-3 border-t border-surface-container">
+                <input 
+                  value={inputMsg}
+                  onChange={(e) => setInputMsg(e.target.value)}
+                  placeholder="Type message in English, Hindi, or Gujarati..." 
+                  className="flex-1 h-11 px-4 rounded-full bg-surface-container-lowest text-xs outline-none shadow-sm"
+                  onKeyDown={(e) => e.key === 'Enter' && handleSend()}
+                />
+                <button onClick={handleSend} className="h-11 px-5 rounded-full bg-primary text-on-primary font-bold text-xs shadow">
+                  Send
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // --- MAIN APP WITH MEMORYROUTER ---
+    function App() {
+      const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
+
+      return (
+        <div className="min-h-screen flex flex-col bg-surface">
+          <Header onOpenLocationModal={() => setIsLocationModalOpen(true)} />
+          
+          <main className="flex-1">
+            <Routes>
+              <Route path="/" element={<HomeScreen />} />
+              <Route path="/product/:id" element={<ProductDetailScreen />} />
+              <Route path="/categories" element={<CategoriesScreen />} />
+              <Route path="/artisan/:id" element={<ArtisanScreen />} />
+              <Route path="/service-booking" element={<ServiceBookingScreen />} />
+              <Route path="/bulk-quotes" element={<BulkQuoteScreen />} />
+              <Route path="/cart" element={<CartScreen />} />
+              <Route path="/checkout" element={<CheckoutScreen />} />
+              <Route path="/upi-payment" element={<UpiPaymentScreen />} />
+              <Route path="/order-confirmation" element={<OrderConfirmationScreen />} />
+              <Route path="/login" element={<LoginScreen />} />
+              <Route path="/custom-orders" element={<CustomOrdersScreen />} />
+              <Route path="/custom-orders/new" element={<NewCustomOrderScreen />} />
+              <Route path="/messages" element={<MessagesScreen />} />
+            </Routes>
+          </main>
+
+          <Footer />
+
+          {/* Location Dialog Modal */}
+          <LocationModal 
+            isOpen={isLocationModalOpen} 
+            onClose={() => setIsLocationModalOpen(false)} 
+          />
+        </div>
+      );
+    }
+
+    // Top-Level Router Mounting
+    const rootElement = document.getElementById('root');
+    const root = createRoot(rootElement);
+    root.render(
+      <MemoryRouter initialEntries={[getInitialRoute("/")]}>
+        <App />
+      </MemoryRouter>
+    );
+  </script>
+</body>
+</html>

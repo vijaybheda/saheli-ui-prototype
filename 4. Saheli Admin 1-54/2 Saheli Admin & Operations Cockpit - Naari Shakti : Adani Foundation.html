@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Saheli Admin & Operations Cockpit - Naari Shakti / Adani Foundation</title>
+
+  <!-- Material Symbols Font links -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "inverse-surface": "#31302d",
+            "on-surface-variant": "#53424a",
+            "outline": "#86727b",
+            "primary": "#710d52",
+            "secondary-fixed-dim": "#ffb956",
+            "on-background": "#1c1c19",
+            "surface-bright": "#fdf9f4",
+            "on-secondary-fixed-variant": "#633f00",
+            "secondary": "#835400",
+            "on-surface": "#1c1c19",
+            "surface-container-highest": "#e6e2dd",
+            "on-tertiary-fixed": "#00201f",
+            "on-secondary": "#ffffff",
+            "surface-container-low": "#f7f3ee",
+            "on-primary-fixed": "#3c002a",
+            "surface-container-lowest": "#ffffff",
+            "surface-tint": "#9d3778",
+            "on-secondary-container": "#6e4600",
+            "on-tertiary-container": "#73d5d0",
+            "inverse-primary": "#ffaed9",
+            "on-error": "#ffffff",
+            "secondary-container": "#fdb244",
+            "surface-container-high": "#ebe8e3",
+            "on-secondary-fixed": "#2a1800",
+            "tertiary-container": "#005c59",
+            "surface-variant": "#e6e2dd",
+            "error": "#ba1a1a",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed-dim": "#75d6d2",
+            "primary-fixed-dim": "#ffaed9",
+            "on-primary-fixed-variant": "#7f1d5f",
+            "on-primary": "#ffffff",
+            "primary-container": "#8e2a6b",
+            "primary-fixed": "#ffd8ea",
+            "on-primary-container": "#ffadd9",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed-variant": "#00504d",
+            "tertiary": "#004340",
+            "surface-dim": "#ddd9d5",
+            "on-error-container": "#93000a",
+            "background": "#fdf9f4",
+            "inverse-on-surface": "#f4f0eb",
+            "surface-container": "#f1ede8",
+            "surface": "#fdf9f4",
+            "secondary-fixed": "#ffddb5",
+            "outline-variant": "#d8c0ca",
+            "tertiary-fixed": "#91f3ee"
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "sm": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          spacing: {
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "0.75rem",
+            "gutter": "1rem",
+            "space-lg": "1rem",
+            "space-2xl": "2rem",
+            "gutter-compact": "0.5rem",
+            "space-xl": "1.5rem",
+            "margin-panel": "1.25rem"
+          },
+          fontFamily: {
+            "headline-lg": ["Noto Sans", "sans-serif"],
+            "label-md": ["Inter", "sans-serif"],
+            "body-sm": ["Inter", "sans-serif"],
+            "headline-sm": ["Noto Sans", "sans-serif"],
+            "display": ["Noto Sans", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "tabular-nums": ["Inter", "sans-serif"],
+            "label-lg": ["Inter", "sans-serif"],
+            "label-sm": ["Inter", "sans-serif"],
+            "body-lg": ["Inter", "sans-serif"],
+            "headline-md": ["Noto Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+
+  <!-- Required React / Router / Babel Scripts -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/history@5/umd/history.development.js"></script>
+  <script src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js"></script>
+  <script src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js"></script>
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased selection:bg-primary-fixed selection:text-primary">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+    const { createRoot } = ReactDOM;
+    const { MemoryRouter, Routes, Route, Link, useNavigate, useLocation } = ReactRouterDOM;
+
+    // --- REUSABLE SHELL: NAVIGATION SIDEBAR & TOPBAR ---
+    function NavigationLayout({ children }) {
+      const location = useLocation();
+      const [lang, setLang] = useState('EN');
+      const [area, setArea] = useState('all');
+      const [cluster, setCluster] = useState('Kutch Rural');
+
+      const navItems = [
+        { path: "/", label: "Disputes & Support (TICK-4029)", icon: "contact_support", badge: "P1", badgeColor: "bg-error text-on-error" },
+        { path: "/cash-ledger", label: "Cash Ledger & Vault", icon: "menu_book", badge: null },
+        { path: "/maker-checker", label: "Maker-Checker Sentinel", icon: "shield", badge: "14", badgeColor: "bg-secondary-container text-on-secondary-container" },
+        { path: "/taxes-billing", label: "Fees, Taxes & Billing", icon: "receipt_long", badge: "A-34", badgeColor: "bg-primary-fixed text-on-primary-fixed" },
+        { path: "/arbitration", label: "Arbitration Tribunal", icon: "gavel", badge: "SLA", badgeColor: "bg-error-container text-on-error-container" },
+        { path: "/payout-runs", label: "Payout Runs & Direct-Credit", icon: "payments", badge: "Live", badgeColor: "bg-tertiary-fixed-dim text-on-tertiary-fixed" },
+        { path: "/refunds", label: "Refunds & Clawbacks", icon: "assignment_return", badge: "4", badgeColor: "bg-secondary-container text-on-secondary-container" },
+        { path: "/reconciliation", label: "PSP Reconciliation & Telemetry", icon: "account_balance_wallet", badge: "8 Diff", badgeColor: "bg-error-container text-on-error-container" },
+        { path: "/transactions", label: "Transactions Stream", icon: "receipt", badge: "264", badgeColor: "bg-surface-container-high text-on-surface-variant" },
+        { path: "/dispatch-rules", label: "Dispatch Rule Settings", icon: "tune", badge: "v4.8", badgeColor: "bg-tertiary-fixed text-on-tertiary-fixed" },
+        { path: "/dispatch-board", label: "Dispatch Kanban Board", icon: "local_shipping", badge: "42", badgeColor: "bg-primary text-on-primary" },
+        { path: "/place-order", label: "Place Order on Behalf", icon: "point_of_sale", badge: "VIP", badgeColor: "bg-secondary text-on-secondary" },
+        { section: "Related Admin Modules" },
+        { href: "0 Saheli Admin - Kutch Artisan Operations Portal.html", label: "IAM, Approvals & Users", icon: "verified" },
+        { href: "1 Saheli Admin - Kutch Artisan Operations Portal.html", label: "Catalogue & Orders Ops", icon: "category" }
+      ];
+
+      return (
+        <div className="flex min-h-screen bg-background text-on-surface">
+          {/* Sidebar */}
+          <aside className="fixed left-0 top-0 h-screen w-64 bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between overflow-y-auto">
+            <div className="flex flex-col">
+              {/* Brand Header */}
+              <div className="h-14 px-space-lg flex items-center gap-space-sm bg-surface-container-low border-b border-surface-container-high">
+                <div className="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary font-bold">
+                  <span className="material-symbols-outlined text-on-primary text-[20px]">supervised_user_circle</span>
+                </div>
+                <div className="flex flex-col min-w-0">
+                  <div className="flex items-center gap-space-xs">
+                    <span className="font-headline-sm text-headline-sm text-primary font-bold tracking-tight">Saheli</span>
+                    <span className="font-label-sm text-label-sm px-1 py-0.5 rounded bg-secondary-container text-on-secondary-container font-bold uppercase">ADMIN</span>
+                  </div>
+                  <span className="font-label-sm text-label-sm text-on-surface-variant truncate">Naari Shakti • Adani Fdn</span>
+                </div>
+              </div>
+
+              <div className="px-space-md py-space-xs">
+                <span className="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider px-space-sm font-semibold">
+                  12 Operational Modules
+                </span>
+              </div>
+
+              {/* Navigation Links */}
+              <nav className="flex flex-col gap-0.5 px-space-sm pb-space-lg">
+                {navItems.map((item, idx) => {
+                  if (item.section) {
+                    return (
+                      <div key={`sec-${idx}`} className="px-space-md pt-space-md pb-space-xs font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">
+                        {item.section}
+                      </div>
+                    );
+                  }
+                  if (item.href) {
+                    return (
+                      <a
+                        key={item.href}
+                        href={item.href}
+                        className="flex items-center justify-between px-space-md py-space-sm rounded-lg transition-colors text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                      >
+                        <div className="flex items-center gap-space-md min-w-0">
+                          <span className="material-symbols-outlined text-[18px] shrink-0">{item.icon}</span>
+                          <span className="font-label-md text-label-md truncate">{item.label}</span>
+                        </div>
+                        <span className="material-symbols-outlined text-[14px] text-outline shrink-0">open_in_new</span>
+                      </a>
+                    );
+                  }
+                  const isActive = location.pathname === item.path;
+                  return (
+                    <Link
+                      key={item.path}
+                      to={item.path}
+                      className={`flex items-center justify-between px-space-md py-space-sm rounded-lg transition-colors text-body-sm ${
+                        isActive
+                          ? "bg-primary-container text-on-primary font-bold shadow-xs"
+                          : "text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                      }`}
+                    >
+                      <div className="flex items-center gap-space-md min-w-0">
+                        <span className="material-symbols-outlined text-[18px] shrink-0">{item.icon}</span>
+                        <span className="font-label-md text-label-md truncate">{item.label}</span>
+                      </div>
+                      {item.badge && (
+                        <span className={`font-label-sm text-[10px] px-1.5 py-0.5 rounded-full font-bold shrink-0 ml-1.5 ${item.badgeColor || "bg-surface-container text-on-surface"}`}>
+                          {item.badge}
+                        </span>
+                      )}
+                    </Link>
+                  );
+                })}
+              </nav>
+            </div>
+
+            {/* Bottom Status Card */}
+            <div className="p-space-md bg-surface-container border-t border-surface-container-high">
+              <div className="flex items-center gap-space-sm">
+                <div className="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-on-tertiary-container text-[18px]">diversity_1</span>
+                </div>
+                <div className="flex flex-col min-w-0">
+                  <span className="font-label-sm text-label-sm text-on-surface font-bold truncate">Kutch Cluster Hub</span>
+                  <span className="font-label-sm text-label-sm text-tertiary font-bold flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+                    14,290 Artisans Active
+                  </span>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          {/* Main Area */}
+          <div className="pl-64 flex-1 flex flex-col min-w-0">
+            {/* Topbar */}
+            <header className="fixed top-0 left-64 right-0 h-14 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-space-lg flex items-center justify-between gap-space-md border-b border-surface-container-high">
+              <div className="flex items-center gap-space-md flex-1 max-w-2xl">
+                <div className="relative flex-1">
+                  <span className="material-symbols-outlined text-on-surface-variant absolute left-2.5 top-1/2 -translate-y-1/2 text-[18px]">search</span>
+                  <input
+                    className="w-full h-8 pl-8 pr-12 rounded bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 font-body-sm text-body-sm focus:outline-none focus:bg-surface-container-lowest transition-colors border border-transparent focus:border-primary/20"
+                    placeholder="Search artisan, SHG cluster, Aadhaar, order ID, UTR..."
+                    type="text"
+                  />
+                  <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-0.5 px-1 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-[10px]">
+                    ⌘K
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-space-xs">
+                  <div className="relative">
+                    <button
+                      className="h-8 px-space-sm rounded bg-surface-container flex items-center gap-1 font-label-md text-label-md text-on-surface hover:bg-surface-container-high transition-colors"
+                      type="button"
+                    >
+                      <span className="material-symbols-outlined text-[16px] text-primary">pin_drop</span>
+                      <span>Area: Kutch Rural</span>
+                    </button>
+                  </div>
+                  <div className="relative">
+                    <button
+                      className="h-8 px-space-sm rounded bg-surface-container flex items-center gap-1 font-label-md text-label-md text-on-surface hover:bg-surface-container-high transition-colors"
+                      type="button"
+                    >
+                      <span className="material-symbols-outlined text-[16px] text-tertiary-container">groups</span>
+                      <span>Mandvi Hub</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-space-md">
+                {/* Language Switcher */}
+                <div className="flex items-center bg-surface-container rounded p-0.5 shadow-xs">
+                  {['EN', 'HI', 'GU'].map((code) => (
+                    <button
+                      key={code}
+                      onClick={() => setLang(code)}
+                      className={`px-2 py-0.5 rounded font-label-sm text-label-sm font-bold transition-all ${
+                        lang === code ? "bg-surface-container-lowest text-primary shadow-xs" : "text-on-surface-variant hover:text-on-surface"
+                      }`}
+                      type="button"
+                    >
+                      {code}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Notifications Alert */}
+                <button
+                  className="relative p-1.5 rounded hover:bg-surface-container-high transition-colors text-on-surface-variant"
+                  type="button"
+                  title="7 Alerts"
+                >
+                  <span className="material-symbols-outlined text-[20px]">notifications</span>
+                  <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+                </button>
+
+                {/* Admin Persona */}
+                <div className="flex items-center gap-space-sm pl-space-xs border-l border-surface-container-high">
+                  <div className="flex flex-col items-end min-w-0">
+                    <span className="font-label-md text-label-md text-on-surface font-bold truncate">Kavita Rathod</span>
+                    <span className="font-label-sm text-label-sm text-primary font-semibold truncate">Super Admin</span>
+                  </div>
+                  <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center font-bold text-on-primary text-label-sm">
+                    KR
+                  </div>
+                </div>
+              </div>
+            </header>
+
+            {/* Main Outlet */}
+            <main className="relative pt-14 w-full bg-background min-h-screen">
+              {children}
+            </main>
+          </div>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 1: Care Operations Desk (Support / TICK-4029)
+    // ==========================================
+    function ScreenCareOperations() {
+      const [replyText, setReplyText] = useState(
+        "Dear Anita, we consulted Master Artisan Sunita Ben and our Kutch Textile Guild. The tassels are prepared with authentic organic Madder (Majith) root dye. Freshly treated yarn appears red, but will naturally cure into rich maroon as oxidation finishes over the next 48 hours. Your payment remains secured in Saheli Escrow until you inspect and approve upon delivery."
+      );
+      const [selectedLang, setSelectedLang] = useState('en');
+
+      return (
+        <div className="w-full px-space-margin py-space-md flex flex-col gap-space-md">
+          {/* Top Banner */}
+          <div className="w-full bg-secondary-container/20 px-space-lg py-space-xs flex items-center justify-between rounded-lg">
+            <div className="flex items-center gap-space-sm min-w-0">
+              <span className="material-symbols-outlined text-secondary text-[18px]">verified</span>
+              <span className="font-label-sm text-label-sm text-on-surface font-semibold truncate">
+                Cluster Protocol Active: Kutch Craft Hub Escrow Protections (SLA Tier-1 Monitoring for Diwali Dispatch Wave)
+              </span>
+            </div>
+            <div className="flex items-center gap-space-md shrink-0">
+              <span className="font-label-sm text-label-sm text-secondary font-bold tabular-nums">Auto-escalation check: in 4m 12s</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+            </div>
+          </div>
+
+          {/* Sub Header & Actions */}
+          <div className="flex items-center justify-between gap-space-md">
+            <div>
+              <div className="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+                <span>Support & Governance</span>
+                <span className="material-symbols-outlined text-[14px]">chevron_right</span>
+                <span className="text-primary font-bold">Helpdesk & Care Operations</span>
+                <span className="material-symbols-outlined text-[14px]">chevron_right</span>
+                <span className="text-on-surface font-bold">Dossier #TICK-4029</span>
+              </div>
+              <div className="flex items-center gap-space-md mt-0.5">
+                <h1 className="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">Care Operations Desk</h1>
+                <span className="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-bold uppercase tracking-wider">L2 Cluster Authority</span>
+              </div>
+            </div>
+            <div className="flex items-center gap-space-sm">
+              <button className="h-9 px-space-md rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface flex items-center gap-1.5 font-label-md text-label-md shadow-xs transition-colors">
+                <span className="material-symbols-outlined text-[16px]">record_voice_over</span>
+                <span>Audio Queue</span>
+                <span className="px-1.5 py-0.2 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm">12</span>
+              </button>
+              <button className="h-9 px-space-md rounded bg-primary text-on-primary hover:bg-primary-container flex items-center gap-1.5 font-label-md text-label-md shadow-xs transition-colors" onClick={() => alert('New Incident Ticket creation modal launched')}>
+                <span className="material-symbols-outlined text-[18px]">add</span>
+                <span>Create Incident Ticket</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Bento KPI Tiles */}
+          <div className="grid grid-cols-4 gap-space-md">
+            <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-xs flex flex-col justify-between">
+              <div className="flex items-start justify-between">
+                <div>
+                  <span className="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Open Tickets</span>
+                  <div className="flex items-baseline gap-space-sm mt-1">
+                    <span className="font-display text-display text-on-surface font-bold tabular-nums">24</span>
+                    <span className="font-label-sm text-label-sm text-error font-bold bg-error-container/40 px-1.5 py-0.5 rounded">6 Breaching &lt;1h</span>
+                  </div>
+                </div>
+                <div className="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+                  <span className="material-symbols-outlined text-[20px]">inbox</span>
+                </div>
+              </div>
+              <div className="w-full bg-surface-container mt-space-md rounded-full h-1.5 overflow-hidden">
+                <div className="bg-error h-1.5 rounded-full" style={{ width: "25%" }}></div>
+              </div>
+            </div>
+
+            <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-xs flex flex-col justify-between">
+              <div className="flex items-start justify-between">
+                <div>
+                  <span className="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">First Response SLA</span>
+                  <div className="flex items-baseline gap-space-sm mt-1">
+                    <span className="font-display text-display text-tertiary font-bold tabular-nums">94.2%</span>
+                    <span className="font-label-sm text-label-sm text-tertiary font-bold bg-tertiary-fixed/30 px-1.5 py-0.5 rounded">+1.8% vs wk</span>
+                  </div>
+                </div>
+                <div className="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-tertiary-container">
+                  <span className="material-symbols-outlined text-[20px]">timelapse</span>
+                </div>
+              </div>
+              <div className="flex justify-between items-center mt-space-md font-label-sm text-label-sm text-on-surface-variant">
+                <span>Target: &lt;30m</span>
+                <span className="text-tertiary font-bold tabular-nums">Avg: 18m</span>
+              </div>
+            </div>
+
+            <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-xs flex flex-col justify-between">
+              <div className="flex items-start justify-between">
+                <div>
+                  <span className="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Dispute Escalation</span>
+                  <div className="flex items-baseline gap-space-sm mt-1">
+                    <span className="font-display text-display text-on-surface font-bold tabular-nums">4.1%</span>
+                    <span className="font-label-sm text-label-sm text-on-secondary-container font-bold bg-secondary-container/40 px-1.5 py-0.5 rounded">Optimal &lt;5%</span>
+                  </div>
+                </div>
+                <div className="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary">
+                  <span className="material-symbols-outlined text-[20px]">shield_lock</span>
+                </div>
+              </div>
+              <div className="flex justify-between items-center mt-space-md font-label-sm text-label-sm text-on-surface-variant">
+                <span>Proactive Mediation</span>
+                <span className="text-secondary font-bold">1 dispute / 24 items</span>
+              </div>
+            </div>
+
+            <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-xs flex flex-col justify-between">
+              <div className="flex items-start justify-between">
+                <div>
+                  <span className="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Artisan Voice Audios</span>
+                  <div className="flex items-baseline gap-space-sm mt-1">
+                    <span className="font-display text-display text-primary font-bold tabular-nums">12</span>
+                    <span className="font-label-sm text-label-sm text-primary font-bold bg-primary-fixed px-1.5 py-0.5 rounded">Bhashini AI Ready</span>
+                  </div>
+                </div>
+                <div className="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+                  <span className="material-symbols-outlined text-[20px]">graphic_eq</span>
+                </div>
+              </div>
+              <div className="flex justify-between items-center mt-space-md font-label-sm text-label-sm text-on-surface-variant">
+                <span>Accuracy</span>
+                <span className="text-primary font-bold tabular-nums">98.4% Acc</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Two-Pane Workspace Grid */}
+          <div className="grid grid-cols-12 gap-space-lg items-start">
+            {/* Left Queue */}
+            <div className="col-span-12 lg:col-span-5 flex flex-col gap-space-sm">
+              <div className="flex items-center justify-between px-space-xs">
+                <span className="font-label-md text-label-md text-on-surface font-bold uppercase tracking-wider">Priority Queue</span>
+                <span className="text-primary font-bold text-label-sm">Urgency Sorted</span>
+              </div>
+
+              {/* Active Ticket */}
+              <div className="p-space-md rounded-xl bg-surface-container-lowest shadow-sm ring-2 ring-primary/40 relative cursor-pointer">
+                <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-primary rounded-l-xl"></div>
+                <div className="flex items-start justify-between gap-space-sm pl-1">
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-label-sm text-label-sm font-bold text-primary bg-primary-fixed px-1.5 py-0.5 rounded">#TICK-4029</span>
+                    <span className="font-label-sm text-label-sm font-semibold text-on-surface-variant">#ORD-9102-A</span>
+                    <span className="font-label-sm text-label-sm font-bold px-1.5 py-0.2 rounded bg-error-container text-on-error-container">P1</span>
+                  </div>
+                  <span className="px-2 py-0.5 rounded-full bg-error text-on-error font-label-sm text-label-sm font-bold flex items-center gap-0.5">
+                    <span className="material-symbols-outlined text-[13px]">alarm</span> 24m left
+                  </span>
+                </div>
+                <div className="mt-2 pl-1">
+                  <h2 className="font-headline-sm text-headline-sm text-on-surface font-bold leading-tight">Maroon tassel color mismatch & natural dye inquiry</h2>
+                  <p className="font-body-sm text-body-sm text-on-surface-variant line-clamp-1 mt-0.5">
+                    Buyer Anita G. flagged dispatch sample photo: "crimson vs madder maroon requested".
+                  </p>
+                </div>
+                <div className="mt-3 pt-2 pl-1 bg-surface-container-low/60 -mx-space-md -mb-space-md p-space-sm px-space-md rounded-b-xl flex items-center justify-between font-label-sm text-label-sm">
+                  <span className="text-on-surface font-semibold">Kavita Rathod (You)</span>
+                  <span className="flex items-center gap-0.5 text-secondary font-bold">
+                    <span className="material-symbols-outlined text-[14px]">mic</span> Audio Note
+                  </span>
+                </div>
+              </div>
+
+              {/* Other items */}
+              <div className="p-space-md rounded-xl bg-surface-container-lowest shadow-xs hover:bg-surface-container-low/40 cursor-pointer">
+                <div className="flex items-start justify-between gap-space-sm">
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-label-sm text-label-sm font-bold text-on-surface bg-surface-container-high px-1.5 py-0.5 rounded">#TICK-4028</span>
+                    <span className="font-label-sm text-label-sm font-bold px-1.5 py-0.2 rounded bg-secondary-container text-on-secondary-container">P2</span>
+                  </div>
+                  <span className="font-label-sm text-label-sm text-on-surface-variant">3h left</span>
+                </div>
+                <h3 className="font-headline-sm text-headline-sm text-on-surface font-semibold mt-1">Workshop reschedule request (Ajrakh Masterclass)</h3>
+              </div>
+
+              <div className="p-space-md rounded-xl bg-surface-container-lowest shadow-xs hover:bg-surface-container-low/40 cursor-pointer">
+                <div className="flex items-start justify-between gap-space-sm">
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-label-sm text-label-sm font-bold text-on-surface bg-surface-container-high px-1.5 py-0.5 rounded">#TICK-4025</span>
+                    <span className="font-label-sm text-label-sm font-bold px-1.5 py-0.2 rounded bg-error-container text-on-error-container">P1</span>
+                  </div>
+                  <span className="font-label-sm text-label-sm text-error font-bold">1h left</span>
+                </div>
+                <h3 className="font-headline-sm text-headline-sm text-on-surface font-semibold mt-1">Courier runner delayed for Bhujodi shawl batch pickup</h3>
+              </div>
+            </div>
+
+            {/* Right Dossier & Composer */}
+            <div className="col-span-12 lg:col-span-7 flex flex-col gap-space-md">
+              <div className="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+                <div className="flex items-start justify-between gap-space-md pb-space-sm">
+                  <div>
+                    <div className="flex items-center gap-space-xs flex-wrap">
+                      <span className="font-label-sm text-label-sm px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-bold">TICKET #TICK-4029</span>
+                      <span className="font-label-sm text-label-sm px-2 py-0.5 rounded bg-error-container text-on-error-container font-bold">P1 SLA</span>
+                      <span className="font-label-sm text-label-sm px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-bold">L2 Field Mediation</span>
+                    </div>
+                    <h2 className="font-headline-md text-headline-md text-on-surface font-bold mt-1">
+                      Custom Mirror-work Wall Hanging - Tassel Color & Mirror Polish Inquiry
+                    </h2>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <button className="p-1.5 rounded hover:bg-surface-container text-on-surface-variant"><span className="material-symbols-outlined text-[18px]">print</span></button>
+                    <button className="p-1.5 rounded hover:bg-surface-container text-on-surface-variant"><span className="material-symbols-outlined text-[18px]">share</span></button>
+                  </div>
+                </div>
+
+                <div className="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-xs mt-2">
+                  <div className="flex items-center justify-between border-b border-surface-container-high/60 pb-space-xs">
+                    <div className="flex items-center gap-space-sm">
+                      <span className="font-label-md text-label-md text-on-surface font-bold">Order #ORD-9102-A</span>
+                      <span className="px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-bold">Escrow Active: ₹2,150</span>
+                    </div>
+                    <Link to="/arbitration" className="font-label-sm text-label-sm text-primary font-bold hover:underline flex items-center">
+                      Escalate to Tribunal <span className="material-symbols-outlined text-[14px]">open_in_new</span>
+                    </Link>
+                  </div>
+                  <div className="grid grid-cols-3 gap-space-md pt-1 font-body-sm text-body-sm">
+                    <div>
+                      <span className="font-label-sm text-label-sm text-on-surface-variant block">Master Craftsperson</span>
+                      <span className="font-semibold text-on-surface">Sunita Devji Patel</span>
+                    </div>
+                    <div>
+                      <span className="font-label-sm text-label-sm text-on-surface-variant block">Item Specs</span>
+                      <span className="font-semibold text-on-surface">16" Peacock Mirror Wall Hanging</span>
+                    </div>
+                    <div>
+                      <span className="font-label-sm text-label-sm text-on-surface-variant block">Assigned Runner</span>
+                      <span className="font-semibold text-on-surface">Jignesh Vankar</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Evidence & Transcripts */}
+              <div className="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+                <span className="font-label-md text-label-md text-on-surface font-bold uppercase tracking-wider">
+                  Verified Audit Timeline & Evidence
+                </span>
+
+                {/* Buyer Message */}
+                <div className="flex items-start gap-space-md bg-surface-container-low p-space-md rounded-xl">
+                  <div className="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center font-bold text-on-secondary-container shrink-0 text-label-md">AG</div>
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="font-label-md text-label-md text-on-surface font-bold">Anita G. (Buyer, Mumbai)</span>
+                      <span className="font-label-sm text-label-sm text-on-surface-variant">14:10 IST</span>
+                    </div>
+                    <p className="font-body-md text-body-md text-on-surface">
+                      "The dispatch verification photo sent from the workshop shows bright crimson tassels instead of the earthy deep maroon requested in my custom notes."
+                    </p>
+                  </div>
+                </div>
+
+                {/* Bhashini Voice Note */}
+                <div className="flex items-start gap-space-md bg-primary-fixed/20 p-space-md rounded-xl border border-primary/20">
+                  <div className="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center font-bold text-on-primary shrink-0">
+                    <span className="material-symbols-outlined text-[18px]">record_voice_over</span>
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="font-label-md text-label-md text-primary font-bold">Artisan Sunita Devji Patel • Voice Note</span>
+                      <span className="font-label-sm text-label-sm text-primary font-bold bg-primary-fixed px-1.5 py-0.2 rounded">Bhashini AI Transcribed</span>
+                    </div>
+                    <p className="font-body-md text-body-md text-on-surface italic">
+                      "બેન, આ કુદરતી મજીઠ રંગ છે, સુકાશે એટલે ઘાટો મરૂન થશે. અમે હમણાં જ રંગ ચડાવ્યો છે એટલે તાજો લાલ લાગે છે..."
+                    </p>
+                    <div className="mt-2 pt-2 border-t border-primary-container/20 text-on-surface text-body-sm">
+                      <strong>Certified English Transcript:</strong> "Sister, this is natural madder (Majith) dye; it cures and darkens into deep maroon once dry. In 48 hours it stabilizes to its true rich shade, please do not worry."
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Multi-party Response Composer */}
+              <div className="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+                <div className="flex items-center justify-between">
+                  <span className="font-label-md text-label-md text-on-surface font-bold uppercase tracking-wider flex items-center gap-1">
+                    <span className="material-symbols-outlined text-primary text-[20px]">reply</span>
+                    Multi-Party Response Composer
+                  </span>
+                  <div className="flex items-center gap-1">
+                    <button onClick={() => setSelectedLang('en')} className={`px-2.5 py-1 rounded text-label-sm font-bold ${selectedLang === 'en' ? 'bg-primary text-on-primary' : 'bg-surface-container'}`}>English</button>
+                    <button onClick={() => setSelectedLang('gu')} className={`px-2.5 py-1 rounded text-label-sm font-bold ${selectedLang === 'gu' ? 'bg-primary text-on-primary' : 'bg-surface-container'}`}>ગુજરાતી</button>
+                    <button onClick={() => setSelectedLang('hi')} className={`px-2.5 py-1 rounded text-label-sm font-bold ${selectedLang === 'hi' ? 'bg-primary text-on-primary' : 'bg-surface-container'}`}>हिन्दी</button>
+                  </div>
+                </div>
+
+                <textarea
+                  className="w-full p-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest transition-colors border border-surface-container-high"
+                  rows={4}
+                  value={replyText}
+                  onChange={(e) => setReplyText(e.target.value)}
+                />
+
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-1">
+                    <button className="p-2 rounded hover:bg-surface-container text-on-surface-variant" title="Attach"><span className="material-symbols-outlined text-[18px]">attach_file</span></button>
+                    <button className="p-2 rounded hover:bg-surface-container text-on-surface-variant" title="Audio"><span className="material-symbols-outlined text-[18px]">mic</span></button>
+                    <button className="p-2 rounded hover:bg-surface-container text-on-surface-variant" title="Certificate"><span className="material-symbols-outlined text-[18px]">verified</span></button>
+                  </div>
+                  <div className="flex items-center gap-space-sm">
+                    <button className="h-9 px-space-md rounded bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md hover:bg-secondary-container transition-colors" onClick={() => alert('Internal note posted')}>Post Internal Note</button>
+                    <button className="h-9 px-space-md rounded bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container shadow-xs transition-colors" onClick={() => alert('Reply transmitted via SMS, Email & WhatsApp to buyer and artisan!')}>Send Multi-Party Reply</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 2: Cash Ledger & Day Vault
+    // ==========================================
+    function ScreenCashLedger() {
+      const [vaultDrawerOpen, setVaultDrawerOpen] = useState(false);
+      const [adjustmentModalOpen, setAdjustmentModalOpen] = useState(false);
+      const [activeInspector, setActiveInspector] = useState(null);
+
+      const runners = [
+        { name: "Jignesh Vankar", id: "RNR-21", depot: "Mundra Rural 04", delivered: "8 pkts", collected: "₹18,450", vaulted: "₹18,000", inHand: "₹450", status: "Shortfall (-₹450)", statusColor: "bg-error-container text-on-error-container" },
+        { name: "Pravin Parmar", id: "RNR-14", depot: "Bhujodi Depot", delivered: "6 pkts", collected: "₹14,200", vaulted: "₹10,000", inHand: "₹4,200", status: "In Transit (42m)", statusColor: "bg-secondary-fixed text-on-secondary-fixed" },
+        { name: "Geeta Chawda", id: "RNR-08", depot: "Mundra Rural 04", delivered: "12 pkts", collected: "₹26,800", vaulted: "₹26,800", inHand: "₹0", status: "Balanced / Vaulted", statusColor: "bg-tertiary-container/20 text-tertiary" },
+        { name: "Dinesh Maheshwari", id: "RNR-03", depot: "Anjar Craft Circle", delivered: "7 pkts", collected: "₹15,150", vaulted: "₹15,350", inHand: "+₹200", status: "Excess (+₹200)", statusColor: "bg-secondary-fixed text-on-secondary-fixed" }
+      ];
+
+      return (
+        <div className="w-full px-space-margin py-space-md flex flex-col gap-space-lg">
+          {/* Top Banner */}
+          <div className="w-full bg-secondary-container/20 border-l-4 border-secondary p-space-md rounded-lg flex items-center justify-between shadow-sm">
+            <div className="flex items-center gap-space-md">
+              <span className="material-symbols-outlined text-secondary text-[24px]">verified_user</span>
+              <div>
+                <p className="font-headline-sm text-headline-sm text-on-surface">Field Cash Settlement Protocol Active: Day Cycle #KTC-20241025</p>
+                <p className="font-body-sm text-body-sm text-on-surface-variant">RBI Mandated Dual-Signoff Safe Audit for Kutch Field Operations. Unreconciled balance cutoff strictly at 19:30 IST.</p>
+              </div>
+            </div>
+            <button className="font-label-md text-label-md bg-secondary text-on-secondary px-space-md py-1.5 rounded-lg flex items-center gap-space-xs shadow-sm hover:opacity-90" onClick={() => setVaultDrawerOpen(true)}>
+              <span className="material-symbols-outlined text-[16px]">lock_clock</span> Audit Day Vault
+            </button>
+          </div>
+
+          {/* 4 KPIs */}
+          <div className="grid grid-cols-4 gap-space-lg">
+            <div className="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+              <span className="font-label-md text-label-md text-on-surface-variant uppercase">Total COD Collected</span>
+              <div className="font-display text-display text-on-surface mt-1">₹84,600</div>
+              <span className="font-label-sm text-label-sm text-tertiary font-bold">38 Deliveries • 100% Synced</span>
+            </div>
+            <div className="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+              <span className="font-label-md text-label-md text-on-surface-variant uppercase">Deposited in Hub Safe</span>
+              <div className="font-display text-display text-tertiary mt-1">₹78,200</div>
+              <span className="font-label-sm text-label-sm text-on-surface font-semibold">92.4% Converted</span>
+            </div>
+            <div className="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+              <span className="font-label-md text-label-md text-on-surface-variant uppercase">Cash in Transit</span>
+              <div className="font-display text-display text-secondary mt-1">₹6,400</div>
+              <span className="font-label-sm text-label-sm text-on-surface font-semibold">4 Field Runners En Route</span>
+            </div>
+            <div className="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+              <span className="font-label-md text-label-md text-on-surface-variant uppercase">Discrepancy / Shortfall</span>
+              <div className="font-display text-display text-error mt-1">₹650</div>
+              <span className="font-label-sm text-label-sm text-error font-bold">2 Incidents Flagged</span>
+            </div>
+          </div>
+
+          {/* Table Container */}
+          <div className="grid grid-cols-12 gap-space-lg items-start">
+            <div className="col-span-8 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+              <div className="p-space-lg bg-surface-container-low flex items-center justify-between">
+                <div>
+                  <h2 className="font-headline-md text-headline-md text-on-surface">Runner Field Remittances & Vault Drops</h2>
+                  <p className="font-body-sm text-body-sm text-on-surface-variant">Cross-referencing buyer OTP physical collection slips against hub deposits.</p>
+                </div>
+                <button onClick={() => setAdjustmentModalOpen(true)} className="px-space-md py-1.5 bg-surface-container-highest text-on-surface rounded-lg font-label-md text-label-md flex items-center gap-1">
+                  <span className="material-symbols-outlined text-[16px]">add_circle</span> Post Adjustment
+                </button>
+              </div>
+
+              <div className="overflow-x-auto">
+                <table className="w-full text-left">
+                  <thead className="bg-surface-container text-on-surface-variant font-label-sm text-label-sm uppercase">
+                    <tr>
+                      <th className="py-space-sm px-space-md">Runner</th>
+                      <th className="py-space-sm px-space-md">Assigned Hub</th>
+                      <th className="py-space-sm px-space-md text-right">Collected</th>
+                      <th className="py-space-sm px-space-md text-right">Vaulted</th>
+                      <th className="py-space-sm px-space-md text-right">In-Hand</th>
+                      <th className="py-space-sm px-space-md">Status</th>
+                      <th className="py-space-sm px-space-md text-right">Inspect</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-surface-container-high font-body-sm">
+                    {runners.map((r, i) => (
+                      <tr key={i} className="hover:bg-primary/5 transition-colors">
+                        <td className="py-space-md px-space-md">
+                          <div className="font-label-md font-bold text-on-surface">{r.name}</div>
+                          <span className="text-on-surface-variant text-[11px]">#{r.id}</span>
+                        </td>
+                        <td className="py-space-md px-space-md text-on-surface">{r.depot}</td>
+                        <td className="py-space-md px-space-md text-right font-bold font-tabular-nums">{r.collected}</td>
+                        <td className="py-space-md px-space-md text-right font-semibold text-tertiary font-tabular-nums">{r.vaulted}</td>
+                        <td className="py-space-md px-space-md text-right font-bold font-tabular-nums">{r.inHand}</td>
+                        <td className="py-space-md px-space-md">
+                          <span className={`px-2 py-0.5 rounded-full font-label-sm text-[11px] font-bold ${r.statusColor}`}>{r.status}</span>
+                        </td>
+                        <td className="py-space-md px-space-md text-right">
+                          <button onClick={() => setActiveInspector(r)} className="p-1 hover:bg-surface-container text-primary rounded" title="Inspect slip">
+                            <span className="material-symbols-outlined text-[18px]">receipt_long</span>
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Right Evidence Card */}
+            <div className="col-span-4 flex flex-col gap-space-md">
+              <div className="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+                <h3 className="font-headline-sm text-headline-sm text-on-surface flex items-center gap-1">
+                  <span className="material-symbols-outlined text-primary text-[20px]">security</span> Cluster Safe Status
+                </h3>
+                <div className="bg-surface-container p-space-md rounded-lg flex items-center justify-between mt-2">
+                  <div>
+                    <span className="font-label-sm text-label-sm text-on-surface-variant">Mundra Cluster Safe #02</span>
+                    <div className="font-headline-md text-headline-md font-bold font-tabular-nums text-on-surface">₹78,200.00</div>
+                  </div>
+                  <span className="material-symbols-outlined text-[24px] text-tertiary">lock</span>
+                </div>
+                <div className="mt-space-md">
+                  <span className="font-label-sm text-label-sm text-on-surface-variant block mb-1">Last Verified Slip (#MND-8821)</span>
+                  <img
+                    className="w-full h-36 object-cover rounded-lg"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuADiq9DZBviIbXAPcR79CrYomrA1rEBcNDJJwDIpxmkZ4kOOhkeU-9EAXnv9RKXdrDMox7gOhiBGQabCI7bKp5d8eZW9AnaLWBJ6uVoMMA4cMV6HavLQqwBxZ6dR3IrJZbRBrt3iog8dMM-V8YmHBH5wmIT2k4skhibQbJUlJCBRKDlbSmS2mejAoj3fR7a4xXIpe5ghDe-umpiv6xk5A8n2Kb0ysPxcX7fYjWcshS_KvHU2V-TZFfV"
+                    alt="Slip preview"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Day Settlement Drawer */}
+          {vaultDrawerOpen && (
+            <div className="fixed inset-0 bg-black/40 z-50 flex justify-end">
+              <div className="w-[480px] bg-surface-container-lowest h-full shadow-2xl p-space-xl flex flex-col justify-between overflow-y-auto">
+                <div>
+                  <div className="flex items-center justify-between pb-space-sm border-b border-surface-container">
+                    <h2 className="font-headline-md text-headline-md text-primary font-bold">End-of-Day Safe Close</h2>
+                    <button onClick={() => setVaultDrawerOpen(false)} className="text-on-surface-variant"><span className="material-symbols-outlined">close</span></button>
+                  </div>
+                  <div className="mt-space-md flex flex-col gap-space-md">
+                    <div className="p-space-sm rounded bg-surface-container-low flex justify-between">
+                      <span>Expected Cash Manifest:</span>
+                      <strong className="font-tabular-nums">₹84,600.00</strong>
+                    </div>
+                    <div className="p-space-sm rounded bg-tertiary-fixed/30 flex justify-between text-tertiary font-bold">
+                      <span>Counted Safe Vault:</span>
+                      <strong className="font-tabular-nums">₹78,200.00</strong>
+                    </div>
+                    <div>
+                      <label className="font-label-sm font-bold block mb-1">Administrative 6-Digit Safe PIN</label>
+                      <input type="password" placeholder="Enter safe PIN" className="w-full p-2 bg-surface-container-low rounded border border-surface-container-high" />
+                    </div>
+                  </div>
+                </div>
+                <div className="flex gap-space-sm pt-space-md border-t border-surface-container">
+                  <button onClick={() => setVaultDrawerOpen(false)} className="flex-1 py-2 bg-surface-container rounded font-label-md">Cancel</button>
+                  <button onClick={() => { alert('Day Settlement signed and locked with immutable hash!'); setVaultDrawerOpen(false); }} className="flex-1 py-2 bg-primary text-on-primary rounded font-label-md font-bold">Close & Sign Ledger</button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Manual Adjustment Modal */}
+          {adjustmentModalOpen && (
+            <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-margin">
+              <div className="bg-surface-container-lowest rounded-xl max-w-md w-full p-space-lg shadow-2xl flex flex-col gap-space-md">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-headline-sm font-bold text-on-surface">Post Manual Cash Adjustment</h3>
+                  <button onClick={() => setAdjustmentModalOpen(false)} className="text-on-surface-variant"><span className="material-symbols-outlined">close</span></button>
+                </div>
+                <div className="flex flex-col gap-space-sm">
+                  <div>
+                    <label className="font-label-sm text-on-surface-variant block">Target Runner</label>
+                    <select className="w-full p-2 bg-surface-container-low rounded text-body-sm">
+                      <option>Jignesh Vankar (#RNR-21)</option>
+                      <option>Pravin Parmar (#RNR-14)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="font-label-sm text-on-surface-variant block">Adjustment Amount (₹)</label>
+                    <input type="number" defaultValue="450" className="w-full p-2 bg-surface-container-low rounded font-bold" />
+                  </div>
+                  <div>
+                    <label className="font-label-sm text-on-surface-variant block">Audit Reason</label>
+                    <textarea rows="2" className="w-full p-2 bg-surface-container-low rounded text-body-sm" placeholder="Reason for write-off or tip entry"></textarea>
+                  </div>
+                </div>
+                <div className="flex justify-end gap-2 pt-2">
+                  <button onClick={() => setAdjustmentModalOpen(false)} className="px-3 py-1.5 bg-surface-container rounded font-label-md">Cancel</button>
+                  <button onClick={() => { alert('Adjustment saved to general cash ledger!'); setAdjustmentModalOpen(false); }} className="px-3 py-1.5 bg-primary text-on-primary rounded font-label-md font-bold">Commit</button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Slip Inspector Modal */}
+          {activeInspector && (
+            <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-margin">
+              <div className="bg-surface-container-lowest rounded-xl max-w-lg w-full p-space-lg shadow-2xl flex flex-col gap-space-md">
+                <div className="flex justify-between items-center">
+                  <h3 className="font-headline-sm font-bold text-on-surface">Field Audit: {activeInspector.name}</h3>
+                  <button onClick={() => setActiveInspector(null)} className="text-on-surface-variant"><span className="material-symbols-outlined">close</span></button>
+                </div>
+                <div className="p-3 bg-surface-container-low rounded flex justify-between font-label-md">
+                  <span>Collected: <strong>{activeInspector.collected}</strong></span>
+                  <span className="text-error font-bold">{activeInspector.status}</span>
+                </div>
+                <img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBn10Z7m0nG4ge2OvPRNgeldY4_n0VXlrV6zfq58-BGL3mzFctPAT2AqiSIaJZlOgIg4rdGLC-0D5P051g5O-7dvIUDipaHhBDXuJoB_YvGWHAXxou0CuHumIQ0veW9FavmM6Sf_tqdfqt5_z_5qMKN_Ttu868GRhfilW-eALTvzr3b4aOY4bV6ssKRsY8Ygs4EOGJf4qQftE6GYB7MK-V6Jijbotw-6Ncw0COOfCZg7ebWWoMPOThB"
+                  alt="Official receipt"
+                  className="rounded-lg h-44 object-cover"
+                />
+                <button onClick={() => setActiveInspector(null)} className="w-full py-2 bg-primary text-on-primary rounded-lg font-label-md font-bold">Dismiss Inspection</button>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 3: Maker-Checker Sentinel
+    // ==========================================
+    function ScreenMakerChecker() {
+      const [showRejectModal, setShowRejectModal] = useState(false);
+
+      return (
+        <div className="w-full px-space-margin py-space-md flex flex-col gap-space-lg">
+          {/* Regulatory Notice */}
+          <div className="rounded-xl bg-gradient-to-r from-secondary-fixed via-surface-container-low to-surface-container-lowest p-space-md shadow-sm">
+            <div className="flex items-start gap-space-md">
+              <div className="w-9 h-9 rounded-lg bg-secondary-container flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-on-secondary-container text-[20px]">verified</span>
+              </div>
+              <div className="flex-1">
+                <span className="font-label-sm uppercase tracking-wider text-secondary font-bold">Dual-Control Compliance Bylaw #GOV-04</span>
+                <p className="font-body-md text-on-surface mt-0.5">
+                  <strong>POLICY GUARD:</strong> Actions exceeding <strong>₹10,000</strong> or modifying critical permissions mandate dual administrative signatures. Own-maker actions are cryptographically locked; makers cannot self-authorize under any override tier.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* 4 Tiles */}
+          <div className="grid grid-cols-4 gap-space-md">
+            <div className="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+              <span className="font-label-sm text-on-surface-variant uppercase">Pending Authorization</span>
+              <div className="font-display text-display text-primary font-bold mt-1">14</div>
+              <span className="font-label-sm text-error font-semibold">3 expiring &lt;2h</span>
+            </div>
+            <div className="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+              <span className="font-label-sm text-on-surface-variant uppercase">Value Awaiting Signoff</span>
+              <div className="font-display text-display text-on-surface font-bold mt-1">₹4,82,450</div>
+              <span className="font-label-sm text-secondary font-bold">4 Escrow Payouts</span>
+            </div>
+            <div className="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+              <span className="font-label-sm text-on-surface-variant uppercase">Segregation of Duties</span>
+              <div className="font-display text-display text-tertiary font-bold mt-1">100%</div>
+              <span className="font-label-sm text-tertiary font-bold">Zero self-approvals</span>
+            </div>
+            <div className="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+              <span className="font-label-sm text-on-surface-variant uppercase">Turnaround Median</span>
+              <div className="font-display text-display text-primary-container font-bold mt-1">1.8h</div>
+              <span className="font-label-sm text-tertiary font-semibold">Optimum SLA</span>
+            </div>
+          </div>
+
+          {/* Split Table & Dossier */}
+          <div className="grid grid-cols-12 gap-space-lg items-start">
+            <div className="col-span-8 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+              <div className="p-space-md bg-surface-container-low flex justify-between items-center">
+                <span className="font-headline-sm font-bold text-on-surface">Queue Submissions</span>
+                <span className="font-label-sm text-on-surface-variant">14 Pending Items</span>
+              </div>
+              <table className="w-full text-left font-body-sm">
+                <thead className="bg-surface-container text-on-surface-variant font-label-sm uppercase">
+                  <tr>
+                    <th className="py-2.5 px-space-md">Reference</th>
+                    <th className="py-2.5 px-space-md">Item Scope</th>
+                    <th className="py-2.5 px-space-md">Maker</th>
+                    <th className="py-2.5 px-space-md text-right">Impact</th>
+                    <th className="py-2.5 px-space-md text-right">Checker Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-surface-container">
+                  {/* Row 1: Valid Checker */}
+                  <tr className="bg-primary-fixed/10 hover:bg-primary-fixed/20 transition-colors">
+                    <td className="py-3 px-space-md">
+                      <div className="font-bold text-primary font-mono">#MKCK-2024-884</div>
+                      <span className="text-[10px] uppercase font-bold text-primary bg-primary-fixed px-1 rounded">Refund &gt; 10k</span>
+                    </td>
+                    <td className="py-3 px-space-md">
+                      <div className="font-bold text-on-surface">Order #ORD-9102-A</div>
+                      <span className="text-on-surface-variant text-[11px]">Transit fracture clawback claim</span>
+                    </td>
+                    <td className="py-3 px-space-md">
+                      <div className="font-semibold text-on-surface">Rajesh V.</div>
+                      <span className="text-[10px] text-on-surface-variant">Accounts Officer</span>
+                    </td>
+                    <td className="py-3 px-space-md text-right font-bold text-primary">₹12,850</td>
+                    <td className="py-3 px-space-md text-right">
+                      <div className="flex gap-1 justify-end">
+                        <button onClick={() => alert('Signed & Approved #MKCK-2024-884')} className="px-2 py-1 bg-tertiary text-on-tertiary rounded font-label-sm font-bold">Approve</button>
+                        <button onClick={() => setShowRejectModal(true)} className="px-2 py-1 bg-surface-container-high text-error rounded font-label-sm font-bold">Reject</button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  {/* Row 2: Self Auth Locked */}
+                  <tr className="bg-surface-container-low/60">
+                    <td className="py-3 px-space-md">
+                      <div className="font-bold text-on-surface font-mono">#MKCK-2024-881</div>
+                      <span className="text-[10px] uppercase font-bold text-error bg-error-container px-1 rounded">Leader Removal</span>
+                    </td>
+                    <td className="py-3 px-space-md">
+                      <div className="font-bold text-on-surface">Revocation of Cluster Leader</div>
+                      <span className="text-on-surface-variant text-[11px]">Hansa Ben Parmar • Mundra</span>
+                    </td>
+                    <td className="py-3 px-space-md">
+                      <div className="font-bold text-primary">Kavita Rathod (YOU)</div>
+                      <span className="text-[10px] text-on-surface-variant">Super Admin</span>
+                    </td>
+                    <td className="py-3 px-space-md text-right font-bold">#USR-10482</td>
+                    <td className="py-3 px-space-md text-right">
+                      <span className="text-[11px] font-bold text-error bg-error-container/60 px-2 py-1 rounded inline-flex items-center gap-1">
+                        <span className="material-symbols-outlined text-[13px]">lock</span> Locked: You are Maker
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            {/* Right Dossier Card */}
+            <div className="col-span-4 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+              <span className="font-headline-sm font-bold text-on-surface">Active Dossier #MKCK-2024-884</span>
+              <div className="p-space-sm bg-surface-container-low rounded-lg flex flex-col gap-1 text-body-sm">
+                <span>Clawback Claim: <strong className="text-primary font-bold">₹12,850</strong></span>
+                <span>Original Order: <strong>₹22,400</strong></span>
+                <span className="text-on-surface-variant italic mt-1">"Buyer documented transit edge fracture within 4h. Carrier claim registered."</span>
+              </div>
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNVVMXIn0D0QSIOBEGvXgYQN4gq1nbwyA6vN5YK2Q613VvLLleAiC4vsVQRVe1C5YsGqJ0asziMfBDgKGexEmbnAgS_06xnLpBc-fRO2SLyADCBOyJ1QsrRbYVYDxjaPtznJy2cNaAmfshom7qY3ejoBHARYoyAnQ-aMTk_1dQNzZj8IGdhyWp8QYxhaltJEaDxcwjqrMibH0EBijkTFprCCkpm5u3KdvmHFZ5N9T3el8icSGl1EvR"
+                alt="Damage report evidence"
+                className="w-full h-36 object-cover rounded-lg"
+              />
+              <button onClick={() => alert('Cryptographic token signature executed!')} className="w-full py-2 bg-primary text-on-primary rounded font-label-md font-bold">Sign & Ratify Checker Approval</button>
+            </div>
+          </div>
+
+          {/* Rejection Modal */}
+          {showRejectModal && (
+            <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-margin">
+              <div className="bg-surface-container-lowest p-space-xl rounded-xl max-w-md w-full shadow-2xl flex flex-col gap-space-md">
+                <h3 className="font-headline-sm font-bold text-on-surface">Checker Veto & Return to Maker</h3>
+                <textarea rows="3" placeholder="Provide statutory reason for rejection..." className="w-full p-2 bg-surface-container-low rounded border border-surface-container-high"></textarea>
+                <div className="flex justify-end gap-2">
+                  <button onClick={() => setShowRejectModal(false)} className="px-3 py-1.5 bg-surface-container rounded font-label-md">Cancel</button>
+                  <button onClick={() => { alert('Rejection logged and returned to Maker Rajesh V.'); setShowRejectModal(false); }} className="px-3 py-1.5 bg-error text-on-error rounded font-label-md font-bold">Confirm Veto</button>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 4: Fees, Taxes & Billing Architecture
+    // ==========================================
+    function ScreenFeesAndTaxes() {
+      const [activeTab, setActiveTab] = useState('fees');
+
+      return (
+        <div className="w-full px-space-margin py-space-md flex flex-col gap-space-lg">
+          <div className="flex justify-between items-center">
+            <div>
+              <h1 className="font-headline-lg font-bold text-on-surface">Fees, Taxes & Billing Architecture</h1>
+              <p className="font-body-sm text-on-surface-variant">Statutory GST parameters, SHG platform commission waiver ledgers, and automated e-Invoice issuance engine</p>
+            </div>
+            <button onClick={() => alert('New tariff queued for publication timestamp: 25-Oct-2024 16:00 IST')} className="px-space-md py-2 bg-primary text-on-primary rounded-lg font-label-md font-bold shadow-sm">
+              Publish Tariff Updates
+            </button>
+          </div>
+
+          {/* Sub Navigation */}
+          <div className="flex gap-1 bg-surface-container-low p-1 rounded-xl shadow-xs">
+            <button onClick={() => setActiveTab('fees')} className={`px-space-md py-1.5 rounded-lg font-label-md ${activeTab === 'fees' ? 'bg-surface-container-lowest text-primary font-bold shadow-xs' : 'text-on-surface-variant'}`}>
+              1. Platform Fee Schedule
+            </button>
+            <button onClick={() => setActiveTab('taxes')} className={`px-space-md py-1.5 rounded-lg font-label-md ${activeTab === 'taxes' ? 'bg-surface-container-lowest text-primary font-bold shadow-xs' : 'text-on-surface-variant'}`}>
+              2. Tax & GST Settings
+            </button>
+            <button onClick={() => setActiveTab('template')} className={`px-space-md py-1.5 rounded-lg font-label-md ${activeTab === 'template' ? 'bg-surface-container-lowest text-primary font-bold shadow-xs' : 'text-on-surface-variant'}`}>
+              3. Invoice Preview
+            </button>
+          </div>
+
+          {activeTab === 'fees' && (
+            <div className="flex flex-col gap-space-md">
+              <div className="bg-surface-container-lowest p-space-lg rounded-xl shadow-xs">
+                <span className="font-label-sm uppercase font-bold text-secondary">Adani Foundation CSR Sponsoring Facility</span>
+                <div className="font-headline-lg font-bold text-primary mt-1">Master Platform Base Rate: 5.00% (100% Subsidized to Artisans)</div>
+                <div className="font-body-sm text-on-surface-variant mt-1">Grant Allocation: ₹1,84,50,000 / ₹2,50,00,000 • Net Artisan Charge: 0.00%</div>
+              </div>
+
+              <div className="bg-surface-container-lowest rounded-xl shadow-xs overflow-hidden">
+                <table className="w-full text-left font-body-sm">
+                  <thead className="bg-surface-container-low text-on-surface-variant font-label-sm uppercase">
+                    <tr>
+                      <th className="py-space-sm px-space-md">Craft Category</th>
+                      <th className="py-space-sm px-space-md">Base Tariff</th>
+                      <th className="py-space-sm px-space-md">CSR Subsidy</th>
+                      <th className="py-space-sm px-space-md">Net Artisan Charge</th>
+                      <th className="py-space-sm px-space-md text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-surface-container">
+                    <tr>
+                      <td className="py-space-md px-space-md font-bold">Stitching & Garments (Kurtis, Quilts)</td>
+                      <td className="py-space-md px-space-md">5.0%</td>
+                      <td className="py-space-md px-space-md text-tertiary font-bold">-5.0% (Waived)</td>
+                      <td className="py-space-md px-space-md font-bold text-tertiary">0.00%</td>
+                      <td className="py-space-md px-space-md text-right">
+                        <button onClick={() => alert('Modifying Stitching & Garments tariff')} className="text-primary font-bold font-label-sm">Modify</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="py-space-md px-space-md font-bold">Mud & Mirror Art (Lippan)</td>
+                      <td className="py-space-md px-space-md">6.0%</td>
+                      <td className="py-space-md px-space-md text-tertiary font-bold">-6.0% (Waived)</td>
+                      <td className="py-space-md px-space-md font-bold text-tertiary">0.00%</td>
+                      <td className="py-space-md px-space-md text-right">
+                        <button onClick={() => alert('Modifying Lippan Art tariff')} className="text-primary font-bold font-label-sm">Modify</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="py-space-md px-space-md font-bold">Custom Bulk Orders (&gt;₹25k B2B)</td>
+                      <td className="py-space-md px-space-md">2.5%</td>
+                      <td className="py-space-md px-space-md text-on-surface-variant">No Waiver</td>
+                      <td className="py-space-md px-space-md font-bold text-primary">2.50%</td>
+                      <td className="py-space-md px-space-md text-right">
+                        <button onClick={() => alert('Modifying B2B tariff')} className="text-primary font-bold font-label-sm">Modify</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'taxes' && (
+            <div className="grid grid-cols-2 gap-space-lg">
+              <div className="bg-surface-container-lowest p-space-lg rounded-xl shadow-xs">
+                <span className="font-label-sm uppercase font-bold text-tertiary">CGST Notif. 12/2017</span>
+                <h3 className="font-headline-sm font-bold text-on-surface mt-1">Artisan SHG Exemption Threshold</h3>
+                <p className="font-body-sm text-on-surface-variant mt-2">
+                  Artisans and unregistered Self-Help Groups generating aggregate annual turnover beneath ₹20,00,000 operate in GST Exemption status.
+                </p>
+              </div>
+              <div className="bg-surface-container-lowest p-space-lg rounded-xl shadow-xs">
+                <span className="font-label-sm uppercase font-bold text-secondary">GST Section 52</span>
+                <h3 className="font-headline-sm font-bold text-on-surface mt-1">TCS (Tax Collected at Source) Mechanism</h3>
+                <p className="font-body-sm text-on-surface-variant mt-2">
+                  Statutory withholding of 1.0% (0.5% CGST + 0.5% SGST) on net taxable supplies remitted under Saheli Producer Co.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'template' && (
+            <div className="bg-surface-container-lowest p-space-xl rounded-xl shadow-md border border-surface-container-high max-w-2xl mx-auto flex flex-col gap-space-md">
+              <div className="flex justify-between items-start border-b border-surface-container-high pb-4">
+                <div>
+                  <h2 className="font-headline-md font-bold text-primary">Saheli Artisan Producer Co. Ltd.</h2>
+                  <span className="font-body-sm text-on-surface-variant">GSTIN: 24AABCS9123Q1Z2</span>
+                </div>
+                <div className="text-right">
+                  <span className="font-headline-sm font-bold text-on-surface">TAX INVOICE</span>
+                  <span className="block font-mono text-primary text-label-sm">INV-SAH-2024-00892</span>
+                </div>
+              </div>
+              <div className="flex justify-between text-body-sm">
+                <div>
+                  <strong>Billed To:</strong> Parampara Ethnic Wear Pvt. Ltd.
+                </div>
+                <div>
+                  <strong>SHG Cluster:</strong> Mandvi Bandhani Mahila SHG #04
+                </div>
+              </div>
+              <div className="border-t border-surface-container pt-3 flex justify-between font-headline-sm text-primary font-bold">
+                <span>Total Invoice Due:</span>
+                <span className="font-tabular-nums">₹30,000.00</span>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 5: Disputes Arbitration Bench
+    // ==========================================
+    function ScreenArbitration() {
+      const [verdict, setVerdict] = useState('compromise');
+      const [buyerDisbursal, setBuyerDisbursal] = useState(1725);
+      const [artisanPayout, setArtisanPayout] = useState(3150);
+
+      const handleVerdictChange = (val) => {
+        setVerdict(val);
+        if (val === 'dismiss') {
+          setBuyerDisbursal(0);
+          setArtisanPayout(3150);
+        } else if (val === 'full_refund') {
+          setBuyerDisbursal(3450);
+          setArtisanPayout(0);
+        } else if (val === 'compromise') {
+          setBuyerDisbursal(1725);
+          setArtisanPayout(3150);
+        } else if (val === 'return_refund') {
+          setBuyerDisbursal(3450);
+          setArtisanPayout(0);
+        }
+      };
+
+      return (
+        <div className="w-full px-space-margin py-space-md flex flex-col gap-space-lg">
+          {/* Top Statutory Ribbon */}
+          <div className="w-full rounded-xl bg-gradient-to-r from-secondary-container via-surface-container-low to-secondary-container/40 p-space-md shadow-sm flex items-center justify-between">
+            <div className="flex items-center gap-space-md">
+              <div className="w-10 h-10 rounded-lg bg-secondary text-on-secondary flex items-center justify-center font-bold">
+                <span className="material-symbols-outlined text-[22px]">lock_clock</span>
+              </div>
+              <div>
+                <span className="font-label-sm uppercase font-bold text-on-secondary-container">FORMAL ARBITRATION BENCH #DISP-2024-034</span>
+                <h2 className="font-headline-sm font-bold text-on-surface">ESCROW FROZEN: ₹3,450 • Statutory SLA: 48h for Super Admin Ruling</h2>
+              </div>
+            </div>
+            <div className="bg-surface-container-lowest/80 px-3 py-1.5 rounded-lg shadow-xs font-bold text-primary tabular-nums">
+              Held In Escrow: ₹3,150
+            </div>
+          </div>
+
+          {/* 3-Column Layout */}
+          <div className="grid grid-cols-12 gap-space-md items-start">
+            {/* Col 1: Parties */}
+            <div className="col-span-12 xl:col-span-3 flex flex-col gap-space-md">
+              <div className="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+                <span className="font-label-sm uppercase font-bold text-primary block mb-1">Complainant / Buyer</span>
+                <span className="font-headline-sm font-bold text-on-surface">Pooja M. (New Delhi)</span>
+                <span className="font-body-sm text-on-surface-variant block mt-1">Claim: Synthetic blend odor and tassel fraying</span>
+              </div>
+              <div className="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+                <span className="font-label-sm uppercase font-bold text-tertiary block mb-1">Respondent / Artisan</span>
+                <span className="font-headline-sm font-bold text-on-surface">Jayashree Ben (Bhujodi)</span>
+                <span className="font-body-sm text-on-surface-variant block mt-1">GI Certified Master Weaver • 99.1% SLA</span>
+              </div>
+              <div className="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+                <span className="font-label-sm uppercase font-bold text-on-surface-variant block mb-1">Contract Spec</span>
+                <span className="font-headline-sm font-bold text-on-surface">100% Native Desi Sheep Wool</span>
+                <span className="font-body-sm text-on-surface-variant block mt-1">Order #ORD-8941-B</span>
+              </div>
+            </div>
+
+            {/* Col 2: Evidence & Burn Test */}
+            <div className="col-span-12 xl:col-span-5 flex flex-col gap-space-md">
+              <div className="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+                <span className="font-headline-sm font-bold text-on-surface block mb-2">Bhujodi Guild Forensic Fiber Burn Test</span>
+                <div className="grid grid-cols-3 gap-2 text-center text-body-sm">
+                  <div className="bg-surface-container p-2 rounded">
+                    <span className="block text-[11px] text-on-surface-variant">Flame:</span>
+                    <strong>Slow Char</strong>
+                  </div>
+                  <div className="bg-surface-container p-2 rounded">
+                    <span className="block text-[11px] text-on-surface-variant">Ash:</span>
+                    <strong>Brittle Crumbly</strong>
+                  </div>
+                  <div className="bg-surface-container p-2 rounded">
+                    <span className="block text-[11px] text-on-surface-variant">Odor:</span>
+                    <strong>Natural Keratin</strong>
+                  </div>
+                </div>
+                <div className="mt-2 text-body-sm text-on-surface-variant">
+                  <strong>Finding:</strong> Zero synthetic acrylic present. Natural organic sheep wool verified. Delivery OTP 8841 confirmed intact outer box handover.
+                </div>
+              </div>
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEIPFcLFCcJ-1gjCmqOfaxx1xbv74xD8ovgLrhCR7gn3Ni_djnKcyZlJtWk_SsQptqPSeJg0HN8zqnsLj7DijPuezV4GgYeFmunpwOEb5E2QClf6TejmCk9P6bDQ1TVnjXIEnJ15bWAYJ9YE_fKblSoliVPhOhUu2H_F2_yZYRze-d-JZMYdeect8ondG0JCt_B5mrM9QTl9GsMBbm3ygYUFKbRodRadEw6jYzzlG0qRE_jHQdlMGe"
+                alt="Original shawl spec"
+                className="w-full h-44 object-cover rounded-xl"
+              />
+            </div>
+
+            {/* Col 3: Ruling Engine */}
+            <div className="col-span-12 xl:col-span-4 bg-surface-container-lowest rounded-xl p-space-md shadow-md flex flex-col gap-space-md">
+              <span className="font-headline-sm font-bold text-on-surface">Binding Ruling Engine</span>
+              <div className="flex flex-col gap-2">
+                {[
+                  { id: 'dismiss', label: 'Option A: Dismiss Dispute', desc: '100% Escrow to Artisan' },
+                  { id: 'full_refund', label: 'Option B: Full Refund to Buyer', desc: 'Fault pinned on seller' },
+                  { id: 'compromise', label: 'Option C: Platform Split (Recommended)', desc: '50% goodwill refund + 100% artisan escrow' },
+                  { id: 'return_refund', label: 'Option D: Mandatory Return', desc: 'Refund upon parcel receipt' }
+                ].map((opt) => (
+                  <label key={opt.id} className={`p-2.5 rounded-lg border cursor-pointer ${verdict === opt.id ? 'border-primary bg-primary-fixed/20' : 'border-surface-container-high bg-surface-container-low'}`}>
+                    <div className="flex items-center gap-2">
+                      <input type="radio" name="verdict" checked={verdict === opt.id} onChange={() => handleVerdictChange(opt.id)} className="accent-primary" />
+                      <div>
+                        <span className="font-label-md font-bold block">{opt.label}</span>
+                        <span className="text-[11px] text-on-surface-variant">{opt.desc}</span>
+                      </div>
+                    </div>
+                  </label>
+                ))}
+              </div>
+
+              <div className="p-3 bg-surface-container-low rounded-lg font-body-sm flex justify-between">
+                <div>
+                  <span className="text-on-surface-variant block text-label-sm">Buyer Disbursal:</span>
+                  <span className="font-headline-sm font-bold text-on-surface">₹{buyerDisbursal}</span>
+                </div>
+                <div className="text-right">
+                  <span className="text-on-surface-variant block text-label-sm">Artisan Payout:</span>
+                  <span className="font-headline-sm font-bold text-primary">₹{artisanPayout}</span>
+                </div>
+              </div>
+
+              <button onClick={() => alert(`Executed binding verdict: ${verdict}. Disbursed funds!`)} className="w-full py-2.5 bg-primary text-on-primary font-label-md font-bold rounded-lg shadow-sm">
+                Execute Binding Ruling & Disburse
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 6: Payout Runs & Direct-Credit
+    // ==========================================
+    function ScreenPayoutRuns() {
+      const [holdDrawerOpen, setHoldDrawerOpen] = useState(false);
+      const [holdPayee, setHoldPayee] = useState("");
+
+      const handleHold = (name) => {
+        setHoldPayee(name);
+        setHoldDrawerOpen(true);
+      };
+
+      return (
+        <div className="w-full px-space-margin py-space-md flex flex-col gap-space-lg">
+          <div className="flex justify-between items-center">
+            <div>
+              <h1 className="font-headline-lg font-bold text-on-surface">Disbursement Runs & Treasury Batches</h1>
+              <p className="font-body-sm text-on-surface-variant">Scheduled NEFT/IMPS pipeline for rural artisan clusters and field logistics runners</p>
+            </div>
+            <button onClick={() => alert('Disbursement batch executed and signed to PFMS SBI Kutch Treasury!')} className="px-space-md py-2 bg-primary text-on-primary rounded-lg font-label-md font-bold shadow-md">
+              Authorize & Transmit Batch
+            </button>
+          </div>
+
+          <div className="grid grid-cols-4 gap-space-md">
+            <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+              <span className="font-label-sm text-on-surface-variant uppercase">Scheduled Today</span>
+              <div className="font-display text-display font-bold text-on-surface mt-1">₹3,18,400</div>
+              <span className="font-label-sm text-tertiary font-semibold">86 Artisans • 14 Runners</span>
+            </div>
+            <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+              <span className="font-label-sm text-on-surface-variant uppercase">Escrow Auto-Split Ready</span>
+              <div className="font-display text-display text-tertiary font-bold mt-1">₹2,42,000</div>
+              <span className="font-label-sm text-on-surface">T+3 Inspection Cleared</span>
+            </div>
+            <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+              <span className="font-label-sm text-on-surface-variant uppercase">Anomaly & Hold</span>
+              <div className="font-display text-display text-error font-bold mt-1">₹24,800</div>
+              <span className="font-label-sm text-error font-bold">4 Flagged</span>
+            </div>
+            <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+              <span className="font-label-sm text-on-surface-variant uppercase">Awaiting Checker Sign</span>
+              <div className="font-display text-display text-primary font-bold mt-1">₹1,94,200</div>
+              <span className="font-label-sm text-secondary font-bold">Batch #PR-2024-W43</span>
+            </div>
+          </div>
+
+          {/* Payee Table */}
+          <div className="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+            <div className="p-space-md bg-surface-container-low flex justify-between items-center">
+              <span className="font-headline-sm font-bold text-on-surface">Active Batch #PR-2024-W43 Payees</span>
+              <span className="font-label-sm text-tertiary font-bold">40 of 42 Cleared</span>
+            </div>
+            <table className="w-full text-left font-body-sm">
+              <thead className="bg-surface-container text-on-surface-variant font-label-sm uppercase">
+                <tr>
+                  <th className="py-2.5 px-space-md">Artisan / Payee</th>
+                  <th className="py-2.5 px-space-md">SHG Cell</th>
+                  <th className="py-2.5 px-space-md">UPI / IFSC</th>
+                  <th className="py-2.5 px-space-md text-right">Amount</th>
+                  <th className="py-2.5 px-space-md">Status</th>
+                  <th className="py-2.5 px-space-md text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-surface-container">
+                <tr>
+                  <td className="py-3 px-space-md font-bold text-on-surface">Fatima Bai Khatri</td>
+                  <td className="py-3 px-space-md">Ajrakh Crafts Mundra</td>
+                  <td className="py-3 px-space-md font-mono text-[11px]">fatima****@okaxis</td>
+                  <td className="py-3 px-space-md text-right font-bold">₹4,850</td>
+                  <td className="py-3 px-space-md"><span className="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-bold text-[10px]">Ready</span></td>
+                  <td className="py-3 px-space-md text-right">
+                    <button onClick={() => handleHold("Fatima Bai Khatri")} className="p-1 hover:bg-surface-container text-on-surface-variant" title="Hold"><span className="material-symbols-outlined text-[16px]">pause_circle</span></button>
+                  </td>
+                </tr>
+                <tr className="bg-error-container/20">
+                  <td className="py-3 px-space-md font-bold text-error">Ramilaben Vankar</td>
+                  <td className="py-3 px-space-md">Vankar Weave SHG</td>
+                  <td className="py-3 px-space-md font-mono text-[11px] text-error line-through">ramila****@apl</td>
+                  <td className="py-3 px-space-md text-right font-bold text-error">₹3,400</td>
+                  <td className="py-3 px-space-md"><span className="px-2 py-0.5 rounded-full bg-error text-on-error font-bold text-[10px]">UPI Inactive</span></td>
+                  <td className="py-3 px-space-md text-right">
+                    <button onClick={() => alert('Launching UPI VPA Remediator')} className="px-2 py-0.5 bg-primary text-on-primary rounded font-label-sm font-bold">Fix VPA</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-space-md font-bold text-on-surface">Sunita Marwada</td>
+                  <td className="py-3 px-space-md">Marwada Leather SHG</td>
+                  <td className="py-3 px-space-md font-mono text-[11px]">sunita****@sbi</td>
+                  <td className="py-3 px-space-md text-right font-bold">₹6,200</td>
+                  <td className="py-3 px-space-md"><span className="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-bold text-[10px]">Ready</span></td>
+                  <td className="py-3 px-space-md text-right">
+                    <button onClick={() => handleHold("Sunita Marwada")} className="p-1 hover:bg-surface-container text-on-surface-variant"><span className="material-symbols-outlined text-[16px]">pause_circle</span></button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          {/* Hold Drawer */}
+          {holdDrawerOpen && (
+            <div className="fixed inset-0 bg-black/40 z-50 flex justify-end">
+              <div className="w-[400px] bg-surface-container-lowest p-space-lg shadow-2xl h-full flex flex-col justify-between">
+                <div>
+                  <h3 className="font-headline-sm font-bold text-on-surface">Place {holdPayee} on Hold</h3>
+                  <p className="font-body-sm text-on-surface-variant mt-1">This will isolate this single artisan while keeping the rest of batch in flight.</p>
+                  <textarea rows="3" placeholder="Audit note..." className="w-full p-2 bg-surface-container-low rounded mt-3 text-body-sm"></textarea>
+                </div>
+                <div className="flex gap-2">
+                  <button onClick={() => setHoldDrawerOpen(false)} className="flex-1 py-2 bg-surface-container rounded font-label-md">Cancel</button>
+                  <button onClick={() => { alert('Payee placed on Hold.'); setHoldDrawerOpen(false); }} className="flex-1 py-2 bg-secondary text-on-secondary rounded font-label-md font-bold">Confirm Hold</button>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 7: Refunds & Clawbacks
+    // ==========================================
+    function ScreenRefunds() {
+      return (
+        <div className="w-full px-space-margin py-space-md flex flex-col gap-space-lg">
+          <div className="flex justify-between items-center">
+            <div>
+              <h1 className="font-headline-lg font-bold text-on-surface">Disbursement Reversals & Settled Claims</h1>
+              <p className="font-body-sm text-on-surface-variant">Dual-Control Protocol Active for refunds exceeding ₹5,000 threshold</p>
+            </div>
+            <button onClick={() => alert('Initiating manual refund staging wizard')} className="px-space-md py-2 bg-primary text-on-primary rounded-lg font-label-md font-bold shadow-md">
+              + Create Manual / Partial Refund
+            </button>
+          </div>
+
+          <div className="grid grid-cols-4 gap-space-md">
+            <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+              <span className="font-label-sm text-on-surface-variant uppercase">Pending Refunds</span>
+              <div className="font-display text-display font-bold mt-1">14</div>
+              <span className="font-tabular-nums text-primary font-bold">₹28,450.00 total</span>
+            </div>
+            <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+              <span className="font-label-sm text-on-surface-variant uppercase">Over-Threshold (&gt;5k)</span>
+              <div className="font-display text-display font-bold text-secondary mt-1">3</div>
+              <span className="font-label-sm text-secondary font-bold">2nd Sign Needed</span>
+            </div>
+            <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+              <span className="font-label-sm text-on-surface-variant uppercase">PSP Callback Failed</span>
+              <div className="font-display text-display font-bold text-error mt-1">2</div>
+              <span className="font-label-sm text-error font-bold">NPCI U19 Error</span>
+            </div>
+            <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+              <span className="font-label-sm text-on-surface-variant uppercase">Processed Today</span>
+              <div className="font-display text-display font-bold text-tertiary mt-1">22</div>
+              <span className="font-label-sm text-tertiary font-bold">₹34,150.00 Settled</span>
+            </div>
+          </div>
+
+          <div className="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+            <table className="w-full text-left font-body-sm">
+              <thead className="bg-surface-container text-on-surface-variant font-label-sm uppercase">
+                <tr>
+                  <th className="py-2.5 px-space-md">Refund ID</th>
+                  <th className="py-2.5 px-space-md">Buyer</th>
+                  <th className="py-2.5 px-space-md">Artisan / SHG</th>
+                  <th className="py-2.5 px-space-md text-right">Value</th>
+                  <th className="py-2.5 px-space-md">Approval State</th>
+                  <th className="py-2.5 px-space-md text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-surface-container">
+                <tr className="bg-secondary-fixed/15">
+                  <td className="py-3 px-space-md font-bold text-primary">#RF-904</td>
+                  <td className="py-3 px-space-md">Anita G.</td>
+                  <td className="py-3 px-space-md">Sunita Patel (Mundra 04)</td>
+                  <td className="py-3 px-space-md text-right font-bold text-secondary font-tabular-nums">₹7,450.00</td>
+                  <td className="py-3 px-space-md"><span className="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-bold text-[10px]">Pending 2nd Sign</span></td>
+                  <td className="py-3 px-space-md text-right">
+                    <button onClick={() => alert('Second Approval Signoff granted for #RF-904')} className="px-2 py-1 bg-primary text-on-primary rounded font-label-sm font-bold">Approve</button>
+                  </td>
+                </tr>
+                <tr className="bg-error-container/20">
+                  <td className="py-3 px-space-md font-bold text-on-surface">#RF-901</td>
+                  <td className="py-3 px-space-md">Rahul V.</td>
+                  <td className="py-3 px-space-md">Rukmini Artisan Coop</td>
+                  <td className="py-3 px-space-md text-right font-bold text-error font-tabular-nums">₹1,850.00</td>
+                  <td className="py-3 px-space-md"><span className="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-bold text-[10px]">PSP Failed</span></td>
+                  <td className="py-3 px-space-md text-right">
+                    <button onClick={() => alert('Retrying PSP callback queue...')} className="px-2 py-1 bg-surface-container-high rounded font-label-sm font-bold">Retry Gateway</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 8: PSP Settlement & Reconciliation
+    // ==========================================
+    function ScreenReconciliation() {
+      return (
+        <div className="w-full px-space-margin py-space-md flex flex-col gap-space-lg">
+          <div className="flex justify-between items-center">
+            <div>
+              <h1 className="font-headline-lg font-bold text-on-surface">PSP Settlement vs Internal Ledger Reconciliation</h1>
+              <p className="font-body-sm text-on-surface-variant">Daily EOD cycle audit matching NPCI gateway webhooks with Kutch Gramin escrow allocations</p>
+            </div>
+            <button onClick={() => alert('Freezing and ratifying day reconciliation run!')} className="px-space-md py-2 bg-primary text-on-primary rounded-lg font-label-md font-bold shadow-md">
+              Approve & Freeze Day Run
+            </button>
+          </div>
+
+          <div className="grid grid-cols-4 gap-space-md">
+            <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+              <span className="font-label-sm text-on-surface-variant uppercase">Total Processed</span>
+              <div className="font-display text-display font-bold mt-1">₹4,82,650</div>
+              <span className="font-label-sm text-on-surface-variant">248 transactions</span>
+            </div>
+            <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+              <span className="font-label-sm text-on-surface-variant uppercase">Reconciled / Matched</span>
+              <div className="font-display text-display font-bold text-tertiary mt-1">₹4,64,300</div>
+              <span className="font-label-sm text-tertiary font-bold">96.2% Match Rate</span>
+            </div>
+            <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+              <span className="font-label-sm text-on-surface-variant uppercase">MDR Fee Variance</span>
+              <div className="font-display text-display font-bold text-secondary mt-1">₹12,850</div>
+              <span className="font-label-sm text-secondary font-bold">8 discrepancies</span>
+            </div>
+            <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+              <span className="font-label-sm text-on-surface-variant uppercase">Chargeback Alert</span>
+              <div className="font-display text-display font-bold text-error mt-1">₹1,850</div>
+              <span className="font-label-sm text-error font-bold">Safe-Harbor Protected</span>
+            </div>
+          </div>
+
+          <div className="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+            <span className="font-headline-sm font-bold text-on-surface block mb-2">Discrepancy Triage Matrix</span>
+            <div className="p-3 bg-surface-container-low rounded-lg font-mono text-body-sm flex justify-between items-center">
+              <div>
+                <strong>#TXN-88219 (Order #ORD-9102)</strong>: Expected net: ₹2,107.00 | Settled: ₹2,100.00
+                <span className="block text-error text-[11px]">-₹50.00 MDR IGST Surcharge Variance</span>
+              </div>
+              <button onClick={() => alert('Applied automated -₹7.00 adjustment to central MDR buffer')} className="px-3 py-1 bg-primary text-on-primary rounded font-label-sm font-bold">
+                Apply Ledger Adjustment
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 9: Transactions Stream
+    // ==========================================
+    function ScreenTransactions() {
+      return (
+        <div className="w-full px-space-margin py-space-md flex flex-col gap-space-lg">
+          <div className="flex justify-between items-center">
+            <div>
+              <h1 className="font-display text-display text-primary font-bold">Payment Transactions Ledger & Telemetry</h1>
+              <p className="font-body-sm text-on-surface-variant">Live settlement stream, NPCI UPI gateway health, Razorpay webhook telemetry</p>
+            </div>
+            <button onClick={() => alert('Polled NPCI clearing queues for all 6 pending transactions!')} className="px-space-md py-2 bg-secondary text-on-secondary rounded-lg font-label-md font-bold shadow-sm">
+              Probe All 6 Pending
+            </button>
+          </div>
+
+          <div className="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+            <table className="w-full text-left font-body-sm">
+              <thead className="bg-surface-container text-on-surface-variant font-label-sm uppercase">
+                <tr>
+                  <th className="py-2.5 px-space-md">Txn Ref</th>
+                  <th className="py-2.5 px-space-md">Order ID</th>
+                  <th className="py-2.5 px-space-md">Buyer</th>
+                  <th className="py-2.5 px-space-md text-right">Amount</th>
+                  <th className="py-2.5 px-space-md">Status</th>
+                  <th className="py-2.5 px-space-md text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-surface-container">
+                <tr className="bg-secondary-fixed/15">
+                  <td className="py-3 px-space-md font-bold text-primary font-mono">#TXN-88219-UPI</td>
+                  <td className="py-3 px-space-md">#ORD-9102-A</td>
+                  <td className="py-3 px-space-md">Anita G.</td>
+                  <td className="py-3 px-space-md text-right font-bold">₹2,150.00</td>
+                  <td className="py-3 px-space-md"><span className="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-bold text-[10px]">Debited-Pending</span></td>
+                  <td className="py-3 px-space-md text-right">
+                    <button onClick={() => alert('Probed UPI RRN #429910283912 - Status Confirmed Cleared!')} className="px-2 py-1 bg-secondary text-on-secondary rounded font-label-sm font-bold">Probe PSP</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td className="py-3 px-space-md font-bold text-on-surface font-mono">#TXN-88218-UPI</td>
+                  <td className="py-3 px-space-md">#ORD-9088-W</td>
+                  <td className="py-3 px-space-md">Meera S.</td>
+                  <td className="py-3 px-space-md text-right font-bold text-tertiary">₹6,200.00</td>
+                  <td className="py-3 px-space-md"><span className="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-bold text-[10px]">Settled at NPCI</span></td>
+                  <td className="py-3 px-space-md text-right"><span className="text-on-surface-variant font-label-sm">Escrow Vaulted</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 10: Dispatch Rule Settings
+    // ==========================================
+    function ScreenDispatchRules() {
+      const [batchSize, setBatchSize] = useState(3);
+      const [proximityWeight, setProximityWeight] = useState(35);
+
+      return (
+        <div className="w-full px-space-margin py-space-md flex flex-col gap-space-lg">
+          <div className="flex justify-between items-center">
+            <div>
+              <h1 className="font-headline-lg font-bold text-on-surface">Algorithmic Dispatch Rules & Geofence Routing</h1>
+              <p className="font-body-sm text-on-surface-variant">Configure automated runner matching, expansion ladders, and surge compensation formulas</p>
+            </div>
+            <button onClick={() => alert('Changes saved to Dispatch Engine v4.9 draft!')} className="px-space-md py-2 bg-primary text-on-primary rounded-lg font-label-md font-bold shadow-md">
+              Save & Publish Changes
+            </button>
+          </div>
+
+          <div className="grid grid-cols-2 gap-space-lg">
+            {/* Batch & Timeouts */}
+            <div className="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+              <span className="font-headline-sm font-bold text-on-surface">Batching & Acceptance Timeouts</span>
+              <div className="flex items-center justify-between p-3 bg-surface-container-low rounded-lg">
+                <span>Max Concurrent Packages per Runner Satchel:</span>
+                <div className="flex items-center gap-2">
+                  <button onClick={() => setBatchSize(Math.max(1, batchSize - 1))} className="w-7 h-7 bg-surface rounded font-bold">-</button>
+                  <span className="font-display font-bold text-primary">{batchSize}</span>
+                  <button onClick={() => setBatchSize(batchSize + 1)} className="w-7 h-7 bg-surface rounded font-bold">+</button>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2 mt-2">
+                <span className="font-label-md font-bold">Stepwise Geofence Ripple:</span>
+                <div className="p-2 rounded bg-surface-container-low text-body-sm flex justify-between">
+                  <span>Step 1: Hyperlocal Village Mesh</span>
+                  <strong>3 km • 3 min wait</strong>
+                </div>
+                <div className="p-2 rounded bg-surface-container-low text-body-sm flex justify-between">
+                  <span>Step 2: Adjacent Panchayat Spillover</span>
+                  <strong>8 km • 5 min wait</strong>
+                </div>
+                <div className="p-2 rounded bg-surface-container-low text-body-sm flex justify-between">
+                  <span>Step 3: Cluster Perimeter Limit</span>
+                  <strong>15 km • 8 min wait</strong>
+                </div>
+              </div>
+            </div>
+
+            {/* Weights */}
+            <div className="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+              <span className="font-headline-sm font-bold text-on-surface">Runner Multi-Factor Ranking Weights</span>
+              <div>
+                <div className="flex justify-between font-label-md">
+                  <span>Proximity to Workshop:</span>
+                  <strong>{proximityWeight}%</strong>
+                </div>
+                <input
+                  type="range"
+                  min="10"
+                  max="70"
+                  value={proximityWeight}
+                  onChange={(e) => setProximityWeight(e.target.value)}
+                  className="w-full accent-primary mt-1"
+                />
+              </div>
+              <div className="p-space-md bg-secondary-fixed/20 rounded-lg text-body-sm">
+                <strong>Fairness Rotation Active:</strong> Guarantees equal distribution of order earnings across all enrolled village runners.
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 11: Dispatch Request Board (Kanban)
+    // ==========================================
+    function ScreenDispatchBoard() {
+      return (
+        <div className="w-full px-space-margin py-space-md flex flex-col gap-space-lg">
+          <div className="flex justify-between items-center">
+            <div>
+              <h1 className="font-headline-lg font-bold text-on-surface">Dispatch Request Board</h1>
+              <p className="font-body-sm text-on-surface-variant">Real-time consignment routing, runner acceptance telemetry, and cluster pickup SLA enforcement</p>
+            </div>
+            <button onClick={() => alert('Emergency dispatch broadcast opened')} className="px-space-md py-2 bg-primary text-on-primary rounded-lg font-label-md font-bold shadow-md">
+              + Create Emergency Dispatch
+            </button>
+          </div>
+
+          <div className="grid grid-cols-4 gap-space-md">
+            <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+              <span className="font-label-sm text-on-surface-variant uppercase">Total In-Flight</span>
+              <div className="font-display text-display font-bold mt-1">42</div>
+            </div>
+            <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+              <span className="font-label-sm text-on-surface-variant uppercase">Runners Online</span>
+              <div className="font-display text-display font-bold text-tertiary mt-1">18 / 24</div>
+            </div>
+            <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+              <span className="font-label-sm text-on-surface-variant uppercase">Turnaround SLA</span>
+              <div className="font-display text-display font-bold text-secondary mt-1">18 min</div>
+            </div>
+            <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+              <span className="font-label-sm text-on-surface-variant uppercase">Critical Breaches</span>
+              <div className="font-display text-display font-bold text-error mt-1">03</div>
+            </div>
+          </div>
+
+          {/* Kanban Columns */}
+          <div className="grid grid-cols-4 gap-space-md">
+            <div className="bg-surface-container-low p-space-sm rounded-xl flex flex-col gap-2">
+              <span className="font-label-md font-bold text-on-surface">Searching (4)</span>
+              <div className="bg-surface-container-lowest p-3 rounded-lg shadow-sm">
+                <span className="font-bold text-primary font-mono text-label-sm">#DSP-4011</span>
+                <div className="text-body-sm mt-1">Mundra Craft Cell #04 • Wall Hanging</div>
+                <span className="text-[11px] text-secondary font-bold">1m 24s left</span>
+              </div>
+            </div>
+
+            <div className="bg-surface-container-low p-space-sm rounded-xl flex flex-col gap-2">
+              <span className="font-label-md font-bold text-secondary">Offered (6)</span>
+              <div className="bg-surface-container-lowest p-3 rounded-lg shadow-sm">
+                <span className="font-bold text-primary font-mono text-label-sm">#DSP-3998</span>
+                <div className="text-body-sm mt-1">Offered to Jignesh Vankar</div>
+                <span className="text-[11px] text-secondary font-bold">42s to accept</span>
+              </div>
+            </div>
+
+            <div className="bg-surface-container-low p-space-sm rounded-xl flex flex-col gap-2">
+              <span className="font-label-md font-bold text-tertiary">Accepted (14)</span>
+              <div className="bg-surface-container-lowest p-3 rounded-lg shadow-sm">
+                <span className="font-bold text-primary font-mono text-label-sm">#DSP-3982</span>
+                <div className="text-body-sm mt-1">Geeta Chawda (EV) en route</div>
+                <span className="text-[11px] text-tertiary font-bold">ETA 6 min</span>
+              </div>
+            </div>
+
+            <div className="bg-surface-container-low p-space-sm rounded-xl flex flex-col gap-2">
+              <span className="font-label-md font-bold text-error">Escalated (3)</span>
+              <div className="bg-surface-container-lowest p-3 rounded-lg shadow-sm border border-error">
+                <span className="font-bold text-error font-mono text-label-sm">#DSP-3940</span>
+                <div className="text-body-sm mt-1">Flooded link on NH48</div>
+                <button onClick={() => alert('Overriding assignment for #DSP-3940')} className="w-full mt-2 py-1 bg-primary text-on-primary rounded text-label-sm font-bold">Override Runner</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // SCREEN 12: Place Order on Behalf
+    // ==========================================
+    function ScreenPlaceOrder() {
+      return (
+        <div className="w-full px-space-margin py-space-md flex flex-col gap-space-lg">
+          <div className="bg-secondary-fixed text-on-secondary-fixed p-space-md rounded-xl">
+            <span className="font-label-sm uppercase font-bold tracking-wider">Protocol SEC-ORD-51</span>
+            <h2 className="font-headline-sm font-bold mt-0.5">Assisted Patron Commerce Guard Active</h2>
+            <p className="font-body-sm mt-1">Generating immutable transaction on behalf of patron Anita Ganguly. DPDP affirmative consent verified.</p>
+          </div>
+
+          <div className="grid grid-cols-12 gap-space-lg">
+            {/* Order Details */}
+            <div className="col-span-7 bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+              <h2 className="font-headline-md font-bold text-on-surface">Order Specifications</h2>
+              <div className="flex gap-space-md p-3 bg-surface-container-low rounded-lg">
+                <img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWf0SYAekfwGey1Mik4-ZKzp1jQpegLmMHD5fL0BDejbvpSc6aweWcC8eAJRWhZawf_VkexYiufbS9J3XmWcy0HPRmLXiWbiy8i4WHkPIxLJIDlVlUPaKkAG1WA2Giy7nw2ztv0FezYqqQhEtyFh2eUJPMrwjVJrIabVQytNdNEoEFdTgkYoBj-DoKyA0HbeFh3yaNwWxsC41DwEdvtYO7sSlHbrHNa33fqGxVAfZZyHpiWdUjJUOL"
+                  alt="Peacock mirror"
+                  className="w-24 h-24 object-cover rounded-lg"
+                />
+                <div>
+                  <h3 className="font-headline-sm font-bold text-on-surface">16-inch Peacock Shishadar Mirror Tapestry</h3>
+                  <span className="text-body-sm text-on-surface-variant block">Master: Sunita Devji Patel (Mundra Craft Cell)</span>
+                  <span className="font-headline-md font-bold text-primary mt-1 block">₹1,850.00</span>
+                </div>
+              </div>
+              <div className="p-3 bg-surface-container rounded-lg font-body-sm">
+                <strong>Delivery Address:</strong> 402, 7th Cross, Indiranagar, Bengaluru - 560038
+              </div>
+            </div>
+
+            {/* UPI QR Payment Terminal */}
+            <div className="col-span-5 bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col items-center text-center gap-space-md">
+              <span className="font-headline-sm font-bold text-on-surface">Dynamic UPI Payment Link</span>
+              <svg className="w-48 h-48 text-on-surface" viewBox="0 0 200 200">
+                <rect fill="currentColor" height="50" width="50" x="15" y="15"></rect>
+                <rect fill="#ffffff" height="30" width="30" x="25" y="25"></rect>
+                <rect fill="currentColor" height="15" width="15" x="32" y="32"></rect>
+                <rect fill="currentColor" height="50" width="50" x="135" y="15"></rect>
+                <rect fill="#ffffff" height="30" width="30" x="145" y="25"></rect>
+                <rect fill="currentColor" height="15" width="15" x="152" y="32"></rect>
+                <rect fill="currentColor" height="50" width="50" x="15" y="135"></rect>
+                <rect fill="#ffffff" height="30" width="30" x="25" y="145"></rect>
+                <rect fill="currentColor" height="15" width="15" x="32" y="152"></rect>
+                <circle cx="100" cy="100" fill="#710d52" r="16"></circle>
+              </svg>
+              <div className="font-display font-bold text-primary">Total: ₹2,200.00</div>
+              <button onClick={() => alert('Payment link transmitted to Anita Ganguly via WhatsApp & SMS!')} className="w-full py-2 bg-primary text-on-primary rounded-lg font-label-md font-bold shadow-sm">
+                Transmit Payment Link to Patron
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // ==========================================
+    // ROOT APP ROUTING
+    // ==========================================
+    function App() {
+      return (
+        <MemoryRouter initialEntries={[(() => { try { const r = new URLSearchParams(window.location.search).get("route"); return r && r.startsWith("/") ? r : "/"; } catch (e) { return "/"; } })()]}>
+          <NavigationLayout>
+            <Routes>
+              <Route path="/" element={<ScreenCareOperations />} />
+              <Route path="/cash-ledger" element={<ScreenCashLedger />} />
+              <Route path="/maker-checker" element={<ScreenMakerChecker />} />
+              <Route path="/taxes-billing" element={<ScreenFeesAndTaxes />} />
+              <Route path="/arbitration" element={<ScreenArbitration />} />
+              <Route path="/payout-runs" element={<ScreenPayoutRuns />} />
+              <Route path="/refunds" element={<ScreenRefunds />} />
+              <Route path="/reconciliation" element={<ScreenReconciliation />} />
+              <Route path="/transactions" element={<ScreenTransactions />} />
+              <Route path="/dispatch-rules" element={<ScreenDispatchRules />} />
+              <Route path="/dispatch-board" element={<ScreenDispatchBoard />} />
+              <Route path="/place-order" element={<ScreenPlaceOrder />} />
+            </Routes>
+          </NavigationLayout>
+        </MemoryRouter>
+      );
+    }
+
+    const root = createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
