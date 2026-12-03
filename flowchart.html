@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PRD Flowcharts · Interactive board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.1/dist/svg-pan-zoom.min.js"></script>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+    window.__mermaid = mermaid;
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "neutral",
+      securityLevel: "loose",
+      flowchart: { htmlLabels: true, curve: "basis", useMaxWidth: false },
+      themeVariables: {
+        fontFamily: '"Source Sans 3", system-ui, sans-serif',
+        fontSize: "14px",
+      },
+    });
+    window.dispatchEvent(new Event("mermaid-ready"));
+  </script>
+  <style>
+    :root {
+      --ink: #2b2230;
+      --muted: #5c5263;
+      --accent: #710d52;
+      --accent-soft: #ffd8ea;
+      --panel: #fffcf8;
+      --line: rgba(43, 34, 48, 0.12);
+      --side-w: 280px;
+      --detail-w: 300px;
+      --canvas: #f3ebe3;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--canvas);
+      display: grid;
+      grid-template-columns: var(--side-w) 1fr var(--detail-w);
+      height: 100vh;
+      overflow: hidden;
+    }
+    aside.nav, aside.detail {
+      background: var(--panel);
+      border-color: var(--line);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      z-index: 3;
+    }
+    aside.nav { border-right: 1px solid var(--line); }
+    aside.detail { border-left: 1px solid var(--line); }
+    .brand, .detail-head, .search {
+      padding: 0.95rem 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand h1, .detail-head h2, .board-bar h2 {
+      margin: 0;
+      font-family: Fraunces, Georgia, serif;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+    .brand h1 { font-size: 1.25rem; }
+    .brand p, .detail-head p, .board-bar .path {
+      margin: 0.3rem 0 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+    .search input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 0.55rem;
+      padding: 0.45rem 0.65rem;
+      font: inherit;
+      background: #fff;
+    }
+    .search input:focus {
+      outline: 2px solid var(--accent-soft);
+      border-color: var(--accent);
+    }
+    #menu {
+      overflow: auto;
+      padding: 0.55rem;
+      flex: 1;
+    }
+    .group { margin-bottom: 0.75rem; }
+    .group-title {
+      margin: 0.3rem 0.4rem;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .nav-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.42rem 0.6rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      line-height: 1.3;
+    }
+    .nav-btn:hover { background: rgba(113, 13, 82, 0.06); }
+    .nav-btn.active { background: var(--accent-soft); color: var(--accent); }
+    .nav-btn[hidden] { display: none; }
+
+    .board {
+      min-width: 0;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      height: 100vh;
+    }
+    .board-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: rgba(255, 252, 248, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+    .board-bar h2 { font-size: 1.1rem; color: var(--ink); }
+    .board-bar a {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .zoom-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 1rem;
+      border-bottom: 1px solid var(--line);
+      background: #fff8f2;
+      flex-wrap: wrap;
+    }
+    .zoom-bar button {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.35rem 0.65rem;
+      border-radius: 0.45rem;
+      cursor: pointer;
+    }
+    .zoom-bar button:hover { border-color: var(--accent); color: var(--accent); }
+    .zoom-bar .hint {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+    #zoomPct {
+      min-width: 3.2rem;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--accent);
+    }
+
+    #view {
+      position: relative;
+      min-height: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 1px 1px, rgba(43, 34, 48, 0.08) 1px, transparent 0) 0 0 / 22px 22px,
+        var(--canvas);
+    }
+    .loading, .empty, .error, .note {
+      margin: 1.25rem;
+      max-width: 40rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .error { color: #8a1f1f; }
+    .note {
+      padding: 0.75rem 0.9rem;
+      border-radius: 0.65rem;
+      background: rgba(113, 13, 82, 0.06);
+      border: 1px solid var(--line);
+      font-size: 0.88rem;
+    }
+    .prose-drawer {
+      display: none; /* hidden by default — canvas stays clean like Lucid */
+      position: absolute;
+      left: 0.75rem;
+      top: 0.75rem;
+      z-index: 4;
+      max-width: min(360px, 90%);
+      max-height: 40%;
+      overflow: auto;
+      background: rgba(255, 252, 248, 0.95);
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+      padding: 0.75rem 0.85rem;
+      box-shadow: 0 8px 24px rgba(43, 34, 48, 0.08);
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+    .prose-drawer.open { display: block; }
+    .prose-drawer h1, .prose-drawer h2, .prose-drawer h3 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1rem;
+      margin: 0 0 0.4rem;
+    }
+    .prose-drawer p, .prose-drawer ul { margin: 0 0 0.5rem; }
+    .prose-drawer table { font-size: 0.78rem; border-collapse: collapse; width: 100%; }
+    .prose-drawer th, .prose-drawer td {
+      border: 1px solid var(--line);
+      padding: 0.25rem 0.35rem;
+      text-align: left;
+    }
+    .chart-tabs {
+      position: absolute;
+      left: 50%;
+      bottom: 0.85rem;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: flex;
+      gap: 0.35rem;
+      padding: 0.35rem;
+      background: rgba(255, 252, 248, 0.95);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+    }
+    .chart-tabs button {
+      border: 0;
+      background: transparent;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .chart-tabs button.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .canvas-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .canvas-stage.hidden { display: none; }
+    .canvas-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+    .canvas-stage.dragging svg { cursor: grabbing; }
+    .canvas-stage svg .node, .canvas-stage svg .nodeLabel, .canvas-stage svg .cluster {
+      cursor: pointer;
+    }
+    .canvas-stage svg .node.hover-node > rect,
+    .canvas-stage svg .node.hover-node > polygon,
+    .canvas-stage svg .node.hover-node > circle,
+    .canvas-stage svg .node.hover-node > path {
+      stroke: var(--accent) !important;
+      stroke-width: 2.5px !important;
+      filter: drop-shadow(0 0 4px rgba(113, 13, 82, 0.35));
+    }
+    .canvas-stage svg .node.selected-node > rect,
+    .canvas-stage svg .node.selected-node > polygon,
+    .canvas-stage svg .node.selected-node > circle,
+    .canvas-stage svg .node.selected-node > path {
+      stroke: var(--accent) !important;
+      stroke-width: 3px !important;
+      fill: #ffe6f3 !important;
+    }
+
+    #tooltip {
+      position: fixed;
+      z-index: 20;
+      display: none;
+      max-width: 280px;
+      padding: 0.65rem 0.8rem;
+      border-radius: 0.65rem;
+      background: #2b2230;
+      color: #fff;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      pointer-events: none;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    }
+    #tooltip strong { display: block; margin-bottom: 0.2rem; font-size: 0.9rem; }
+    #tooltip .meta { opacity: 0.8; font-size: 0.75rem; }
+
+    .detail-body {
+      overflow: auto;
+      padding: 1rem;
+      flex: 1;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .detail-body .kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.35rem;
+    }
+    .detail-body h3 {
+      margin: 0 0 0.5rem;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.15rem;
+    }
+    .detail-body dl {
+      margin: 0;
+      display: grid;
+      gap: 0.65rem;
+    }
+    .detail-body dt {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .detail-body dd { margin: 0.15rem 0 0; }
+    .chip {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .muted { color: var(--muted); }
+
+    body.details-collapsed {
+      grid-template-columns: var(--side-w) 1fr 0;
+    }
+    body.details-collapsed aside.detail { display: none; }
+
+    @media (max-width: 980px) {
+      body {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr auto;
+        height: auto;
+        min-height: 100vh;
+        overflow: auto;
+      }
+      aside.nav, aside.detail { max-height: 34vh; }
+      .board { height: 62vh; }
+      .zoom-bar .hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="nav">
+    <div class="brand">
+      <h1>Flowcharts</h1>
+      <p>Interactive board · pan, zoom, hover</p>
+    </div>
+    <div class="search">
+      <input id="filter" type="search" placeholder="Filter charts…" autocomplete="off" />
+    </div>
+    <nav id="menu" aria-label="Flowchart list"></nav>
+  </aside>
+
+  <section class="board">
+    <div class="board-bar">
+      <div>
+        <h2 id="title">Select a chart</h2>
+        <p class="path" id="path"></p>
+      </div>
+      <div style="display:flex;gap:0.75rem;align-items:center;">
+        <button type="button" id="toggleNotes" class="nav-btn" style="width:auto;border:1px solid var(--line);background:#fff;">Notes</button>
+        <button type="button" id="toggleDetails" class="nav-btn" style="width:auto;border:1px solid var(--line);background:#fff;">Details</button>
+        <a href="./index.html">Hub</a>
+      </div>
+    </div>
+    <div class="zoom-bar" id="zoomBar" hidden>
+      <button type="button" id="zoomIn" title="Zoom in">＋</button>
+      <button type="button" id="zoomOut" title="Zoom out">－</button>
+      <span id="zoomPct">100%</span>
+      <button type="button" id="zoomFit" title="Fit to screen">Fit</button>
+      <button type="button" id="zoomReset" title="Reset to 100%">100%</button>
+      <button type="button" id="zoomCenter" title="Center">Center</button>
+      <span class="hint">Scroll to zoom · drag to pan · hover node for tip · click for details</span>
+    </div>
+    <div id="view">
+      <p class="empty">Pick a chart from the side menu.</p>
+      <p class="note">Serve over HTTP: <code>python3 -m http.server 8765</code> then open <code>/flowchart.html</code>.</p>
+    </div>
+  </section>
+
+  <aside class="detail">
+    <div class="detail-head">
+      <h2>Node details</h2>
+      <p>Hover or click a shape on the board</p>
+    </div>
+    <div class="detail-body" id="detailBody">
+      <p class="muted">No node selected yet. Hover a box, diamond, or stadium on the flowchart.</p>
+    </div>
+  </aside>
+
+  <div id="tooltip" role="tooltip"></div>
+
+  <script>
+    const CATALOG = [
+      {
+        group: "Master · single linked chart",
+        items: [
+          { path: "flowcharts/MASTER-end-to-end.md", label: "MASTER · End-to-end (all categories linked)" },
+        ],
+      },
+      {
+        group: "Start here",
+        items: [
+          { path: "flowcharts/README.md", label: "README · index" },
+          { path: "flowcharts/LEGEND.md", label: "Legend" },
+          { path: "flowcharts/TRACEABILITY.md", label: "Traceability" },
+          { path: "flowcharts/L0-platform-map.md", label: "L0 · Platform map §23.1" },
+        ],
+      },
+      {
+        group: "L1 · Shared engines",
+        items: [
+          { path: "flowcharts/L1-order-states/order-lifecycle-core.md", label: "Order lifecycle" },
+          { path: "flowcharts/L1-order-states/order-by-model-overlays.md", label: "Order model overlays" },
+          { path: "flowcharts/L1-payment/payment-states.md", label: "Payment states" },
+          { path: "flowcharts/L1-payment/payment-process.md", label: "Payment process" },
+          { path: "flowcharts/L1-registration.md", label: "Registration §18" },
+          { path: "flowcharts/L1-quotation.md", label: "Quotation §19" },
+          { path: "flowcharts/L1-booking.md", label: "Booking §23.6" },
+          { path: "flowcharts/L1-chat.md", label: "Chat §23.7" },
+          { path: "flowcharts/L1-delivery.md", label: "Delivery §23.8" },
+          { path: "flowcharts/L1-cart-checkout.md", label: "Cart & checkout" },
+        ],
+      },
+      {
+        group: "L2 · Categories",
+        items: [
+          { path: "flowcharts/L2-categories/01-stitching-happy.md", label: "01 Stitching · happy" },
+          { path: "flowcharts/L2-categories/01-stitching-exceptions.md", label: "01 Stitching · exceptions" },
+          { path: "flowcharts/L2-categories/02-madh-happy.md", label: "02 Madh · happy" },
+          { path: "flowcharts/L2-categories/02-madh-exceptions.md", label: "02 Madh · exceptions" },
+          { path: "flowcharts/L2-categories/03-parlour-happy.md", label: "03 Parlour · happy" },
+          { path: "flowcharts/L2-categories/03-parlour-exceptions.md", label: "03 Parlour · exceptions" },
+          { path: "flowcharts/L2-categories/04-mehndi-happy.md", label: "04 Mehndi · happy" },
+          { path: "flowcharts/L2-categories/04-mehndi-exceptions.md", label: "04 Mehndi · exceptions" },
+          { path: "flowcharts/L2-categories/05-moti-happy.md", label: "05 Moti · happy" },
+          { path: "flowcharts/L2-categories/05-moti-exceptions.md", label: "05 Moti · exceptions" },
+          { path: "flowcharts/L2-categories/06-jute-happy.md", label: "06 Jute · happy" },
+          { path: "flowcharts/L2-categories/06-jute-exceptions.md", label: "06 Jute · exceptions" },
+          { path: "flowcharts/L2-categories/07-painting-happy.md", label: "07 Painting · happy" },
+          { path: "flowcharts/L2-categories/07-painting-exceptions.md", label: "07 Painting · exceptions" },
+        ],
+      },
+      {
+        group: "L3 · Navigation",
+        items: [
+          { path: "flowcharts/L3-navigation/buyer.md", label: "Buyer screens §15" },
+          { path: "flowcharts/L3-navigation/seller.md", label: "Seller screens §16" },
+          { path: "flowcharts/L3-navigation/admin.md", label: "Admin portal §17" },
+          { path: "flowcharts/L3-navigation/delivery-personnel.md", label: "Delivery personnel" },
+        ],
+      },
+      {
+        group: "L3 · Exceptions §22",
+        items: [
+          { path: "flowcharts/L3-exceptions/auth.md", label: "Authentication" },
+          { path: "flowcharts/L3-exceptions/vendor.md", label: "Vendor registration" },
+          { path: "flowcharts/L3-exceptions/catalog.md", label: "Catalog / products" },
+          { path: "flowcharts/L3-exceptions/customization.md", label: "Customization / quote" },
+          { path: "flowcharts/L3-exceptions/booking.md", label: "Booking" },
+          { path: "flowcharts/L3-exceptions/payment.md", label: "Payment" },
+          { path: "flowcharts/L3-exceptions/orders.md", label: "Orders" },
+          { path: "flowcharts/L3-exceptions/chat.md", label: "Chat" },
+        ],
+      },
+      {
+        group: "Working indexes",
+        items: [
+          { path: "flowcharts/working/GAPS.md", label: "GAPS" },
+          { path: "flowcharts/working/RULES-GATES.md", label: "§21 Rules / gates" },
+          { path: "flowcharts/working/NOTIFICATION-MATRIX.md", label: "§20 Notifications" },
+          { path: "flowcharts/working/REQ-INDEX.md", label: "REQ index" },
+          { path: "flowcharts/working/DECISION-INDEX.md", label: "Decision index" },
+        ],
+      },
+    ];
+
+    const NODE_HELP = {
+      "partial category approval": "Admin may approve only some of the seven service categories (§16.2, §18.2).",
+      "eligible seller for category": "Buyer cannot place a request unless at least one eligible provider exists for that category (§1.1).",
+      "payment allowed": "Customization and quotation flows block payment until seller/buyer approvals (§21.8–21.9).",
+      "online or upi": "Online gateway or seller UPI QR with screenshot verification (§12).",
+      "delivery or self-pickup": "Fulfillment choice across categories where applicable (§11.1).",
+      "create order chat": "Chat is created automatically for order/custom/bulk/quote requests (§14.1).",
+      "seller accept custom": "Custom stitching must not proceed to payment if rejected (§4.4).",
+      "buyer accept quote": "Quotation-based categories require buyer acceptance before payment (§19, §21.9).",
+      "services fit / slot free": "Parlour revalidates slot at confirm and blocks invalid multi-service bookings (§6.3, §6.6).",
+    };
+
+    const menu = document.getElementById("menu");
+    const view = document.getElementById("view");
+    const titleEl = document.getElementById("title");
+    const pathEl = document.getElementById("path");
+    const filterEl = document.getElementById("filter");
+    const detailBody = document.getElementById("detailBody");
+    const tooltip = document.getElementById("tooltip");
+    const zoomBar = document.getElementById("zoomBar");
+    const zoomPct = document.getElementById("zoomPct");
+
+    let activeBtn = null;
+    let panZoom = null;
+    let selectedNode = null;
+    let stages = [];
+    let activeStage = 0;
+
+    function waitForMermaid() {
+      if (window.__mermaid) return Promise.resolve(window.__mermaid);
+      return new Promise((resolve) => {
+        window.addEventListener("mermaid-ready", () => resolve(window.__mermaid), { once: true });
+      });
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function inlineMd(text) {
+      return escapeHtml(text)
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    }
+
+    function parseMarkdown(md) {
+      const parts = [];
+      const re = /```mermaid\n([\s\S]*?)```/g;
+      let last = 0;
+      let match;
+      let chartIndex = 0;
+      while ((match = re.exec(md)) !== null) {
+        if (match.index > last) parts.push({ type: "md", text: md.slice(last, match.index) });
+        chartIndex += 1;
+        parts.push({ type: "mermaid", text: match[1].trim(), index: chartIndex });
+        last = match.index + match[0].length;
+      }
+      if (last < md.length) parts.push({ type: "md", text: md.slice(last) });
+      return parts;
+    }
+
+    function renderMarkdownChunk(text) {
+      const lines = text.replace(/\r\n/g, "\n").split("\n");
+      const out = [];
+      let i = 0;
+      let listType = null;
+      const closeList = () => {
+        if (listType) {
+          out.push(listType === "ul" ? "</ul>" : "</ol>");
+          listType = null;
+        }
+      };
+      while (i < lines.length) {
+        const line = lines[i];
+        if (/^\s*\|/.test(line) && lines[i + 1] && /^\s*\|?\s*-/.test(lines[i + 1])) {
+          closeList();
+          const rows = [];
+          while (i < lines.length && /^\s*\|/.test(lines[i])) {
+            const cells = lines[i].replace(/^\s*\|/, "").replace(/\|\s*$/, "").split("|").map((c) => c.trim());
+            if (!cells.every((c) => /^:?-+:?$/.test(c))) rows.push(cells);
+            i += 1;
+          }
+          if (rows.length) {
+            out.push("<table>");
+            rows.forEach((cells, idx) => {
+              const tag = idx === 0 ? "th" : "td";
+              out.push("<tr>" + cells.map((c) => `<${tag}>${inlineMd(c)}</${tag}>`).join("") + "</tr>");
+            });
+            out.push("</table>");
+          }
+          continue;
+        }
+        if (/^\s*[-*]\s+/.test(line)) {
+          if (listType !== "ul") { closeList(); listType = "ul"; out.push("<ul>"); }
+          out.push(`<li>${inlineMd(line.replace(/^\s*[-*]\s+/, ""))}</li>`);
+          i += 1; continue;
+        }
+        if (/^\s*\d+\.\s+/.test(line)) {
+          if (listType !== "ol") { closeList(); listType = "ol"; out.push("<ol>"); }
+          out.push(`<li>${inlineMd(line.replace(/^\s*\d+\.\s+/, ""))}</li>`);
+          i += 1; continue;
+        }
+        closeList();
+        if (/^###\s+/.test(line)) out.push(`<h3>${inlineMd(line.replace(/^###\s+/, ""))}</h3>`);
+        else if (/^##\s+/.test(line)) out.push(`<h2>${inlineMd(line.replace(/^##\s+/, ""))}</h2>`);
+        else if (/^#\s+/.test(line)) out.push(`<h1>${inlineMd(line.replace(/^#\s+/, ""))}</h1>`);
+        else if (line.trim()) out.push(`<p>${inlineMd(line)}</p>`);
+        i += 1;
+      }
+      closeList();
+      return out.join("\n");
+    }
+
+    function nodeLabel(el) {
+      const text = (el.textContent || "").replace(/\s+/g, " ").trim();
+      return text || el.id || "Node";
+    }
+
+    function classifyNode(el, label) {
+      const hasPoly = !!el.querySelector("polygon");
+      const hasCircle = !!el.querySelector("circle, ellipse");
+      if (hasPoly || /\?$/.test(label) || /^(who|category|ready|instant|direct|online|delivery|payment|seller|buyer|can |services)/i.test(label)) {
+        return "Decision";
+      }
+      if (hasCircle || /start|end|confirmed|home|terminal/i.test(label)) return "Start / end";
+      if (/subgraph|cluster/i.test(el.className.baseVal || "")) return "Group";
+      return "Process";
+    }
+
+    function helpFor(label) {
+      const key = Object.keys(NODE_HELP).find((k) => label.toLowerCase().includes(k));
+      return key ? NODE_HELP[key] : null;
+    }
+
+    function sectionRefs(label) {
+      const matches = label.match(/§[\d.]+(?:-[§\d.]+)?/g) || [];
+      return matches;
+    }
+
+    function showTooltip(label, kind, evt) {
+      const help = helpFor(label);
+      const refs = sectionRefs(label);
+      tooltip.innerHTML = `<strong>${escapeHtml(label)}</strong>
+        <div class="meta">${escapeHtml(kind)}${refs.length ? " · " + escapeHtml(refs.join(", ")) : ""}</div>
+        ${help ? `<div style="margin-top:0.35rem">${escapeHtml(help)}</div>` : ""}`;
+      tooltip.style.display = "block";
+      moveTooltip(evt);
+    }
+
+    function moveTooltip(evt) {
+      const pad = 14;
+      let x = evt.clientX + pad;
+      let y = evt.clientY + pad;
+      const rect = tooltip.getBoundingClientRect();
+      if (x + rect.width > window.innerWidth - 8) x = evt.clientX - rect.width - pad;
+      if (y + rect.height > window.innerHeight - 8) y = evt.clientY - rect.height - pad;
+      tooltip.style.left = `${x}px`;
+      tooltip.style.top = `${y}px`;
+    }
+
+    function hideTooltip() {
+      tooltip.style.display = "none";
+    }
+
+    function fillDetails(label, kind, nodeId) {
+      const help = helpFor(label);
+      const refs = sectionRefs(label);
+      detailBody.innerHTML = `
+        <p class="kicker">Selected node</p>
+        <h3>${escapeHtml(label)}</h3>
+        <dl>
+          <div><dt>Type</dt><dd><span class="chip">${escapeHtml(kind)}</span></dd></div>
+          <div><dt>Node id</dt><dd><code>${escapeHtml(nodeId || "—")}</code></dd></div>
+          <div><dt>PRD refs in label</dt><dd>${refs.length ? escapeHtml(refs.join(", ")) : '<span class="muted">None in label</span>'}</dd></div>
+          <div><dt>Notes</dt><dd>${help ? escapeHtml(help) : '<span class="muted">No extra note mapped. Label comes from the Mermaid chart.</span>'}</dd></div>
+          <div><dt>Interaction</dt><dd class="muted">Scroll = zoom · drag blank area = pan · click another node to inspect</dd></div>
+        </dl>`;
+    }
+
+    function destroyPanZoom() {
+      if (panZoom) {
+        try { panZoom.destroy(); } catch (_) {}
+        panZoom = null;
+      }
+    }
+
+    function updateZoomPct() {
+      if (!panZoom) {
+        zoomPct.textContent = "—";
+        return;
+      }
+      const z = panZoom.getZoom();
+      zoomPct.textContent = `${Math.round(z * 100)}%`;
+    }
+
+    function attachInteractions(stage, svg) {
+      const nodes = svg.querySelectorAll("g.node");
+      nodes.forEach((node) => {
+        node.addEventListener("pointerenter", (evt) => {
+          node.classList.add("hover-node");
+          const label = nodeLabel(node);
+          showTooltip(label, classifyNode(node, label), evt);
+        });
+        node.addEventListener("pointermove", moveTooltip);
+        node.addEventListener("pointerleave", () => {
+          node.classList.remove("hover-node");
+          hideTooltip();
+        });
+        node.addEventListener("click", (evt) => {
+          evt.stopPropagation();
+          if (selectedNode) selectedNode.classList.remove("selected-node");
+          selectedNode = node;
+          node.classList.add("selected-node");
+          const label = nodeLabel(node);
+          const kind = classifyNode(node, label);
+          fillDetails(label, kind, node.id);
+          showTooltip(label, kind, evt);
+        });
+      });
+
+      svg.addEventListener("pointerdown", () => stage.classList.add("dragging"));
+      window.addEventListener("pointerup", () => stage.classList.remove("dragging"));
+    }
+
+    function initPanZoom(svg) {
+      destroyPanZoom();
+      if (!window.svgPanZoom) return;
+      panZoom = window.svgPanZoom(svg, {
+        zoomEnabled: true,
+        controlIconsEnabled: false,
+        fit: true,
+        center: true,
+        minZoom: 0.2,
+        maxZoom: 6,
+        zoomScaleSensitivity: 0.25,
+        mouseWheelZoomEnabled: true,
+        dblClickZoomEnabled: true,
+        panEnabled: true,
+        preventMouseEventsDefault: true,
+      });
+      updateZoomPct();
+      svg.addEventListener("wheel", () => setTimeout(updateZoomPct, 0), { passive: true });
+    }
+
+    function showStage(index) {
+      activeStage = index;
+      stages.forEach((s, i) => s.classList.toggle("hidden", i !== index));
+      const tabs = view.querySelectorAll(".chart-tabs button");
+      tabs.forEach((t, i) => t.classList.toggle("active", i === index));
+      const svg = stages[index]?.querySelector("svg");
+      if (svg) {
+        selectedNode = null;
+        initPanZoom(svg);
+        zoomBar.hidden = false;
+      }
+    }
+
+    function buildMenu() {
+      menu.innerHTML = "";
+      CATALOG.forEach((group) => {
+        const wrap = document.createElement("div");
+        wrap.className = "group";
+        const title = document.createElement("div");
+        title.className = "group-title";
+        title.textContent = group.group;
+        wrap.appendChild(title);
+        group.items.forEach((item) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "nav-btn";
+          btn.textContent = item.label;
+          btn.dataset.path = item.path;
+          btn.dataset.label = item.label;
+          btn.addEventListener("click", () => loadChart(item, btn));
+          wrap.appendChild(btn);
+        });
+        menu.appendChild(wrap);
+      });
+    }
+
+    async function loadChart(item, btn) {
+      if (activeBtn) activeBtn.classList.remove("active");
+      activeBtn = btn;
+      btn.classList.add("active");
+      titleEl.textContent = item.label;
+      pathEl.textContent = item.path;
+      destroyPanZoom();
+      hideTooltip();
+      zoomBar.hidden = true;
+      stages = [];
+      selectedNode = null;
+      detailBody.innerHTML = `<p class="muted">Loading chart…</p>`;
+      view.innerHTML = `<p class="loading">Loading…</p>`;
+
+      try {
+        const res = await fetch(item.path);
+        if (!res.ok) throw new Error(`HTTP ${res.status} for ${item.path}`);
+        const md = await res.text();
+        const parts = parseMarkdown(md);
+        const mermaidParts = parts.filter((p) => p.type === "mermaid");
+        const mdParts = parts.filter((p) => p.type === "md" && p.text.trim());
+
+        view.innerHTML = "";
+
+        if (mdParts.length) {
+          const drawer = document.createElement("div");
+          drawer.className = "prose-drawer";
+          drawer.id = "proseDrawer";
+          drawer.innerHTML = mdParts.map((p) => renderMarkdownChunk(p.text)).join("");
+          view.appendChild(drawer);
+        }
+
+        if (!mermaidParts.length) {
+          zoomBar.hidden = true;
+          detailBody.innerHTML = `<p class="muted">This markdown has no Mermaid chart. Content is shown in the board drawer.</p>`;
+          if (!mdParts.length) {
+            view.innerHTML = `<p class="note">No Mermaid blocks and no readable markdown content.</p>`;
+          }
+          return;
+        }
+
+        const mermaid = await waitForMermaid();
+        for (let i = 0; i < mermaidParts.length; i += 1) {
+          const stage = document.createElement("div");
+          stage.className = "canvas-stage" + (i === 0 ? "" : " hidden");
+          const id = `mmd-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 7)}`;
+          const { svg } = await mermaid.render(id, mermaidParts[i].text);
+          stage.innerHTML = svg;
+          const svgEl = stage.querySelector("svg");
+          svgEl.removeAttribute("width");
+          svgEl.removeAttribute("height");
+          svgEl.style.width = "100%";
+          svgEl.style.height = "100%";
+          attachInteractions(stage, svgEl);
+          view.appendChild(stage);
+          stages.push(stage);
+        }
+
+        if (stages.length > 1) {
+          const tabs = document.createElement("div");
+          tabs.className = "chart-tabs";
+          stages.forEach((_, i) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.textContent = `Chart ${i + 1}`;
+            if (i === 0) b.classList.add("active");
+            b.addEventListener("click", () => showStage(i));
+            tabs.appendChild(b);
+          });
+          view.appendChild(tabs);
+        }
+
+        showStage(0);
+        detailBody.innerHTML = `<p class="muted">Chart ready. Hover a node for a tip, click to pin details here.</p>`;
+      } catch (err) {
+        zoomBar.hidden = true;
+        view.innerHTML = `
+          <p class="error">Could not load chart.</p>
+          <p class="note">${escapeHtml(err.message || err)}</p>
+          <p class="note">Use a local server, e.g. <code>python3 -m http.server 8765</code>, then open <code>http://localhost:8765/flowchart.html</code>.</p>`;
+        detailBody.innerHTML = `<p class="muted">Load failed.</p>`;
+      }
+    }
+
+    document.getElementById("zoomIn").addEventListener("click", () => {
+      if (!panZoom) return;
+      panZoom.zoomIn();
+      updateZoomPct();
+    });
+    document.getElementById("zoomOut").addEventListener("click", () => {
+      if (!panZoom) return;
+      panZoom.zoomOut();
+      updateZoomPct();
+    });
+    document.getElementById("zoomFit").addEventListener("click", () => {
+      if (!panZoom) return;
+      panZoom.fit();
+      panZoom.center();
+      updateZoomPct();
+    });
+    document.getElementById("zoomReset").addEventListener("click", () => {
+      if (!panZoom) return;
+      panZoom.zoom(1);
+      panZoom.center();
+      updateZoomPct();
+    });
+    document.getElementById("zoomCenter").addEventListener("click", () => {
+      if (!panZoom) return;
+      panZoom.center();
+    });
+    document.getElementById("toggleDetails").addEventListener("click", () => {
+      document.body.classList.toggle("details-collapsed");
+    });
+    document.getElementById("toggleNotes").addEventListener("click", () => {
+      const drawer = document.getElementById("proseDrawer");
+      if (!drawer) return;
+      drawer.classList.toggle("open");
+    });
+
+    filterEl.addEventListener("input", () => {
+      const q = filterEl.value.trim().toLowerCase();
+      menu.querySelectorAll(".nav-btn").forEach((btn) => {
+        const hay = `${btn.dataset.label} ${btn.dataset.path}`.toLowerCase();
+        btn.hidden = q !== "" && !hay.includes(q);
+      });
+      menu.querySelectorAll(".group").forEach((group) => {
+        group.hidden = ![...group.querySelectorAll(".nav-btn")].some((b) => !b.hidden);
+      });
+    });
+
+    buildMenu();
+
+    const hash = decodeURIComponent(location.hash.replace(/^#/, ""));
+    if (hash) {
+      const btn = [...menu.querySelectorAll(".nav-btn")].find((b) => b.dataset.path === hash);
+      if (btn) btn.click();
+    } else {
+      const master = menu.querySelector('.nav-btn[data-path="flowcharts/MASTER-end-to-end.md"]');
+      if (master) master.click();
+    }
+  </script>
+</body>
+</html>
